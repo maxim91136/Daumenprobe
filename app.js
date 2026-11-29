@@ -50,6 +50,12 @@
       conf_hint: '50 % = geraten, 100 % = ganz sicher. Je sicherer, desto mehr Punkte, aber auch desto mehr Abzug.',
       go: 'Neue Behauptung',
       goDone: 'Das war\'s für heute. Morgen warten 10 neue Behauptungen auf dich.',
+      day_title: 'Dein Tag', day_hits: 'Treffer', day_share: 'Tag teilen', day_review: 'Rückblick: deine 10 von heute',
+      day_cd_hm: 'Neue Behauptungen in {h} Std. {m} Min.', day_cd_m: 'Neue Behauptungen in {m} Min.',
+      day_open: 'Morgen werden {n} offene Wetten aufgelöst.', day_open1: 'Morgen wird 1 offene Wette aufgelöst.',
+      day_stat: 'Im Schnitt {c} % sicher, {h} % getroffen.', day_l_over: 'Etwas zu sicher heute.', day_l_under: 'Du darfst dir mehr zutrauen.', day_l_good: 'Gut eingeschätzt.',
+      day_you: 'Du: {tip}, {c} %', day_tag_over: 'zu sicher', day_tag_bold: 'mutig und richtig', day_tag_shy: 'zu vorsichtig',
+      day_share_text: 'Daumenprobe {d} {row} {h}/{n} · {p} Punkte',
       left: 'noch {n} heute',
       stat_hit: 'Treffer', stat_pts: 'Punkte', stat_cal: 'Kalibrierung', week_now: 'Diese Woche', week_prev: 'Letzte Woche',
       cal_need: 'ab 5 Tipps',
@@ -294,6 +300,12 @@
       conf_hint: '50 % = a guess, 100 % = totally sure. The surer you are, the more you win, but also the more you lose.',
       go: 'New claim',
       goDone: 'That\'s it for today. 10 new claims tomorrow.',
+      day_title: 'Your day', day_hits: 'hits', day_share: 'Share your day', day_review: 'Review: your 10 from today',
+      day_cd_hm: 'New claims in {h} h {m} min', day_cd_m: 'New claims in {m} min',
+      day_open: '{n} open bets resolve tomorrow.', day_open1: '1 open bet resolves tomorrow.',
+      day_stat: 'On average {c} % sure, {h} % right.', day_l_over: 'A bit too sure today.', day_l_under: 'You can trust yourself more.', day_l_good: 'Well judged.',
+      day_you: 'You: {tip}, {c} %', day_tag_over: 'too sure', day_tag_bold: 'bold and right', day_tag_shy: 'too careful',
+      day_share_text: 'Daumenprobe {d} {row} {h}/{n} · {p} points',
       left: '{n} left today',
       stat_hit: 'Hits', stat_pts: 'Points', stat_cal: 'Calibration', week_now: 'This week', week_prev: 'Last week',
       cal_need: 'after 5 tips',
@@ -1043,7 +1055,8 @@
     star: '<path d="M12 3L14.8 9L21 9.8L16.5 14.2L17.7 20.5L12 17.4L6.3 20.5L7.5 14.2L3 9.8L9.2 9Z"/>',
     flame: '<path d="M12 3C13 8 18 10 18 15A6 6 0 0 1 6 15C6 12 8 10.5 9 8C10.5 9.5 11 10.5 12 11C12.5 8 11.5 6 12 3Z"/>',
     swords: '<path d="M5 5L17 17M19 5L7 17"/><path d="M15 19L20 14M4 14L9 19"/>',
-    point: '<path d="M9 11V5A1.5 1.5 0 0 1 12 5V11M12 10V9A1.5 1.5 0 0 1 15 9V11M15 11A1.5 1.5 0 0 1 18 11V16C18 19 16 21 13 21H11C8 21 6 19 5 17L3 13C2.5 12 4 11 5 12L9 15"/>'
+    point: '<path d="M9 11V5A1.5 1.5 0 0 1 12 5V11M12 10V9A1.5 1.5 0 0 1 15 9V11M15 11A1.5 1.5 0 0 1 18 11V16C18 19 16 21 13 21H11C8 21 6 19 5 17L3 13C2.5 12 4 11 5 12L9 15"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7V12L15 14"/>'
   };
   function ico(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>'; }
   function rowDots(row) { return '<span class="sqs">' + row.split('').map(function (c) { return '<i class="sq ' + (c === 'h' ? 'h' : 'm') + '"></i>'; }).join('') + '</span>'; }
@@ -1236,6 +1249,65 @@
     return h;
   }
 
+  /* ---------- Tagesbilanz: erscheint, wenn die zehn Behauptungen des Tages gespielt sind ---------- */
+  function todayTips() {
+    const k = DP.dayKey();
+    return S.tips.filter(function (x) { return !x.daily && !x.duel && !x.exam && !x.practice && DP.dayKey(new Date(x.ts)) === k; }).sort(function (a, b) { return a.ts - b.ts; });
+  }
+  function untilMidnight() {
+    const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+    const min = Math.max(1, Math.ceil((m - n) / 60000));
+    return { h: Math.floor(min / 60), m: min % 60 };
+  }
+  function countdownText() {
+    const u = untilMidnight(), t = T();
+    return u.h ? fill(t.day_cd_hm, { h: u.h, m: u.m }) : fill(t.day_cd_m, { m: u.m });
+  }
+  function dayRow(list) {
+    return list.map(function (x) { return !x.resolved ? '⬜' : DP.isHit(x.tip, x.outcome) ? '🟩' : '🟥'; }).join('');
+  }
+  function dayCard() {
+    const t = T(), list = todayTips(), done = list.filter(function (x) { return x.resolved; });
+    const pts = done.reduce(function (a, x) { return a + (x.pts || 0); }, 0);
+    const hits = done.filter(function (x) { return DP.isHit(x.tip, x.outcome); }).length;
+    const avg = done.length ? Math.round(done.reduce(function (a, x) { return a + x.conf; }, 0) / done.length) : 0;
+    const rate = done.length ? Math.round(hits / done.length * 100) : 0;
+    const open = S.tips.filter(function (x) { return !x.resolved; }).length;
+    let lesson = '';
+    if (done.length >= 3) lesson = avg - rate >= 15 ? t.day_l_over : rate - avg >= 15 ? t.day_l_under : t.day_l_good;
+    let h = '<section class="dayc"><div class="dayc-top"><div><small>' + esc(t.day_title) + '</small><b class="dayc-pts ' + (pts >= 0 ? 'pts-pos' : 'pts-neg') + '">' + signed(pts) + '</b></div>' +
+      '<div class="dayc-hits"><b>' + hits + '/' + done.length + '</b><small>' + esc(t.day_hits) + '</small></div></div>' +
+      '<div class="dayc-row" aria-hidden="true">' + list.map(function (x) { return '<i class="' + (!x.resolved ? 'open' : DP.isHit(x.tip, x.outcome) ? 'hit' : 'miss') + '"></i>'; }).join('') + '</div>' +
+      (done.length ? '<p class="dayc-stat">' + esc(fill(t.day_stat, { c: avg, h: rate })) + (lesson ? ' ' + esc(lesson) : '') + '</p>' : '') +
+      '<button class="btn" data-act="share-day">' + esc(t.day_share) + '</button>' +
+      '<p class="dayc-next">' + ico('clock') + ' <span id="daycd">' + esc(countdownText()) + '</span>' + (open ? '<br>' + esc(fill(open === 1 ? t.day_open1 : t.day_open, { n: open })) : '') + '</p>';
+    if (list.length) {
+      h += '<details class="dayc-rev"><summary>' + esc(t.day_review) + '</summary>';
+      list.forEach(function (x) {
+        const hit = x.resolved && DP.isHit(x.tip, x.outcome);
+        let tag = '';
+        if (x.resolved && !hit && x.conf >= 80) tag = '<span class="tag over">' + esc(t.day_tag_over) + '</span>';
+        else if (x.resolved && hit && x.conf >= 90) tag = '<span class="tag bold">' + esc(t.day_tag_bold) + '</span>';
+        else if (x.resolved && hit && x.conf <= 60) tag = '<span class="tag shy">' + esc(t.day_tag_shy) + '</span>';
+        h += '<div class="rev"><i class="' + (!x.resolved ? 'open' : hit ? 'hit' : 'miss') + '"></i><div><p>' + esc(claimText(x.claim, S.lang)) + '</p>' +
+          '<small>' + esc(fill(t.day_you, { tip: x.tip ? t.yes : t.no, c: x.conf })) + (x.resolved ? ' · ' + esc(measuredText(x.claim, x.shown, S.lang)) : ' · ' + esc(t.waiting)) + '</small>' + tag + '</div>' +
+          '<b class="' + ((x.pts || 0) >= 0 ? 'pts-pos' : 'pts-neg') + '">' + (x.resolved ? signed(x.pts || 0) : '…') + '</b></div>';
+      });
+      h += '</details>';
+    }
+    return h + '</section>';
+  }
+  function shareDay() {
+    const t = T(), list = todayTips(), done = list.filter(function (x) { return x.resolved; });
+    const pts = done.reduce(function (a, x) { return a + (x.pts || 0); }, 0);
+    const hits = done.filter(function (x) { return DP.isHit(x.tip, x.outcome); }).length;
+    const d = new Date();
+    const text = fill(t.day_share_text, { d: d.getDate() + '.' + (d.getMonth() + 1) + '.', row: dayRow(list), h: hits, n: done.length, p: signed(pts) }) + '\n' + location.origin + location.pathname;
+    if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.share_copied); });
+  }
+  setInterval(function () { const el = document.getElementById('daycd'); if (el) el.textContent = countdownText(); }, 30000);
+
   function viewHome() {
     const t = T();
     const st = DP.stats(resolvedTips());
@@ -1251,6 +1323,7 @@
     const rk = rankFor(peak), sk = streakDays();
     h += '<div class="cols"><div class="col col-a">';
     if (left > 0) h += '<button class="btn pulse" data-act="start">' + esc(firstRun() ? t.first_go : t.go) + '</button>';
+    else h += dayCard();
     if (!S.tips.length) h += '<section class="story">' + '<svg class="art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="dpa1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05071c"/><stop offset=".55" stop-color="#2a1858"/><stop offset=".78" stop-color="#b2416f"/><stop offset="1" stop-color="#1a0d2c"/></linearGradient><linearGradient id="dpa2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a8cff"/><stop offset=".5" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff6a8a"/></linearGradient><radialGradient id="dpa3"><stop offset="0" stop-color="#fff1c9"/><stop offset=".25" stop-color="#ffb35a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a7a" stop-opacity="0"/></radialGradient><clipPath id="dpa4"><rect width="320" height="124"/></clipPath><filter id="dpa5"><feGaussianBlur stdDeviation="1.6"/></filter></defs><rect width="320" height="160" fill="url(#dpa1)"/><circle cx="296" cy="62" r="0.4" fill="#fff" opacity="0.35"/><circle cx="138" cy="64" r="0.9" fill="#fff" opacity="0.33"/><circle cx="158" cy="86" r="0.8" fill="#fff" opacity="0.64"/><circle cx="228" cy="40" r="0.9" fill="#fff" opacity="0.74"/><circle cx="177" cy="6" r="1.1" fill="#fff" opacity="0.48"/><circle cx="312" cy="18" r="0.7" fill="#fff" opacity="0.41"/><circle cx="147" cy="20" r="0.9" fill="#fff" opacity="0.50"/><circle cx="254" cy="14" r="0.5" fill="#fff" opacity="0.50"/><circle cx="142" cy="21" r="1.0" fill="#fff" opacity="0.73"/><circle cx="142" cy="57" r="1.1" fill="#fff" opacity="0.64"/><circle cx="194" cy="33" r="0.5" fill="#fff" opacity="0.39"/><circle cx="118" cy="88" r="0.6" fill="#fff" opacity="0.54"/><circle cx="301" cy="27" r="0.6" fill="#fff" opacity="0.30"/><circle cx="214" cy="72" r="0.7" fill="#fff" opacity="0.58"/><circle cx="64" cy="69" r="1.1" fill="#fff" opacity="0.63"/><circle cx="27" cy="62" r="1.0" fill="#fff" opacity="0.69"/><circle cx="286" cy="54" r="0.7" fill="#fff" opacity="0.50"/><circle cx="246" cy="85" r="0.7" fill="#fff" opacity="0.40"/><circle cx="106" cy="60" r="0.5" fill="#fff" opacity="0.47"/><circle cx="26" cy="17" r="0.4" fill="#fff" opacity="0.38"/><circle cx="51" cy="50" r="0.8" fill="#fff" opacity="0.34"/><circle cx="106" cy="82" r="0.7" fill="#fff" opacity="0.62"/><circle cx="177" cy="81" r="0.7" fill="#fff" opacity="0.36"/><circle cx="249" cy="63" r="0.7" fill="#fff" opacity="0.46"/><circle cx="73" cy="17" r="0.9" fill="#fff" opacity="0.67"/><circle cx="245" cy="24" r="0.8" fill="#fff" opacity="0.40"/><circle cx="270" cy="50" r="0.5" fill="#fff" opacity="0.57"/><circle cx="13" cy="71" r="0.6" fill="#fff" opacity="0.62"/><circle cx="46" cy="37" r="0.8" fill="#fff" opacity="0.75"/><circle cx="182" cy="32" r="0.8" fill="#fff" opacity="0.69"/><circle cx="168" cy="85" r="0.6" fill="#fff" opacity="0.71"/><circle cx="99" cy="34" r="1.0" fill="#fff" opacity="0.67"/><circle cx="116" cy="29" r="0.8" fill="#fff" opacity="0.48"/><circle cx="14" cy="7" r="1.0" fill="#fff" opacity="0.54"/><circle cx="99" cy="81" r="1.1" fill="#fff" opacity="0.52"/><circle cx="178" cy="50" r="0.5" fill="#fff" opacity="0.35"/><circle cx="240" cy="29" r="0.6" fill="#fff" opacity="0.54"/><circle cx="312" cy="4" r="0.7" fill="#fff" opacity="0.63"/><circle cx="43" cy="88" r="0.5" fill="#fff" opacity="0.49"/><circle cx="102" cy="65" r="1.0" fill="#fff" opacity="0.52"/><circle cx="160" cy="124" r="70" fill="url(#dpa3)"/><g clip-path="url(#dpa4)" fill="none" stroke="url(#dpa2)" stroke-width="2.2" stroke-linecap="round"><ellipse cx="160.3" cy="123.8" rx="12.2" ry="15.6" stroke-dasharray="31 6 25 8" stroke-dashoffset="6" opacity="0.95"/><ellipse cx="160.7" cy="123.6" rx="19.4" ry="24.8" stroke-dasharray="58 8 23 11" stroke-dashoffset="71" opacity="0.91"/><ellipse cx="161.1" cy="123.4" rx="26.6" ry="34.0" stroke-dasharray="50 8 31 13" stroke-dashoffset="17" opacity="0.86"/><ellipse cx="161.4" cy="123.2" rx="33.8" ry="43.3" stroke-dasharray="92 12 43 18" stroke-dashoffset="54" opacity="0.82"/><ellipse cx="161.8" cy="123.0" rx="41.0" ry="52.5" stroke-dasharray="130 13 79 20" stroke-dashoffset="117" opacity="0.78"/><ellipse cx="162.1" cy="122.8" rx="48.2" ry="61.7" stroke-dasharray="189 4 112 7" stroke-dashoffset="101" opacity="0.73"/><ellipse cx="162.4" cy="122.6" rx="55.4" ry="70.9" stroke-dasharray="117 5 85 8" stroke-dashoffset="326" opacity="0.69"/><ellipse cx="162.8" cy="122.4" rx="62.6" ry="80.1" stroke-dasharray="137 10 125 15" stroke-dashoffset="168" opacity="0.64"/><ellipse cx="163.2" cy="122.2" rx="69.8" ry="89.3" stroke-dasharray="209 5 82 7" stroke-dashoffset="104" opacity="0.59"/><ellipse cx="163.5" cy="122.0" rx="77.0" ry="98.6" stroke-dasharray="252 8 118 12" stroke-dashoffset="325" opacity="0.55"/><ellipse cx="163.8" cy="121.8" rx="84.2" ry="107.8" stroke-dasharray="235 7 188 10" stroke-dashoffset="425" opacity="0.51"/><ellipse cx="164.2" cy="121.6" rx="91.4" ry="117.0" stroke-dasharray="213 10 168 15" stroke-dashoffset="577" opacity="0.46"/><ellipse cx="164.6" cy="121.4" rx="98.6" ry="126.2" stroke-dasharray="334 7 246 10" stroke-dashoffset="84" opacity="0.42"/><ellipse cx="164.9" cy="121.2" rx="105.8" ry="135.4" stroke-dasharray="287 12 138 17" stroke-dashoffset="373" opacity="0.37"/><ellipse cx="165.2" cy="121.0" rx="113.0" ry="144.6" stroke-dasharray="213 11 247 16" stroke-dashoffset="467" opacity="0.33"/><ellipse cx="165.6" cy="120.8" rx="120.2" ry="153.9" stroke-dasharray="445 7 251 11" stroke-dashoffset="516" opacity="0.28"/></g><g transform="translate(0 248) scale(1 -1)" opacity=".22" filter="url(#dpa5)"><g clip-path="url(#dpa4)" fill="none" stroke="url(#dpa2)" stroke-width="2.2"><ellipse cx="160.3" cy="123.8" rx="12.2" ry="15.6" stroke-dasharray="31 6 25 8" stroke-dashoffset="6" opacity="0.95"/><ellipse cx="160.7" cy="123.6" rx="19.4" ry="24.8" stroke-dasharray="58 8 23 11" stroke-dashoffset="71" opacity="0.91"/><ellipse cx="161.1" cy="123.4" rx="26.6" ry="34.0" stroke-dasharray="50 8 31 13" stroke-dashoffset="17" opacity="0.86"/><ellipse cx="161.4" cy="123.2" rx="33.8" ry="43.3" stroke-dasharray="92 12 43 18" stroke-dashoffset="54" opacity="0.82"/><ellipse cx="161.8" cy="123.0" rx="41.0" ry="52.5" stroke-dasharray="130 13 79 20" stroke-dashoffset="117" opacity="0.78"/><ellipse cx="162.1" cy="122.8" rx="48.2" ry="61.7" stroke-dasharray="189 4 112 7" stroke-dashoffset="101" opacity="0.73"/><ellipse cx="162.4" cy="122.6" rx="55.4" ry="70.9" stroke-dasharray="117 5 85 8" stroke-dashoffset="326" opacity="0.69"/><ellipse cx="162.8" cy="122.4" rx="62.6" ry="80.1" stroke-dasharray="137 10 125 15" stroke-dashoffset="168" opacity="0.64"/><ellipse cx="163.2" cy="122.2" rx="69.8" ry="89.3" stroke-dasharray="209 5 82 7" stroke-dashoffset="104" opacity="0.59"/><ellipse cx="163.5" cy="122.0" rx="77.0" ry="98.6" stroke-dasharray="252 8 118 12" stroke-dashoffset="325" opacity="0.55"/><ellipse cx="163.8" cy="121.8" rx="84.2" ry="107.8" stroke-dasharray="235 7 188 10" stroke-dashoffset="425" opacity="0.51"/><ellipse cx="164.2" cy="121.6" rx="91.4" ry="117.0" stroke-dasharray="213 10 168 15" stroke-dashoffset="577" opacity="0.46"/><ellipse cx="164.6" cy="121.4" rx="98.6" ry="126.2" stroke-dasharray="334 7 246 10" stroke-dashoffset="84" opacity="0.42"/><ellipse cx="164.9" cy="121.2" rx="105.8" ry="135.4" stroke-dasharray="287 12 138 17" stroke-dashoffset="373" opacity="0.37"/><ellipse cx="165.2" cy="121.0" rx="113.0" ry="144.6" stroke-dasharray="213 11 247 16" stroke-dashoffset="467" opacity="0.33"/><ellipse cx="165.6" cy="120.8" rx="120.2" ry="153.9" stroke-dasharray="445 7 251 11" stroke-dashoffset="516" opacity="0.28"/></g></g><rect y="124" width="320" height="36" fill="#0b0720" opacity=".55"/><path d="M0 124H320" stroke="#ffd9b0" stroke-opacity=".7" stroke-width=".8"/></svg>' + '<div class="txt"><h2>' + esc(t.story_title) + '</h2><p>' + esc(t.story) + '</p></div></section>';
     h += '<div class="hero"><b class="hero-n">' + signed(st.pts + almS().pts) + '</b><span class="hero-l">' + esc(t.stat_pts) + '</span>' +
       '<div class="rank"><div class="rank-top"><b>' + esc(rk.name) + '</b>' + (sk ? '<span class="flame">' + ico('flame') + ' ' + esc(sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) + '</span>' : '') + '</div>' +
@@ -1277,7 +1350,6 @@
     h += almCard();
     h += '<div class="slots" role="img" aria-label="' + esc(fill(t.left, { n: left })) + '">' + todaySlots().map(function (k) { return '<i class="' + k + '"></i>'; }).join('') + '</div>';
     if (left > 0) h += '<p class="hint">' + esc(fill(t.left, { n: left })) + '</p>';
-    else h += '<p class="small" style="margin:14px 0 0;text-align:center">' + esc(t.goDone) + '</p>';
 
     h += rulesSheet();
     h += badgeShelf();
@@ -1861,6 +1933,7 @@
     else if (act === 'alm-a') { almAnswer(v === '1'); }
     else if (act === 'alm-next') { ui.almRes = null; if (almDone() >= (ui.almItems || []).length) { ui.view = 'home'; } render(); }
     else if (act === 'share-daily') { shareDaily(); }
+    else if (act === 'share-day') { shareDay(); }
     else if (act === 'share-type') { shareType(); }
     else if (act === 'share-duel') { shareDuel(ui.duelEnd); }
     else if (act === 'duel-new' || act === 'duel-accept') {

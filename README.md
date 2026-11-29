@@ -47,6 +47,7 @@ Die reine Spiellogik (`logic.js`) hat Tests mit Node, ohne Installation: `node -
 
 Ränge (12 Stufen, an vier Stufen mit Aufstiegsprüfung), 21 Abzeichen (u. a. „Besser eingeschätzt“ und „Wieder da“ fürs Aufholen), Serie mit einem Joker-Tag, Story, Töne und Vibration (abschaltbar), Farbwelten (freigeschaltet über Ränge), Daumen-Typ ab 10 Tipps, Weltreise-Pass (Stempel pro Stadt, 20 Städte, Abzeichen ab 12).
 
+- Tagesbilanz nach den zehn Behauptungen (statt Start-Knopf): Tagespunkte, Treffer, Kästchenreihe, Einschätzung (zu sicher / zu vorsichtig / gut), „Tag teilen“ als Text mit Kästchen-Emojis, Countdown bis Mitternacht (Ortszeit), Hinweis auf morgen aufgelöste Wetten und Rückblick auf alle zehn mit Messwert und Markierung (zu sicher, mutig und richtig, zu vorsichtig). Das Tageslimit bleibt bewusst bei zehn.
 - Tagesfrage: dieselbe Frage für alle auf der Welt (aus dem Datum abgeleitet).
 - Duell per Link: 5 gleiche Behauptungen, das Ergebnis steckt im Link nach dem `#` und geht nie an einen Server. Ein Duell pro Tag.
 - Aufstiegsprüfung: 3 Behauptungen, mindestens 2 Treffer, ein Versuch pro Tag.

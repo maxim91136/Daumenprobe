@@ -1040,3 +1040,32 @@ body { overflow-x: hidden; }
 .typecard.on { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; align-items: center; }
 .typecard.on .te { grid-row: 1 / span 2; align-self: start; }
 .typecard.on .chip { grid-column: 2; justify-self: start; margin-top: 10px; }
+
+/* Tagesbilanz nach den zehn Behauptungen */
+.dayc { background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow); border-radius: 26px; padding: 20px; margin: 4px 0 16px; }
+.dayc-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.dayc small { display: block; color: var(--fg2); font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.dayc-pts { display: block; font-size: 3.2rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.dayc-hits { text-align: right; }
+.dayc-hits b { display: block; font-size: 1.6rem; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.dayc-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 18px 0 12px; }
+.dayc-row i, .rev > i { display: block; height: 26px; border-radius: 7px; background: var(--seg); }
+.dayc-row i.hit, .rev > i.hit { background: var(--green); box-shadow: 0 0 14px -3px var(--green); }
+.dayc-row i.miss, .rev > i.miss { background: var(--red); box-shadow: 0 0 14px -3px var(--red); }
+.dayc-row i.open, .rev > i.open { background: transparent; outline: 2px solid var(--ap); outline-offset: -2px; }
+.dayc-stat { color: var(--fg2); font-size: .98rem; line-height: 1.4; }
+.dayc .btn { margin-top: 14px; }
+.dayc-next { margin-top: 14px; color: var(--fg2); font-size: .92rem; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; }
+.dayc-rev { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 4px; }
+.dayc-rev > summary { padding: 12px 0; font-weight: 650; display: flex; justify-content: space-between; align-items: center; }
+.dayc-rev > summary::after { content: "+"; color: var(--fg2); font-size: 1.3rem; }
+.dayc-rev[open] > summary::after { content: "–"; }
+.rev { display: grid; grid-template-columns: 8px 1fr auto; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.rev > i { width: 8px; height: auto; align-self: stretch; border-radius: 4px; }
+.rev p { font-weight: 600; line-height: 1.3; }
+.rev small { display: block; margin-top: 3px; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .85rem; line-height: 1.35; }
+.rev b { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 650; }
+.tag.over { background: color-mix(in srgb, var(--red) 22%, transparent); color: var(--red); }
+.tag.bold { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--green); }
+.tag.shy { background: color-mix(in srgb, var(--ap) 22%, transparent); color: var(--ap); }
