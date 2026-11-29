@@ -56,7 +56,7 @@ Ränge (12 Stufen, an vier Stufen mit Aufstiegsprüfung), 21 Abzeichen (u. a. �
 
 ## Hilfe
 
-FAQ-Knopf („?“ auf dem Handy, „FAQ“ auf dem Desktop) oben rechts auf der Startseite mit 12 häufigen Fragen (Deutsch und Englisch).
+FAQ-Knopf („?“ auf dem Handy, „FAQ“ auf dem Desktop) oben rechts auf der Startseite mit 15 häufigen Fragen (u. a. „Darf ich nachschauen?“) (Deutsch und Englisch).
 
 ## Sicherung
 

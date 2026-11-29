@@ -41,7 +41,8 @@
         'Tippe: stimmt (Daumen hoch) oder stimmt nicht (Daumen runter).',
         'Sag, wie sicher du bist: 50 % ist geraten, 100 % ist ganz sicher.',
         'Wir messen live nach. Recht gehabt gibt Punkte, Daneben kostet Punkte.',
-        'Verklickt? Einmal pro Frage kannst du vor dem Messen zurück und neu antworten.'
+        'Verklickt? Einmal pro Frage kannst du vor dem Messen zurück und neu antworten.',
+        'Nicht nachschauen. Hier zählt dein Bauch, nicht die Suchmaschine.'
       ],
       rules_goal: 'Es gewinnt, wer die meisten Punkte hat. Treffer bringen Punkte, Daneben kosten Punkte, und zwar mehr, je sicherer du dich gibst.',
       rules_cols: ['Sicherheit', 'Treffer', 'Daneben'],
@@ -94,9 +95,10 @@
         ['Woher kommen die Daten?', 'Wetter und Luft von Open-Meteo, Erdbeben vom USGS, den Polarlicht-Index (Kp) von der NOAA, die ISS von wheretheiss.at, Wikipedia-Aufrufe von Wikimedia. Mond, Sonnenhöhe und Ortszeit rechnet dein Gerät selbst.'],
         ['Was sind Tagesfrage, Duell und Aufstiegsprüfung?', 'Die Tagesfrage ist für alle auf der Welt dieselbe. Beim Duell spielst du mit einem Freund per Link dieselben 5 Behauptungen. Die Aufstiegsprüfung brauchst du an manchen Rängen: 3 Behauptungen, mindestens 2 Treffer. Alle drei zählen nicht zu den zehn pro Tag.'],
         ['Ich bin im Minus. Was jetzt?', 'Das gehört zum Lernen. Sag bei Unsicherheit 50 oder 60 %, dann kostet ein Irrtum fast nichts, und geh nur höher, wenn du es wirklich weißt. Dein Rang fällt nie, und die erste Niete jedes Tages ist gratis. Auf Leicht gibt es gar kein Minus.'],
+        ['Darf ich nachschauen?', 'Klar, niemand hält dich auf. Aber dann misst du nicht dein Bauchgefühl, sondern Google. Die Punkte gehören nur dir, also schummelst du nur gegen dich selbst.'],
         ['Warum nur zehn Fragen am Tag?', 'Damit es nicht endlos wird. Danach ist Schluss für heute und morgen gibt es neue.'],
         ['Was passiert mit meinen Daten?', 'Alles bleibt in deinem Browser. Kein Konto, kein Tracking. Mit „Sicherung“ kannst du deinen Stand als Datei oder Code speichern und laden.'],
-        ['Eine Frage ist unklar oder die Messung stimmt nicht.', 'Auf dem Ergebnis-Bildschirm gibt es „Unklar“, „Langweilig“ und „Messung komisch“. So hilfst du, das Spiel besser zu machen.'],
+        ['Eine Frage ist unklar oder die Messung stimmt nicht.', 'Auf dem Ergebnis-Bildschirm gibt es „Unklar“, „Langweilig“ und „Messung komisch“. Danach kannst du die Meldung mit „Meldung senden“ verschicken, zum Beispiel per WhatsApp. So hilfst du, das Spiel besser zu machen.'],
         ['Kann ich es als App installieren?', 'Ja. Im Browser „Zum Home-Bildschirm“ wählen. Dann startet es wie eine App.'],
         ['Was heißt Beta?', 'Das Spiel ist noch nicht fertig. Regeln, Punkte und Fragen können sich ändern, und es kann Fehler geben. Wenn dir etwas komisch vorkommt, melde die Frage mit dem Knopf unter dem Ergebnis.'],
         ['Dürfen Kinder mitspielen?', 'Ja. Es gibt nur Spielpunkte, nie Geld, nichts Kritisches, kein Konto und keine Altersabfrage.']
@@ -104,7 +106,7 @@
       peak_short: 'Höchststand {n}', free_note: 'Erste Niete des Tages: gratis', coach_over: 'Bei den letzten {n} Tipps mit mindestens 75 % Sicherheit lagst du {k}-mal daneben. Probier 60 bis 70 %: Da kostet ein Irrtum viel weniger.', coach_easy: 'Oder wechsle auf Leicht, dort kostet Daneben nichts.',
       lesson_title: 'Im Minus? Das gehört zum Lernen.', lesson_pts: ['Bist du unsicher, sag 50 oder 60 %. Ein Irrtum kostet dann fast nichts.', 'Geh nur höher, wenn du es wirklich weißt.', 'Auf Leicht gibt es kein Minus. Zum Üben ideal.'], peak_note: 'Dein Rang bleibt: Höchststand {n} Punkte.',
       faq_minus: 'Ich bin im Minus. Was jetzt?',
-      rules_more: ['Zehn Behauptungen pro Tag, danach ist Schluss für heute.', 'Eine Frage zu verwerfen zählt als Versuch.', 'Die Messregel steht vorher fest und wird nach dem Tipp gezeigt.', 'Tagesfrage, Duell und Aufstiegsprüfung zählen nicht zu den zehn.', 'Ehrlich einschätzen lohnt sich: Wer immer „ganz sicher“ sagt, verliert auf Dauer.', 'Schwer: Die Grenzen liegen nah am Üblichen der Stadt. Wer das Klima kennt, hat einen Vorteil, und es gibt volle Punkte.',
+      rules_more: ['Zehn Behauptungen pro Tag, danach ist Schluss für heute.', 'Eine Frage zu verwerfen kostet eine der zehn, aber nie Punkte. Bei Duell, Prüfung und Tagesfrage kostet es nichts.', 'Die Messregel steht vorher fest und wird nach dem Tipp gezeigt.', 'Tagesfrage, Duell und Aufstiegsprüfung zählen nicht zu den zehn.', 'Ehrlich einschätzen lohnt sich: Wer immer „ganz sicher“ sagt, verliert auf Dauer.', 'Schwer: Die Grenzen liegen nah am Üblichen der Stadt. Wer das Klima kennt, hat einen Vorteil, und es gibt volle Punkte.',
         'Dein Rang fällt nie, er richtet sich nach deinem Höchststand.', 'Die erste Niete jedes Tages kostet nichts.', 'Es gibt nur Spielpunkte, nie Geld.'],
       back: 'Antwort ändern',
       first_go: 'Los geht\'s', pr_swipe: 'Wische nach rechts: stimmt. Nach links: stimmt nicht.', pr_conf: 'Je sicherer du bist, desto mehr bringt ein Treffer, aber desto mehr kostet ein Irrtum.', pr_done: 'Das war nur Übung, hier zählt nichts. Ab jetzt wird echt gemessen.', pr_next: 'Erste echte Frage', pr_unit: 'Übung',
@@ -197,7 +199,7 @@
         'Man erzählt, dein Daumen ersetze den Wetterdienst.',
         'Der Orden hat dir nichts mehr beizubringen. Außer Demut.'
       ],
-      duel_new: 'Duell mit Freund', duel_sub: 'Gleiche 5 Behauptungen, ein Link, kein Konto', duel_once: 'Ein Duell pro Tag.', duel_cont: 'Duell fortsetzen ({i}/5)',
+      duel_new: 'Duell mit Freund', duel_sub: 'Gleiche 5 Behauptungen, ein Link, kein Konto. Fair bleiben: nicht nachschauen.', duel_once: 'Ein Duell pro Tag.', duel_cont: 'Duell fortsetzen ({i}/5)',
       duel_invite: 'Duell-Einladung', duel_friend: 'Freund: {row} · {p} Punkte', duel_accept: 'Annehmen', duel_next: 'Weiter ({i}/5)', duel_eval: 'Auswerten',
       duel_title: 'Duell', duel_you: 'Du', duel_them: 'Freund', duel_win: 'Gewonnen!', duel_lose: 'Knapp verloren.', duel_draw: 'Unentschieden.',
       duel_share_text: 'Daumenprobe-Duell {row} · {p} Punkte. Schaffst du mehr?', duel_waiting: 'Schick den Link. Dein Freund spielt dieselben 5 Behauptungen und sieht dein Ergebnis.', duel_show: 'Duell-Ergebnis',
@@ -291,7 +293,8 @@
         'Tip: true (thumb up) or not true (thumb down).',
         'Say how sure you are: 50 % is a guess, 100 % is totally sure.',
         'We measure it live. Being right earns points, being wrong costs points.',
-        'Mis-tapped? Once per claim you can go back before measuring and answer again.'
+        'Mis-tapped? Once per claim you can go back before measuring and answer again.',
+        'No looking it up. Your gut counts here, not a search engine.'
       ],
       rules_goal: 'The one with the most points wins. Hits earn points, misses cost points, and the more so the surer you say you are.',
       rules_cols: ['Confidence', 'Hit', 'Miss'],
@@ -344,9 +347,10 @@
         ['Where does the data come from?', 'Weather and air from Open-Meteo, earthquakes from USGS, the aurora index (Kp) from NOAA, the ISS from wheretheiss.at, Wikipedia page views from Wikimedia. Your device calculates moon, sun height and local time itself.'],
         ['What are the daily claim, duel and rank exam?', 'The daily claim is the same for everyone worldwide. In a duel you play the same 5 claims as a friend via a link. The rank exam is needed at some ranks: 3 claims, at least 2 hits. None of them count towards the ten per day.'],
         ['I am in the red. Now what?', 'That is part of learning. When unsure say 50 or 60 %, then a mistake costs almost nothing, and go higher only when you really know. Your rank never drops, and the first miss of each day is free. Easy has no minus at all.'],
+        ['May I look it up?', 'Sure, nobody stops you. But then you are not measuring your gut, you are measuring Google. The points are yours alone, so you only cheat yourself.'],
         ['Why only ten claims a day?', 'So it does not go on forever. After that you are done for today and there are new ones tomorrow.'],
         ['What happens to my data?', 'Everything stays in your browser. No account, no tracking. With “Backup” you can save and load your progress as a file or code.'],
-        ['A claim is unclear or the measurement is wrong.', 'On the result screen there are “Unclear”, “Boring” and “Odd measurement”. That helps make the game better.'],
+        ['A claim is unclear or the measurement is wrong.', 'On the result screen there are “Unclear”, “Boring” and “Odd measurement”. Then you can send the report with “Send report”, for example via WhatsApp. That helps make the game better.'],
         ['Can I install it as an app?', 'Yes. Choose “Add to Home Screen” in your browser. Then it starts like an app.'],
         ['What does Beta mean?', 'The game is not finished yet. Rules, points and claims can change, and there may be bugs. If something looks odd, report the claim with the button under the result.'],
         ['Can children play?', 'Yes. There are only play points, never money, nothing critical, no account and no age check.']
@@ -354,7 +358,7 @@
       peak_short: 'peak {n}', free_note: 'First miss of the day: free', coach_over: 'In your last {n} tips with at least 75 % sureness you missed {k} times. Try 60 to 70 %: a mistake costs far less there.', coach_easy: 'Or switch to Easy, where a miss costs nothing.',
       lesson_title: 'In the red? That is part of learning.', lesson_pts: ['If you are unsure, say 50 or 60 %. A mistake then costs almost nothing.', 'Go higher only when you really know.', 'Easy has no minus. Great for practice.'], peak_note: 'Your rank stays: peak {n} points.',
       faq_minus: 'I am in the red. Now what?',
-      rules_more: ['Ten claims per day, then you are done for today.', 'Discarding a claim counts as an attempt.', 'The measuring rule is fixed beforehand and shown after your tip.', 'Daily claim, duel and rank exam do not count towards the ten.', 'Honest guessing pays off: always saying “totally sure” loses in the long run.', 'Hard: thresholds sit close to what is normal for the city. Knowing the climate helps, and you get full points.',
+      rules_more: ['Ten claims per day, then you are done for today.', 'Discarding a claim uses one of the ten, but never costs points. In duels, exams and the daily claim it costs nothing.', 'The measuring rule is fixed beforehand and shown after your tip.', 'Daily claim, duel and rank exam do not count towards the ten.', 'Honest guessing pays off: always saying “totally sure” loses in the long run.', 'Hard: thresholds sit close to what is normal for the city. Knowing the climate helps, and you get full points.',
         'Your rank never drops, it follows your peak.', 'The first miss of each day costs nothing.', 'Play points only, never money.'],
       back: 'Change answer',
       first_go: 'Let\'s go', pr_swipe: 'Swipe right: true. Swipe left: not true.', pr_conf: 'The surer you are, the more a hit earns, but the more a mistake costs.', pr_done: 'That was only practice, nothing counts here. From now on it is measured for real.', pr_next: 'First real claim', pr_unit: 'practice',
@@ -449,7 +453,7 @@
         'They say your thumb replaces the weather service.',
         'The Order has nothing left to teach you. Except humility.'
       ],
-      duel_new: 'Duel a friend', duel_sub: 'Same 5 claims, one link, no account', duel_once: 'One duel per day.', duel_cont: 'Continue duel ({i}/5)',
+      duel_new: 'Duel a friend', duel_sub: 'Same 5 claims, one link, no account. Play fair: no looking it up.', duel_once: 'One duel per day.', duel_cont: 'Continue duel ({i}/5)',
       duel_invite: 'Duel invitation', duel_friend: 'Friend: {row} · {p} points', duel_accept: 'Accept', duel_next: 'Next ({i}/5)', duel_eval: 'See result',
       duel_title: 'Duel', duel_you: 'You', duel_them: 'Friend', duel_win: 'You won!', duel_lose: 'Narrowly lost.', duel_draw: 'A draw.',
       duel_share_text: 'Daumenprobe duel {row} · {p} points. Can you beat it?', duel_waiting: 'Send the link. Your friend plays the same 5 claims and sees your result.', duel_show: 'Duel result',
