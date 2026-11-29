@@ -772,8 +772,7 @@ body[data-theme="hit"] .measure, body[data-theme="yes"] .measure, body[data-them
 .tagline { color: var(--fg2); letter-spacing: .01em; }
 .print-logo { filter: drop-shadow(0 0 14px var(--glow)); }
 @media (prefers-color-scheme: light) {
-.print-logo { filter: invert(1) drop-shadow(0 0 10px var(--glow)); }
-body[data-theme="hit"] .print-logo, body[data-theme="miss"] .print-logo { filter: drop-shadow(0 0 10px var(--glow)); }
+.print-logo { filter: drop-shadow(0 0 8px var(--glow)); }
 }
 .chip, .langs .chip {
   background: var(--glass);
@@ -1083,3 +1082,4 @@ body[data-theme="yes"] .discard small, body[data-theme="no"] .discard small { co
 body[data-theme="yes"] .discard.cost, body[data-theme="no"] .discard.cost { background: rgba(0,0,0,.22); }
 body[data-theme="yes"] .discard.cost b, body[data-theme="yes"] .discard.cost small, body[data-theme="no"] .discard.cost b, body[data-theme="no"] .discard.cost small { color: #ffe08a; }
 body[data-theme="yes"] .discard.cost, body[data-theme="no"] .discard.cost { border-color: rgba(255, 224, 138, .6); }
+@media (prefers-color-scheme: light) { .print-logo { filter: saturate(1.4) brightness(.85); } }
