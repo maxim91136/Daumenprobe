@@ -1015,51 +1015,23 @@
     return out;
   }
   /* Abzeichen: alles aus den gemessenen Tipps berechnet, nichts extra gespeichert. */
-  /* Daumen-Typen: fünf eigene Fantasiewesen (Kopfbilder, flache Farben, große Augen) */
-  function eye(cx, cy, r) { return '<g class="eye"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff"/><circle cx="' + (cx + r * .15) + '" cy="' + (cy + r * .1) + '" r="' + (r * .58) + '" fill="#1b1530"/><circle cx="' + (cx + r * .35) + '" cy="' + (cy - r * .2) + '" r="' + (r * .2) + '" fill="#fff"/></g>'; }
-  const CREATURES = {
-    wolf: function () { /* kleiner Feuerdrache */
-      return '<path d="M24 54C10 46 8 30 14 20C22 26 30 34 34 48Z" fill="#ff9a3d"/><path d="M72 54C86 46 88 30 82 20C74 26 66 34 62 48Z" fill="#ff9a3d"/>' +
-        '<ellipse cx="48" cy="68" rx="22" ry="18" fill="#ff6a3d"/><ellipse cx="48" cy="72" rx="13" ry="11" fill="#ffc27a"/>' +
-        '<ellipse cx="35" cy="84" rx="8" ry="4.5" fill="#e8502a"/><ellipse cx="61" cy="84" rx="8" ry="4.5" fill="#e8502a"/>' +
-        '<path d="M70 78C77 72 74 65 79 60C84 69 88 74 81 82C77 86 70 84 70 78Z" fill="#ffd24a"/>' +
-        '<path d="M34 24L29 8L43 19Z M62 24L67 8L53 19Z" fill="#ffe08a"/><circle cx="48" cy="42" r="22" fill="#ff7a45"/>' +
-        '<ellipse cx="48" cy="50" rx="11" ry="8" fill="#ffb070"/><circle cx="44" cy="49" r="1.7" fill="#b13a1a"/><circle cx="52" cy="49" r="1.7" fill="#b13a1a"/>' +
-        eye(38, 38, 5.5) + eye(58, 38, 5.5) + '<path d="M31 31L42 34M65 31L54 34" stroke="#b13a1a" stroke-width="2.4" stroke-linecap="round"/>';
-    },
-    turtle: function () { /* Nebelschnecke mit Kristallhaus */
-      return '<path d="M8 80C8 68 18 62 30 62L68 62C78 62 84 70 84 80Z" fill="#5ad1b5"/><path d="M12 80C8 58 16 40 28 40C40 40 44 54 42 64L38 80Z" fill="#5ad1b5"/>' +
-        '<path d="M22 42L17 24M33 41L36 22" stroke="#3fb59a" stroke-width="4" stroke-linecap="round"/>' + eye(17, 22, 6) + eye(36, 20, 6) +
-        '<path d="M19 58Q25 63 31 58" stroke="#1b4a3f" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-        '<circle cx="64" cy="50" r="25" fill="#9b6bff"/><path d="M64 28L78 40L72 62L56 66L46 52L52 34Z" fill="#b48cff"/><path d="M64 28L52 34L46 52M64 28L78 40M64 50L52 34M64 50L78 40M64 50L72 62M64 50L56 66M64 50L46 52" stroke="#e1d0ff" stroke-width="2" fill="none" stroke-linejoin="round"/>' +
-        '<path d="M80 18L82 24L88 26L82 28L80 34L78 28L72 26L78 24Z" fill="#fff"/>';
-    },
-    falcon: function () { /* Sturmgreif */
-      return '<path d="M30 52C14 50 4 38 4 22C16 24 26 30 34 42Z" fill="#2c6fe0"/><path d="M30 56C18 58 8 54 2 46C12 44 24 46 32 50Z" fill="#6aaeff"/>' +
-        '<path d="M66 52C82 50 92 38 92 22C80 24 70 30 62 42Z" fill="#2c6fe0"/><path d="M66 56C78 58 88 54 94 46C84 44 72 46 64 50Z" fill="#6aaeff"/>' +
-        '<ellipse cx="48" cy="64" rx="16" ry="20" fill="#3d8bff"/><ellipse cx="48" cy="68" rx="9" ry="13" fill="#cfe6ff"/>' +
-        '<path d="M40 82L37 90M46 84V91M52 84L55 91" stroke="#ffb020" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M39 22L34 8L46 17L52 5L55 19Z" fill="#ffd24a"/><circle cx="48" cy="36" r="17" fill="#4d9aff"/>' +
-        '<path d="M41 40L48 56L55 40Z" fill="#ffb020"/>' + eye(40, 34, 4.8) + eye(56, 34, 4.8) + '<path d="M33 28L44 32M63 28L52 32" stroke="#1b1530" stroke-width="2.6" stroke-linecap="round"/>';
-    },
-    fox: function () { /* Mondfuchs */
-      return '<path d="M20 86C2 74 4 52 20 50C22 64 30 74 40 78Z" fill="#ff9f4a"/><circle cx="12" cy="68" r="5" fill="#fff6ea"/>' +
-        '<path d="M76 86C94 74 92 52 76 50C74 64 66 74 56 78Z" fill="#ff9f4a"/><circle cx="84" cy="68" r="5" fill="#fff6ea"/>' +
-        '<path d="M14 38L19 8L38 24Q48 21 58 24L77 8L82 38C82 62 66 80 48 80C30 80 14 62 14 38Z" fill="#ff8a3d"/>' +
-        '<path d="M22 17L32 27L24 32Z M74 17L64 27L72 32Z" fill="#ffd0a8"/>' +
-        '<path d="M14 52C26 54 38 62 48 80C34 80 18 68 14 52Z M82 52C70 54 58 62 48 80C62 80 78 68 82 52Z" fill="#fff3e6"/>' +
-        '<circle cx="46" cy="35" r="11.5" fill="#fff4a8"/><circle cx="52" cy="32" r="10" fill="#ff8a3d"/>' + eye(35, 54, 5) + eye(61, 54, 5) +
-        '<circle cx="48" cy="72" r="3.4" fill="#2a1a2e"/><path d="M42 77Q48 81 54 77" stroke="#2a1a2e" stroke-width="2" fill="none" stroke-linecap="round"/>';
-    },
-    coin: function () { /* Münz-Wicht */
-      return '<g class="coin"><ellipse cx="48" cy="16" rx="14" ry="14" fill="#ffd24a"/><circle cx="48" cy="16" r="9" fill="none" stroke="#e6a800" stroke-width="2.4"/><path d="M48 9L52 16L48 23L44 16Z" fill="#e6a800"/></g>' +
-        '<ellipse cx="48" cy="62" rx="27" ry="24" fill="#b36bff"/><ellipse cx="48" cy="68" rx="14" ry="12" fill="#dcb8ff"/>' +
-        '<circle cx="21" cy="66" r="7" fill="#9a52e8"/><circle cx="75" cy="66" r="7" fill="#9a52e8"/><ellipse cx="38" cy="85" rx="8" ry="4.5" fill="#8d45dd"/><ellipse cx="58" cy="85" rx="8" ry="4.5" fill="#8d45dd"/>' +
-        '<path d="M31 42L24 30L39 37Z M65 42L72 30L57 37Z" fill="#ffd24a"/>' + eye(39, 55, 5.5) + eye(57, 55, 5.5) +
-        '<path d="M35 66Q48 79 61 66Z" fill="#3a1466"/><ellipse cx="48" cy="72" rx="5" ry="3" fill="#ff6b8a"/>';
-    }
+  /* Daumen-Typen als Sternbilder: Sterne (x, y), Linien als Indexpaare, Farben je Typ */
+  const CONSTEL = {
+    coin: ['#d99bff', '#7b3fc2', [[48, 16], [69, 25], [78, 46], [70, 68], [48, 78], [26, 68], [18, 46], [27, 25], [48, 36], [48, 58]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [8, 9]]],
+    wolf: ['#ffb35a', '#e8402a', [[22, 72], [28, 44], [32, 16], [46, 34], [62, 16], [68, 44], [76, 72], [50, 86], [40, 56], [58, 56]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [8, 9]]],
+    turtle: ['#7ff0e2', '#0f8f9a', [[14, 64], [24, 44], [48, 32], [72, 44], [82, 64], [92, 54], [24, 76], [72, 76], [48, 50]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [4, 5], [0, 6], [4, 7], [1, 8], [8, 3]]],
+    falcon: ['#7fd4ff', '#1a5adf', [[6, 36], [26, 46], [48, 56], [70, 46], [90, 36], [48, 32], [48, 20], [40, 80], [56, 80]], [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6], [2, 7], [2, 8]]],
+    fox: ['#ffe58a', '#e89a1a', [[18, 14], [34, 38], [48, 34], [62, 38], [78, 14], [78, 52], [48, 84], [18, 52], [38, 56], [58, 56]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0]]]
   };
-  function creature(key) { return '<svg class="cr" viewBox="0 0 96 96" aria-hidden="true">' + (CREATURES[key] ? CREATURES[key]() : '') + '</svg>'; }
+  function creature(key) {
+    const k = CONSTEL[key] || CONSTEL.fox, c1 = k[0], c2 = k[1], pts = k[2], u = 'cst-' + key;
+    const lines = k[3].map(function (e) { return '<path d="M' + pts[e[0]][0] + ' ' + pts[e[0]][1] + 'L' + pts[e[1]][0] + ' ' + pts[e[1]][1] + '"/>'; }).join('');
+    const halos = pts.map(function (p, i) { return '<circle class="tw" style="animation-delay:' + (i * 0.37).toFixed(2) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="url(#' + u + 'h)"/>'; }).join('');
+    const stars = pts.map(function (p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 ? 2.3 : 3.2) + '" fill="#fff"/>'; }).join('');
+    return '<svg class="cr" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><defs><radialGradient id="' + u + 'b" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="' + c2 + '" stop-opacity=".5"/><stop offset="1" stop-color="#070a1c"/></radialGradient>' +
+      '<radialGradient id="' + u + 'h"><stop offset="0" stop-color="' + c1 + '" stop-opacity=".9"/><stop offset="1" stop-color="' + c1 + '" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="48" cy="48" r="46" fill="url(#' + u + 'b)" stroke="#fff" stroke-opacity=".14"/><g stroke="' + c1 + '" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round">' + lines + '</g>' + halos + stars + '</svg>';
+  }
   /* Kleine Symbole im Stil der Abzeichen (24er Raster, Strich) */
   const ICONS = {
     up: '<path d="M7 11V21H4V11Z"/><path d="M7 11L11 3C13 3 14 4.5 13.5 6.5L13 9H19C20.5 9 21.5 10.5 21 12L19 19C18.6 20.3 17.5 21 16.3 21H7"/>',

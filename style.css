@@ -168,11 +168,8 @@ details > summary::-webkit-details-marker { display: none; }
 body[data-theme="yes"] :focus-visible, body[data-theme="no"] :focus-visible { outline-color: var(--night); }
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; }
 @media (prefers-reduced-motion: no-preference) {
-@keyframes drift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); } }
-@keyframes slam { from { transform: scale(2.2) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .shake { animation: shake .5s ease; }
 @keyframes shake { 20%,60% { transform: translateX(-12px); } 40%,80% { transform: translateX(12px); } }
-@keyframes deal { from { transform: translateY(40px) rotate(3deg); opacity: 0; } to { transform: none; opacity: 1; } }
 }
 .levels { display: flex; align-items: center; flex-wrap: wrap; }
 .levels span { margin-right: 4px; }
@@ -235,16 +232,11 @@ footer .links details[open] > p { display: block; margin: 8px 0 0; }
 .typecard p { font-size: .92rem; line-height: 1.3; margin: 2px 0 4px; opacity: .9; }
 .typecard .chip { align-self: flex-start; }
 .brand { display: flex; align-items: center; gap: 8px; }
-.thumb-logo {
   flex: none;
   width: clamp(2.4rem, 10.5vw, 3.5rem);
   height: clamp(2.4rem, 10.5vw, 3.5rem);
   transform: rotate(-8deg);
   transform-origin: 40% 90%;
-}
-@media (prefers-reduced-motion: no-preference) {
-.thumb-logo { animation: thumbup .7s cubic-bezier(.2,1.6,.4,1) .2s backwards; }
-@keyframes thumbup { from { transform: rotate(35deg) translateY(10px) scale(.6); opacity: 0; } }
 }
 .langs { flex: none; gap: 4px; }
 .rank small.warn { color: var(--pink); opacity: 1; font-weight: 800; display: block; margin-top: 6px; }
@@ -474,7 +466,7 @@ body[data-theme="hit"] .report, body[data-theme="miss"] .report { color: inherit
 .badge .ic[viewBox] { fill: none; }
 .notice .ic { color: var(--ap); margin-right: 4px; }
 .te { display: grid; place-items: center; }
-.cr { width: 92px; height: 92px; flex: none; overflow: visible; }
+.cr { width: 96px; height: 96px; flex: none; }
 .typecard.on { padding: 14px 18px 14px 12px; }
 .sqs { display: inline-flex; gap: 4px; vertical-align: middle; }
 .sq { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
@@ -482,14 +474,6 @@ body[data-theme="hit"] .report, body[data-theme="miss"] .report { color: inherit
 .sq.m { background: var(--red); }
 .vs b { letter-spacing: 0; }
 .daily b .ic { color: var(--orange); }
-@media (prefers-reduced-motion: no-preference) {
-.cr { animation: bob 3.4s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-4px); } }
-.cr .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
-@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-.cr .coin { transform-box: fill-box; transform-origin: center; animation: coinspin 2.6s linear infinite; }
-@keyframes coinspin { 50% { transform: scaleX(.12); } }
-}
 @media (prefers-reduced-motion: no-preference) {
 .badge.up .bf { animation: pop .6s cubic-bezier(.2,1.6,.4,1) both; }
 }
@@ -896,7 +880,6 @@ body[data-theme="hit"] .print-logo, body[data-theme="miss"] .print-logo { filter
 .story .txt { padding: 18px 22px 22px; }
 .story h2 { font-size: 1.5rem; font-weight: 750; letter-spacing: -.04em; margin: 0 0 6px; }
 .story p { color: var(--fg2); line-height: 1.45; }
-.story .sun { filter: drop-shadow(0 0 22px var(--sky3)); }
 .deck { perspective: 1200px; }
 .swipe {
   position: relative;
@@ -1020,10 +1003,6 @@ footer a { color: var(--fg); text-decoration: underline; text-underline-offset: 
 @keyframes sheen { to { transform: translateX(100%); } }
 .big-word { animation: slam .6s var(--ease) both; }
 @keyframes slam { from { transform: scale(1.9); opacity: 0; filter: blur(14px); } to { transform: none; opacity: 1; filter: none; } }
-.story .sun { animation: sunrise 6s ease-in-out infinite alternate; }
-@keyframes sunrise { from { transform: translateY(5px); } to { transform: translateY(-3px); } }
-.story .thumbfig { animation: thumbraise 1.1s var(--ease) .3s backwards; transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes thumbraise { from { transform: translateY(40px); opacity: 0; } }
 }
 @media (min-width: 900px) {
 .hero-n { font-size: clamp(5rem, 9vw, 7.5rem); }
@@ -1057,3 +1036,7 @@ body { overflow-x: hidden; }
 .bf.sm { display: inline-block; width: 28px; height: 28px; margin: 0; vertical-align: middle; }
 .stamps .bf { width: 64px; height: 64px; }
 @media (prefers-color-scheme: light) { .bf.off { opacity: .5; } }
+@media (prefers-reduced-motion: no-preference) { .cr .tw { animation: twinkle 3.2s ease-in-out infinite; } @keyframes twinkle { 50% { opacity: .35; } } }
+.typecard.on { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; align-items: center; }
+.typecard.on .te { grid-row: 1 / span 2; align-self: start; }
+.typecard.on .chip { grid-column: 2; justify-self: start; margin-top: 10px; }
