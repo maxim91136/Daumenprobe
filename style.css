@@ -481,19 +481,6 @@ body[data-theme="hit"] .report, body[data-theme="miss"] .report { color: inherit
 .sq.h { background: var(--green); }
 .sq.m { background: var(--red); }
 .vs b { letter-spacing: 0; }
-.stampi {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 6px;
-  border-radius: 50%;
-  border: 2px dashed var(--fg2);
-  color: var(--fg2);
-}
-.stampi .ic { width: 22px; height: 22px; }
-.stampi.on { border: 3px solid var(--ap); color: var(--ap); background: color-mix(in srgb, var(--ap) 12%, transparent); transform: rotate(-8deg); }
-.stampi b { font-size: .85rem; font-weight: 800; letter-spacing: .04em; margin: 0; color: inherit; }
 .daily b .ic { color: var(--orange); }
 @media (prefers-reduced-motion: no-preference) {
 .cr { animation: bob 3.4s ease-in-out infinite; }
@@ -503,29 +490,7 @@ body[data-theme="hit"] .report, body[data-theme="miss"] .report { color: inherit
 .cr .coin { transform-box: fill-box; transform-origin: center; animation: coinspin 2.6s linear infinite; }
 @keyframes coinspin { 50% { transform: scaleX(.12); } }
 }
-.bf {
-  --fam: #34c759;
-  display: inline-grid;
-  place-items: center;
-  width: 80px;
-  height: 80px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--fam) 20%, var(--surface2));
-}
-.bf.c-orange { --fam: #ff9f0a; }
-.bf.c-blue { --fam: #0a84ff; }
-.bf.c-purple { --fam: #bf5af2; }
-.bf.c-pink { --fam: #ff375f; }
-.bf.c-red { --fam: #ff453a; }
-.bf.c-teal { --fam: #5ac8fa; }
-.cr2 { width: 88%; height: 88%; overflow: visible; }
-.bf.off { background: var(--seg); }
-.bf.off .cr2 { filter: grayscale(1) brightness(.45) contrast(.9); opacity: .55; }
-.bf.sm { width: 30px; height: 30px; border-radius: 9px; vertical-align: middle; }
-.bdg .bf { margin-bottom: 6px; }
 @media (prefers-reduced-motion: no-preference) {
-.typecard .bf:not(.off):not(.sm) .cr2 { animation: bob 3.6s ease-in-out infinite; }
-.typecard .bf:not(.off):not(.sm) .eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 .badge.up .bf { animation: pop .6s cubic-bezier(.2,1.6,.4,1) both; }
 }
 body[data-theme="yes"] .linkbtn, body[data-theme="no"] .linkbtn, body[data-theme="hit"] .linkbtn, body[data-theme="miss"] .linkbtn {
@@ -789,7 +754,7 @@ body[data-theme="miss"], body[data-theme="no"] {
 }
 body[data-theme="hit"]::before, body[data-theme="yes"]::before, body[data-theme="miss"]::before, body[data-theme="no"]::before { opacity: 1; }
 body[data-theme="hit"] .measure, body[data-theme="yes"] .measure, body[data-theme="miss"] .measure, body[data-theme="no"] .measure { color: #fff; }
-.sheet, .dark, .stake div, .vs > div, .thumb, .typecard, .daily, .lesson, .story, .measure, .badge, .alm-card, .bdg {
+.sheet, .dark, .stake div, .vs > div, .thumb, .typecard, .daily, .lesson, .story, .measure, .badge, .alm-card {
   background: var(--glass);
   border: 1px solid var(--glass-line);
   box-shadow: var(--shadow);
@@ -807,8 +772,6 @@ body[data-theme="hit"] .measure, body[data-theme="yes"] .measure, body[data-them
 }
 .sheet, .dark, .daily, .typecard, .lesson { border-radius: 26px; }
 .coach { background: rgba(0,0,0,.22); }
-.bdg { border-radius: 20px; }
-.bdg.on { background: var(--glass2); }
 .notice {
   background: var(--glass);
   border: 1px solid var(--glass-line);
@@ -1086,3 +1049,11 @@ footer a { color: var(--fg); text-decoration: underline; text-underline-offset: 
 html { overflow-x: hidden; overscroll-behavior-x: none; }
 body { overflow-x: hidden; }
 #app, footer { overflow-x: clip; }
+
+/* Abzeichen und Weltreise-Pass: Fingerabdruck-Siegel ohne Kachel */
+.bdg { background: none; border: 0; box-shadow: none; padding: 6px 2px; }
+.bf { display: block; width: 76px; height: 76px; margin: 0 auto 8px; }
+.bf .seal { width: 100%; height: 100%; display: block; overflow: visible; }
+.bf.sm { display: inline-block; width: 28px; height: 28px; margin: 0; vertical-align: middle; }
+.stamps .bf { width: 64px; height: 64px; }
+@media (prefers-color-scheme: light) { .bf.off { opacity: .5; } }
