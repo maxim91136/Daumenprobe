@@ -555,37 +555,6 @@ body[data-theme="yes"] .slider::-moz-range-thumb, body[data-theme="no"] .slider:
 .alm-card .claim-big { font-size: clamp(1.4rem, 6vw, 2.1rem); }
 .daily.alm { border-color: rgba(255,228,92,.45); }
 .daily.alm .go { border-color: #ffe45c; }
-.godrow { display: flex; justify-content: center; }
-.betabtn {
-  border-radius: 999px;
-  padding: 10px 20px;
-  font-size: .95rem;
-  letter-spacing: .01em;
-  cursor: pointer;
-  transition: box-shadow .2s, transform .1s;
-}
-.betabtn:active { transform: scale(.97); }
-.betabtn.gold { animation: godglow 1.8s ease-out; }
-@keyframes godglow {
-  0% { transform: scale(1); } 15% { transform: scale(1.12); box-shadow: 0 0 40px 8px #ffd24a; } 40% { box-shadow: 0 0 18px 2px #ffd24a; } 55% { box-shadow: 0 0 44px 8px #ffb300; } 100% { transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-.betabtn.gold { animation: none; text-shadow: 0 0 10px #ffd24a; }
-}
-.godbar {
-  position: sticky;
-  top: 0;
-  display: block;
-  width: 100%;
-  border: 0;
-  padding: 9px 12px;
-  background: linear-gradient(90deg, #ffb300, #ffd24a, #ffb300);
-  color: #2a1c00;
-  font-weight: 700;
-  font-size: .9rem;
-  text-align: center;
-  cursor: pointer;
-}
 body {
   --bg: #070a1c;
   --fg: #f5f6fb;
@@ -986,7 +955,6 @@ footer { color: var(--fg2); }
 footer a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--glass-line); }
 :focus-visible { outline: 3px solid var(--ap2); outline-offset: 3px; border-radius: 12px; }
 .badge.up { background: linear-gradient(160deg, var(--ap), var(--ap2)); color: #fff; border-color: transparent; }
-.godbar { z-index: 50; }
 @media (prefers-reduced-motion: no-preference) {
 #app.enter .col > *, #app.enter .stage > *, #app.enter .top { animation: rise .7s var(--ease) both; }
 #app.enter .col > *:nth-child(2), #app.enter .stage > *:nth-child(2) { animation-delay: .05s; }
@@ -1007,20 +975,6 @@ footer a { color: var(--fg); text-decoration: underline; text-underline-offset: 
 .hero-n { font-size: clamp(5rem, 9vw, 7.5rem); }
 .swipe { padding: 44px 40px; }
 }
-.betabtn {
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  color: var(--yellow);
-  box-shadow: none;
-  font-weight: 600;
-}
-.betabtn[aria-pressed="true"] {
-  background: linear-gradient(180deg, #ffe58a, #ffc23a);
-  color: #2a1c00;
-  border-color: transparent;
-  box-shadow: 0 10px 30px -10px #ffc23a;
-}
-.godrow { margin: 22px 0 4px; }
 .story p { font-size: .98rem; }
 
 /* Seite bleibt horizontal fest, nichts ragt über den Rand */
@@ -1083,3 +1037,15 @@ body[data-theme="yes"] .discard.cost, body[data-theme="no"] .discard.cost { back
 body[data-theme="yes"] .discard.cost b, body[data-theme="yes"] .discard.cost small, body[data-theme="no"] .discard.cost b, body[data-theme="no"] .discard.cost small { color: #ffe08a; }
 body[data-theme="yes"] .discard.cost, body[data-theme="no"] .discard.cost { border-color: rgba(255, 224, 138, .6); }
 @media (prefers-color-scheme: light) { .print-logo { filter: saturate(1.4) brightness(.85); } }
+
+/* Freies Spiel: ruhiger eigener Look, damit man nie verwechselt, ob es zählt */
+.freebtn { margin: 0 0 16px; }
+.freetag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 650; letter-spacing: .02em; color: #7ff0e2; background: rgba(127, 240, 226, .12); border: 1px solid rgba(127, 240, 226, .35); }
+body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff; background: rgba(0, 0, 0, .2); border-color: rgba(255, 255, 255, .35); }
+.freebar { position: sticky; top: 0; z-index: 50; display: block; width: 100%; margin: 0 0 8px; padding: 9px 12px; border: 0; border-radius: 0 0 14px 14px; background: rgba(15, 143, 154, .9); color: #fff; font: inherit; font-size: .88rem; font-weight: 600; text-align: center; cursor: pointer; }
+.freehome { background: var(--glass); border: 1px solid rgba(127, 240, 226, .3); box-shadow: var(--shadow); border-radius: 26px; padding: 24px 20px; margin: 8px auto 16px; max-width: 560px; text-align: center; }
+.free-h { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.04em; color: #7ff0e2; }
+.freehome > p { color: var(--fg2); margin-top: 8px; line-height: 1.45; }
+.freehome .free-score { color: var(--fg); font-weight: 650; }
+.free-left { margin-top: 10px; color: var(--fg2); font-size: .92rem; text-align: center; }
+@media (prefers-color-scheme: light) { .free-h, .freetag { color: #0f8f9a; } .freetag { background: rgba(15, 143, 154, .1); border-color: rgba(15, 143, 154, .35); } }

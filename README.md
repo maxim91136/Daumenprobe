@@ -2,7 +2,7 @@
 
 Erst tippen, dann messen. Man bekommt eine Behauptung über die Wirklichkeit, tippt „stimmt" oder „stimmt nicht", sagt, wie sicher man ist, und danach wird live aus offenen Daten gemessen. Punkte gibt es nur als Spielpunkte, nie Geld.
 
-Status: öffentlich und live unter https://daumenprobe.com, Testphase vor dem offiziellen Start. Der Quellcode in diesem Repo ist öffentlich. Der God Mode (siehe unten) ist noch eingebaut und wird vor dem offiziellen Start entfernt. Teil von Dreier Labs.
+Status: öffentlich und live unter https://daumenprobe.com, Testphase vor dem offiziellen Start. Der Quellcode in diesem Repo ist öffentlich. Statt des früheren God Mode gibt es für alle das „Freie Spiel“ (siehe unten).
 
 ## Tests
 
@@ -88,9 +88,9 @@ Nur Spielpunkte, nie echtes Geld. Nur messbare Behauptungen mit Datenquelle und 
 ## Schwierigkeit „Schwer“
 Grenzen liegen nahe am Üblichen (Monatsmittel der Stadt für Temperatur, typische Werte für Wind, Luft, Erdbeben, Druck). Wer das Klima kennt, hat einen Vorteil; volle Punkte. Leicht und Mittel behalten die groben Grenzen. Die Monatsmittel sind gerundete Näherungswerte (siehe NORMS in app.js).
 
-## God Mode
+## Freies Spiel
 
-Unten auf der Seite gibt es den Knopf „God Mode“. Beim Einschalten wird der aktuelle Spielstand gesichert. Danach ist alles spielbar (alle Stufen, Tagesfrage, Duell, Prüfung, Almanach), das Tageslimit ist aufgehoben und auf dem Tipp-Bildschirm gibt es „Lösung ansehen“. Beim Ausschalten wird alles aus der Testphase verworfen und der gesicherte Stand kommt zurück, es zählt also nichts. Gedacht für die Testphase, wird vor dem offiziellen Start entfernt (Suche nach `S.beta` und `dailyLimit` in app.js).
+Knopf „Frei spielen, ohne Punkte“ unter dem Start-Knopf bzw. der Tagesbilanz. Ersetzt den früheren God Mode und ist für alle gedacht, die ohne Druck spielen wollen. Beim Einschalten wird der Spielstand gesichert, beim Beenden kommt er genau so zurück: Nichts aus dem freien Spiel zählt (keine Punkte, kein Rang, keine Abzeichen, keine Serie), nur Meldungen bleiben erhalten. Höchstens 100 Fragen am Tag (Verwerfen zählt mit), getrennt von den zehn echten; der Zähler bleibt auch nach dem Beenden stehen. Keine Sicherheits-Abfrage, keine Wetten auf morgen, kein Lösungs-Knopf. Eigener ruhiger Look (Türkis, Leiste „Freies Spiel · zählt nicht · noch n von 100“). Alte God-Mode-Stände werden beim Laden in ein freies Spiel überführt.
 
 ## Almanach (Nebenspiel)
 

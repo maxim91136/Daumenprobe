@@ -216,7 +216,7 @@
       pass_title: 'Weltreise-Pass', pass_help: 'Triff einmal in jeder Stadt, dann bekommst du den Stempel.',
       skin_title: 'Farbwelt', skins: { night: 'Nacht', dawn: 'Morgenrot', aurora: 'Polarlicht', storm: 'Gewitter', gold: 'Gold' }, skin_locked: 'Ab Rang {r}',
       you_tipped_w: 'Dein Tipp: {tip}, {conf}.',
-      god_bar: 'God Mode an, nichts zählt · tippen zum Ausschalten', beta_off: 'God Mode: off', beta_on: 'God Mode: on (Probespiel, nichts zählt)', beta_peek: 'Lösung ansehen (God Mode)', beta_true: 'Stimmt.', beta_false: 'Stimmt nicht.', beta_nopeek: 'Noch nicht messbar.', alm_title: 'Almanach', alm_today: 'Heute {r} von {m} richtig: +{n} Sonderpunkte, schon in deinem Punktestand', alm_sub2: 'zählen zu deinem Punktestand', alm_back: 'Morgen wieder', alm_sub: 'Was geschah an diesem Tag? Nur Bonus, nie Minus.', alm_go: 'Spielen', alm_cont: 'Weiter', alm_done: 'Heute erledigt', alm_pts: 'Sonderpunkte', alm_q: 'Frage {i} von {n}', alm_true: 'Stimmt', alm_false: 'Stimmt nicht', alm_right: 'Richtig', alm_wrong: 'Knapp daneben', alm_nominus: 'Kein Abzug.', alm_real: 'Es war das Jahr {y}.', alm_next: 'Nächste Frage', alm_end: 'Fertig', alm_all: 'Alle drei richtig: {n} Extra-Punkte', alm_err: 'Der Almanach kommt aus Wikipedia und ist gerade nicht erreichbar. Versuch es später noch einmal.', alm_retry: 'Nochmal versuchen', alm_src: 'Quelle: Wikipedia, „Was geschah am“. Nur Spielpunkte.', alm_claim: 'Am {date}: {text}',
+      free_go: 'Frei spielen, ohne Punkte', free_title: 'Freies Spiel', free_sub: 'Ohne Punkte, ohne Rang, ohne Minus. Nichts davon zählt. Höchstens 100 Fragen am Tag.', free_left: 'Noch {n} von 100 freien Fragen heute', free_empty: 'Die 100 freien Fragen für heute sind aufgebraucht. Morgen geht es weiter.', free_next: 'Nächste Frage', free_end: 'Freies Spiel beenden', free_bar: 'Freies Spiel · zählt nicht · noch {n} von 100', free_bar_end: 'Beenden', free_score: 'In diesem freien Spiel: {h} von {n} richtig', free_note: 'Freies Spiel: zählt nicht', cancel_free_play: 'Kostet im freien Spiel nichts außer einer der 100 Fragen.', alm_title: 'Almanach', alm_today: 'Heute {r} von {m} richtig: +{n} Sonderpunkte, schon in deinem Punktestand', alm_sub2: 'zählen zu deinem Punktestand', alm_back: 'Morgen wieder', alm_sub: 'Was geschah an diesem Tag? Nur Bonus, nie Minus.', alm_go: 'Spielen', alm_cont: 'Weiter', alm_done: 'Heute erledigt', alm_pts: 'Sonderpunkte', alm_q: 'Frage {i} von {n}', alm_true: 'Stimmt', alm_false: 'Stimmt nicht', alm_right: 'Richtig', alm_wrong: 'Knapp daneben', alm_nominus: 'Kein Abzug.', alm_real: 'Es war das Jahr {y}.', alm_next: 'Nächste Frage', alm_end: 'Fertig', alm_all: 'Alle drei richtig: {n} Extra-Punkte', alm_err: 'Der Almanach kommt aus Wikipedia und ist gerade nicht erreichbar. Versuch es später noch einmal.', alm_retry: 'Nochmal versuchen', alm_src: 'Quelle: Wikipedia, „Was geschah am“. Nur Spielpunkte.', alm_claim: 'Am {date}: {text}',
       daily_title: 'Frage des Tages', daily_sub: 'Für alle gleich, weltweit', daily_go: 'Heute mitmachen', daily_done: 'Heute erledigt', share: 'Teilen', share_copied: 'Kopiert. Jetzt einfügen und verschicken.',
       share_head: 'Daumenprobe · Frage des Tages #{n}', share_pts: '{p} Punkte. Schaffst du das auch?',
       ranks: ['Neuling', 'Schnupperer', 'Daumen-Lehrling', 'Daumenschnipper', 'Daumen-Kenner', 'Wetterprophet', 'Daumen-Profi', 'Seher', 'Orakel', 'Großes Orakel', 'Daumen-Legende', 'Daumenprobe-Meister'],
@@ -470,7 +470,7 @@
       pass_title: 'World pass', pass_help: 'Hit once in every city to earn its stamp.',
       skin_title: 'Theme', skins: { night: 'Night', dawn: 'Dawn', aurora: 'Aurora', storm: 'Storm', gold: 'Gold' }, skin_locked: 'From rank {r}',
       you_tipped_w: 'Your tip: {tip}, {conf}.',
-      god_bar: 'God Mode on, nothing counts · tap to switch off', beta_off: 'God Mode: off', beta_on: 'God Mode: on (practice, nothing counts)', beta_peek: 'See answer (God Mode)', beta_true: 'True.', beta_false: 'Not true.', beta_nopeek: 'Not measurable yet.', alm_title: 'Almanac', alm_today: 'Today {r} of {m} right: +{n} bonus points, already in your score', alm_sub2: 'count toward your score', alm_back: 'Back tomorrow', alm_sub: 'What happened on this day? Bonus only, never minus.', alm_go: 'Play', alm_cont: 'Continue', alm_done: 'Done today', alm_pts: 'bonus points', alm_q: 'Question {i} of {n}', alm_true: 'True', alm_false: 'Not true', alm_right: 'Right', alm_wrong: 'Close', alm_nominus: 'No deduction.', alm_real: 'It was the year {y}.', alm_next: 'Next question', alm_end: 'Done', alm_all: 'All three right: {n} extra points', alm_err: 'The almanac comes from Wikipedia and cannot be reached right now. Please try again later.', alm_retry: 'Try again', alm_src: 'Source: Wikipedia, “On this day”. Play points only.', alm_claim: 'On {date}: {text}',
+      free_go: 'Free play, no points', free_title: 'Free play', free_sub: 'No points, no rank, no minus. None of it counts. At most 100 claims a day.', free_left: '{n} of 100 free claims left today', free_empty: 'The 100 free claims for today are used up. More tomorrow.', free_next: 'Next claim', free_end: 'End free play', free_bar: 'Free play · does not count · {n} of 100 left', free_bar_end: 'End', free_score: 'This free play: {h} of {n} right', free_note: 'Free play: does not count', cancel_free_play: 'In free play this only uses one of the 100 claims.', alm_title: 'Almanac', alm_today: 'Today {r} of {m} right: +{n} bonus points, already in your score', alm_sub2: 'count toward your score', alm_back: 'Back tomorrow', alm_sub: 'What happened on this day? Bonus only, never minus.', alm_go: 'Play', alm_cont: 'Continue', alm_done: 'Done today', alm_pts: 'bonus points', alm_q: 'Question {i} of {n}', alm_true: 'True', alm_false: 'Not true', alm_right: 'Right', alm_wrong: 'Close', alm_nominus: 'No deduction.', alm_real: 'It was the year {y}.', alm_next: 'Next question', alm_end: 'Done', alm_all: 'All three right: {n} extra points', alm_err: 'The almanac comes from Wikipedia and cannot be reached right now. Please try again later.', alm_retry: 'Try again', alm_src: 'Source: Wikipedia, “On this day”. Play points only.', alm_claim: 'On {date}: {text}',
       daily_title: 'Daily claim', daily_sub: 'The same for everyone, worldwide', daily_go: 'Play today', daily_done: 'Done today', share: 'Share', share_copied: 'Copied. Paste it and send it.',
       share_head: 'Daumenprobe · Daily claim #{n}', share_pts: '{p} points. Can you do that too?',
       ranks: ['Rookie', 'Sniffer', 'Thumb Apprentice', 'Thumb Flicker', 'Thumb Expert', 'Weather Prophet', 'Thumb Pro', 'Seer', 'Oracle', 'Grand Oracle', 'Thumb Legend', 'Thumb Master'],
@@ -889,7 +889,7 @@
       const raw = localStorage.getItem(STORAGE_ID);
       if (raw) {
         const s = JSON.parse(raw);
-        if (s && Array.isArray(s.tips)) { const st = Object.assign(blank(), s); rescore(st, s); return st; }
+        if (s && Array.isArray(s.tips)) { if (s.beta) { s.free = true; s.freeBackup = s.godBackup; s.freeStart = Date.now(); } delete s.beta; delete s.godBackup; const st = Object.assign(blank(), s); rescore(st, s); return st; }
       }
     } catch (e) { /* Speicher gesperrt */ }
     return memory || blank();
@@ -911,7 +911,12 @@
   }
   /* Gezogene Behauptungen heute: Wegwerfen und Neuladen zählen mit, damit man sich keine leichten aussucht. */
   /* Beta-Modus: unbegrenzt Fragen, Lösung ansehen. Kommt vor dem Start raus. */
-  function dailyLimit() { return S.beta ? 100000 : DAILY_LIMIT; }
+  function dailyLimit() { return DAILY_LIMIT; }
+  /* Freies Spiel: ohne Punkte, höchstens 100 Fragen am Tag; der Spielstand von vorher wird beim Beenden zurückgeholt */
+  const FREE_LIMIT = 100;
+  function freeUsed() { const f = S.freeCount; return f && f.day === DP.dayKey() ? f.n : 0; }
+  function freeLeft() { return Math.max(0, FREE_LIMIT - freeUsed()); }
+  function canNext() { return S.free ? freeLeft() > 0 : todayCount() < dailyLimit(); }
   function todayCount() {
     const k = DP.dayKey();
     const drawn = (S.draws || []).filter(function (ts) { return DP.dayKey(new Date(ts)) === k; }).length;
@@ -939,6 +944,7 @@
     ui.busy = true; ui.error = false; render();
     measure(ui.claim).then(function (m) {
       const rec = { id: newId(), claim: ui.claim, tip: ui.tip, conf: ui.conf, level: (ui.duel || ui.exam) ? 'l' : S.level, daily: ui.daily || undefined, duel: ui.duel ? ui.duel.seed : undefined, exam: ui.exam ? ui.exam.key : undefined, ts: Date.now(), resolved: false };
+      if (S.free) rec.free = true;
       finishTip(rec, m);
       S.tips.push(rec); S.current = null; save(S);
       ui.result = rec; ui.view = 'result'; ui.busy = false; render();
@@ -1232,6 +1238,7 @@
   }
   function header() { return '<header class="top"><div><div class="brand">' + THUMB + '<h1 class="mark">' + esc(T().title) + '</h1></div><p class="tagline">' + esc(T().tagline) + ' <span class="beta">Beta</span></p></div>' + langs(true) + '</header>'; }
   function topbar() {
+    if (S.free) return '<header class="top"><span class="freetag">' + esc(T().free_title) + '</span>' + langs() + '</header>';
     const n = Math.min(DAILY_LIMIT, todayCount());
     let d = '<div class="dots" role="img" aria-label="' + n + ' / ' + DAILY_LIMIT + '">';
     for (let i = 0; i < DAILY_LIMIT; i++) d += '<i class="' + (i < n ? 'on' : '') + '"></i>';
@@ -1313,7 +1320,17 @@
   }
   setInterval(function () { const el = document.getElementById('daycd'); if (el) el.textContent = countdownText(); }, 30000);
 
+  function freeHome() {
+    const t = T(), mine = S.tips.filter(function (x) { return x.resolved && x.free; });
+    const hits = mine.filter(function (x) { return DP.isHit(x.tip, x.outcome); }).length;
+    return header() + '<section class="freehome"><b class="free-h">' + esc(t.free_title) + '</b><p>' + esc(t.free_sub) + '</p>' +
+      (mine.length ? '<p class="free-score">' + esc(fill(t.free_score, { h: hits, n: mine.length })) + '</p>' : '') +
+      (freeLeft() > 0 ? '<button class="btn" data-act="start">' + esc(t.free_next) + '</button><p class="free-left">' + esc(fill(t.free_left, { n: freeLeft() })) + '</p>'
+        : '<p class="free-left">' + esc(t.free_empty) + '</p>') +
+      '<button class="btn ghost" data-act="free">' + esc(t.free_end) + '</button></section>';
+  }
   function viewHome() {
+    if (S.free) return freeHome();
     const t = T();
     const st = DP.stats(resolvedTips());
     const left = dailyLimit() - todayCount();
@@ -1329,6 +1346,7 @@
     h += '<div class="cols"><div class="col col-a">';
     if (left > 0) h += '<button class="btn pulse" data-act="start">' + esc(firstRun() ? t.first_go : t.go) + '</button>';
     else h += dayCard();
+    h += '<button class="btn ghost freebtn" data-act="free">' + esc(t.free_go) + '</button>';
     if (!S.tips.length) h += '<section class="story">' + '<svg class="art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="dpa1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05071c"/><stop offset=".55" stop-color="#2a1858"/><stop offset=".78" stop-color="#b2416f"/><stop offset="1" stop-color="#1a0d2c"/></linearGradient><linearGradient id="dpa2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a8cff"/><stop offset=".5" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff6a8a"/></linearGradient><radialGradient id="dpa3"><stop offset="0" stop-color="#fff1c9"/><stop offset=".25" stop-color="#ffb35a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a7a" stop-opacity="0"/></radialGradient><clipPath id="dpa4"><rect width="320" height="124"/></clipPath><filter id="dpa5"><feGaussianBlur stdDeviation="1.6"/></filter></defs><rect width="320" height="160" fill="url(#dpa1)"/><circle cx="296" cy="62" r="0.4" fill="#fff" opacity="0.35"/><circle cx="138" cy="64" r="0.9" fill="#fff" opacity="0.33"/><circle cx="158" cy="86" r="0.8" fill="#fff" opacity="0.64"/><circle cx="228" cy="40" r="0.9" fill="#fff" opacity="0.74"/><circle cx="177" cy="6" r="1.1" fill="#fff" opacity="0.48"/><circle cx="312" cy="18" r="0.7" fill="#fff" opacity="0.41"/><circle cx="147" cy="20" r="0.9" fill="#fff" opacity="0.50"/><circle cx="254" cy="14" r="0.5" fill="#fff" opacity="0.50"/><circle cx="142" cy="21" r="1.0" fill="#fff" opacity="0.73"/><circle cx="142" cy="57" r="1.1" fill="#fff" opacity="0.64"/><circle cx="194" cy="33" r="0.5" fill="#fff" opacity="0.39"/><circle cx="118" cy="88" r="0.6" fill="#fff" opacity="0.54"/><circle cx="301" cy="27" r="0.6" fill="#fff" opacity="0.30"/><circle cx="214" cy="72" r="0.7" fill="#fff" opacity="0.58"/><circle cx="64" cy="69" r="1.1" fill="#fff" opacity="0.63"/><circle cx="27" cy="62" r="1.0" fill="#fff" opacity="0.69"/><circle cx="286" cy="54" r="0.7" fill="#fff" opacity="0.50"/><circle cx="246" cy="85" r="0.7" fill="#fff" opacity="0.40"/><circle cx="106" cy="60" r="0.5" fill="#fff" opacity="0.47"/><circle cx="26" cy="17" r="0.4" fill="#fff" opacity="0.38"/><circle cx="51" cy="50" r="0.8" fill="#fff" opacity="0.34"/><circle cx="106" cy="82" r="0.7" fill="#fff" opacity="0.62"/><circle cx="177" cy="81" r="0.7" fill="#fff" opacity="0.36"/><circle cx="249" cy="63" r="0.7" fill="#fff" opacity="0.46"/><circle cx="73" cy="17" r="0.9" fill="#fff" opacity="0.67"/><circle cx="245" cy="24" r="0.8" fill="#fff" opacity="0.40"/><circle cx="270" cy="50" r="0.5" fill="#fff" opacity="0.57"/><circle cx="13" cy="71" r="0.6" fill="#fff" opacity="0.62"/><circle cx="46" cy="37" r="0.8" fill="#fff" opacity="0.75"/><circle cx="182" cy="32" r="0.8" fill="#fff" opacity="0.69"/><circle cx="168" cy="85" r="0.6" fill="#fff" opacity="0.71"/><circle cx="99" cy="34" r="1.0" fill="#fff" opacity="0.67"/><circle cx="116" cy="29" r="0.8" fill="#fff" opacity="0.48"/><circle cx="14" cy="7" r="1.0" fill="#fff" opacity="0.54"/><circle cx="99" cy="81" r="1.1" fill="#fff" opacity="0.52"/><circle cx="178" cy="50" r="0.5" fill="#fff" opacity="0.35"/><circle cx="240" cy="29" r="0.6" fill="#fff" opacity="0.54"/><circle cx="312" cy="4" r="0.7" fill="#fff" opacity="0.63"/><circle cx="43" cy="88" r="0.5" fill="#fff" opacity="0.49"/><circle cx="102" cy="65" r="1.0" fill="#fff" opacity="0.52"/><circle cx="160" cy="124" r="70" fill="url(#dpa3)"/><g clip-path="url(#dpa4)" fill="none" stroke="url(#dpa2)" stroke-width="2.2" stroke-linecap="round"><ellipse cx="160.3" cy="123.8" rx="12.2" ry="15.6" stroke-dasharray="31 6 25 8" stroke-dashoffset="6" opacity="0.95"/><ellipse cx="160.7" cy="123.6" rx="19.4" ry="24.8" stroke-dasharray="58 8 23 11" stroke-dashoffset="71" opacity="0.91"/><ellipse cx="161.1" cy="123.4" rx="26.6" ry="34.0" stroke-dasharray="50 8 31 13" stroke-dashoffset="17" opacity="0.86"/><ellipse cx="161.4" cy="123.2" rx="33.8" ry="43.3" stroke-dasharray="92 12 43 18" stroke-dashoffset="54" opacity="0.82"/><ellipse cx="161.8" cy="123.0" rx="41.0" ry="52.5" stroke-dasharray="130 13 79 20" stroke-dashoffset="117" opacity="0.78"/><ellipse cx="162.1" cy="122.8" rx="48.2" ry="61.7" stroke-dasharray="189 4 112 7" stroke-dashoffset="101" opacity="0.73"/><ellipse cx="162.4" cy="122.6" rx="55.4" ry="70.9" stroke-dasharray="117 5 85 8" stroke-dashoffset="326" opacity="0.69"/><ellipse cx="162.8" cy="122.4" rx="62.6" ry="80.1" stroke-dasharray="137 10 125 15" stroke-dashoffset="168" opacity="0.64"/><ellipse cx="163.2" cy="122.2" rx="69.8" ry="89.3" stroke-dasharray="209 5 82 7" stroke-dashoffset="104" opacity="0.59"/><ellipse cx="163.5" cy="122.0" rx="77.0" ry="98.6" stroke-dasharray="252 8 118 12" stroke-dashoffset="325" opacity="0.55"/><ellipse cx="163.8" cy="121.8" rx="84.2" ry="107.8" stroke-dasharray="235 7 188 10" stroke-dashoffset="425" opacity="0.51"/><ellipse cx="164.2" cy="121.6" rx="91.4" ry="117.0" stroke-dasharray="213 10 168 15" stroke-dashoffset="577" opacity="0.46"/><ellipse cx="164.6" cy="121.4" rx="98.6" ry="126.2" stroke-dasharray="334 7 246 10" stroke-dashoffset="84" opacity="0.42"/><ellipse cx="164.9" cy="121.2" rx="105.8" ry="135.4" stroke-dasharray="287 12 138 17" stroke-dashoffset="373" opacity="0.37"/><ellipse cx="165.2" cy="121.0" rx="113.0" ry="144.6" stroke-dasharray="213 11 247 16" stroke-dashoffset="467" opacity="0.33"/><ellipse cx="165.6" cy="120.8" rx="120.2" ry="153.9" stroke-dasharray="445 7 251 11" stroke-dashoffset="516" opacity="0.28"/></g><g transform="translate(0 248) scale(1 -1)" opacity=".22" filter="url(#dpa5)"><g clip-path="url(#dpa4)" fill="none" stroke="url(#dpa2)" stroke-width="2.2"><ellipse cx="160.3" cy="123.8" rx="12.2" ry="15.6" stroke-dasharray="31 6 25 8" stroke-dashoffset="6" opacity="0.95"/><ellipse cx="160.7" cy="123.6" rx="19.4" ry="24.8" stroke-dasharray="58 8 23 11" stroke-dashoffset="71" opacity="0.91"/><ellipse cx="161.1" cy="123.4" rx="26.6" ry="34.0" stroke-dasharray="50 8 31 13" stroke-dashoffset="17" opacity="0.86"/><ellipse cx="161.4" cy="123.2" rx="33.8" ry="43.3" stroke-dasharray="92 12 43 18" stroke-dashoffset="54" opacity="0.82"/><ellipse cx="161.8" cy="123.0" rx="41.0" ry="52.5" stroke-dasharray="130 13 79 20" stroke-dashoffset="117" opacity="0.78"/><ellipse cx="162.1" cy="122.8" rx="48.2" ry="61.7" stroke-dasharray="189 4 112 7" stroke-dashoffset="101" opacity="0.73"/><ellipse cx="162.4" cy="122.6" rx="55.4" ry="70.9" stroke-dasharray="117 5 85 8" stroke-dashoffset="326" opacity="0.69"/><ellipse cx="162.8" cy="122.4" rx="62.6" ry="80.1" stroke-dasharray="137 10 125 15" stroke-dashoffset="168" opacity="0.64"/><ellipse cx="163.2" cy="122.2" rx="69.8" ry="89.3" stroke-dasharray="209 5 82 7" stroke-dashoffset="104" opacity="0.59"/><ellipse cx="163.5" cy="122.0" rx="77.0" ry="98.6" stroke-dasharray="252 8 118 12" stroke-dashoffset="325" opacity="0.55"/><ellipse cx="163.8" cy="121.8" rx="84.2" ry="107.8" stroke-dasharray="235 7 188 10" stroke-dashoffset="425" opacity="0.51"/><ellipse cx="164.2" cy="121.6" rx="91.4" ry="117.0" stroke-dasharray="213 10 168 15" stroke-dashoffset="577" opacity="0.46"/><ellipse cx="164.6" cy="121.4" rx="98.6" ry="126.2" stroke-dasharray="334 7 246 10" stroke-dashoffset="84" opacity="0.42"/><ellipse cx="164.9" cy="121.2" rx="105.8" ry="135.4" stroke-dasharray="287 12 138 17" stroke-dashoffset="373" opacity="0.37"/><ellipse cx="165.2" cy="121.0" rx="113.0" ry="144.6" stroke-dasharray="213 11 247 16" stroke-dashoffset="467" opacity="0.33"/><ellipse cx="165.6" cy="120.8" rx="120.2" ry="153.9" stroke-dasharray="445 7 251 11" stroke-dashoffset="516" opacity="0.28"/></g></g><rect y="124" width="320" height="36" fill="#0b0720" opacity=".55"/><path d="M0 124H320" stroke="#ffd9b0" stroke-opacity=".7" stroke-width=".8"/></svg>' + '<div class="txt"><h2>' + esc(t.story_title) + '</h2><p>' + esc(t.story) + '</p></div></section>';
     h += '<div class="hero"><b class="hero-n">' + signed(st.pts + almS().pts) + '</b><span class="hero-l">' + esc(t.stat_pts) + '</span>' +
       '<div class="rank"><div class="rank-top"><b>' + esc(rk.name) + '</b>' + (sk ? '<span class="flame">' + ico('flame') + ' ' + esc(sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) + '</span>' : '') + '</div>' +
@@ -1420,7 +1438,8 @@
     if (ui.practice) return '<button class="linkbtn" data-act="home">' + esc(t.home) + '</button>';
     let main, sub, cls;
     if (ui.duel || ui.exam || ui.daily) { main = t.cancel_later; sub = t.cancel_later_sub; cls = 'free'; }
-    else if (ui.error || S.beta) { main = t.cancel_free; sub = ui.error ? t.cancel_free_sub : ''; cls = 'free'; }
+    else if (ui.error) { main = t.cancel_free; sub = t.cancel_free_sub; cls = 'free'; }
+    else if (S.free) { main = t.cancel; sub = t.cancel_free_play; cls = 'free'; }
     else { main = t.cancel; sub = t.cancel_cost; cls = 'cost'; }
     return '<button class="discard ' + cls + '" data-act="home"><b>' + (cls === 'cost' ? ico('alert') + ' ' : '') + esc(main) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>';
   }
@@ -1434,7 +1453,6 @@
       '<div class="thumbs">' +
       '<button class="thumb" data-act="tip" data-v="0"><span class="emoji" aria-hidden="true">' + ico('up', 'big down') + '</span>' + esc(t.no) + '</button>' +
       '<button class="thumb" data-act="tip" data-v="1"><span class="emoji" aria-hidden="true">' + ico('up', 'big') + '</span>' + esc(t.yes) + '</button></div>' +
-      (S.beta && !ui.practice ? '<button class="chip" data-act="peek">' + esc(t.beta_peek) + '</button>' + (ui.msg ? '<p class="hint">' + esc(ui.msg) + '</p>' : '') : '') +
       cancelBtn() + '</main>';
   }
 
@@ -1685,6 +1703,17 @@
         '<button class="btn" data-act="start">' + esc(t.pr_next) + '</button>' +
         '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
     }
+    if (r.free) {
+      return topbar() + '<main class="stage">' +
+        '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
+        '<p class="big-word">' + esc(hit ? t.hit : t.miss) + '</p>' +
+        '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' <span class="freetag">' + esc(t.free_note) + '</span></p>' +
+        '<div class="measure"><b>' + esc(t.measured) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
+        '<span class="small"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '</span></div>' +
+        reportRow(r) + '<div class="spacer"></div>' +
+        (canNext() ? '<button class="btn" data-act="start">' + esc(t.free_next) + '</button>' : '<p class="free-left">' + esc(t.free_empty) + '</p>') +
+        '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
+    }
     return topbar() + '<main class="stage">' +
       '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
       '<p class="big-word">' + esc(hit ? t.hit : t.miss) + '</p>' +
@@ -1697,7 +1726,7 @@
       (coachFor(r) ? '<p class="coach">' + esc(coachFor(r)) + '</p>' : '') +
       reportRow(r) +
       '<div class="spacer"></div>' +
-      (r.exam ? '<button class="btn" data-act="exam-next">' + esc(examRecs(r.exam).length >= 3 ? t.exam_eval : fill(t.exam_next, { i: examRecs(r.exam).length })) + '</button>' : r.duel ? '<button class="btn" data-act="duel-next">' + esc(duelRecs(r.duel).length >= 5 ? t.duel_eval : fill(t.duel_next, { i: duelRecs(r.duel).length })) + '</button>' : r.daily ? '<button class="btn" data-act="share-daily">' + esc(t.share) + '</button>' : (todayCount() < dailyLimit() ? '<button class="btn" data-act="start">' + esc(t.next) + '</button>' : '')) +
+      (r.exam ? '<button class="btn" data-act="exam-next">' + esc(examRecs(r.exam).length >= 3 ? t.exam_eval : fill(t.exam_next, { i: examRecs(r.exam).length })) + '</button>' : r.duel ? '<button class="btn" data-act="duel-next">' + esc(duelRecs(r.duel).length >= 5 ? t.duel_eval : fill(t.duel_next, { i: duelRecs(r.duel).length })) + '</button>' : r.daily ? '<button class="btn" data-act="share-daily">' + esc(t.share) + '</button>' : (canNext() ? '<button class="btn" data-act="start">' + esc(S.free ? t.free_next : t.next) + '</button>' : '')) +
       '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
   }
 
@@ -1710,7 +1739,7 @@
       '<div class="measure"><span class="small" style="margin:0"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '<br>' +
       esc(fill(t.due, { d: DP.addDays(r.claim.due, 1) })) + '</span></div>' +
       '<div class="spacer"></div>' +
-      (todayCount() < DAILY_LIMIT ? '<button class="btn" data-act="start">' + esc(t.next) + '</button>' : '') +
+      (canNext() ? '<button class="btn" data-act="start">' + esc(t.next) + '</button>' : '') +
       '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
   }
 
@@ -1862,12 +1891,12 @@
     document.body.setAttribute('data-skin', activeSkin());
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', THEME_HEX[theme]);
-    try { root.innerHTML = (S.beta ? '<button class="godbar" data-act="beta">✨ ' + esc(T().god_bar) + '</button>' : '') + views[ui.view](); } catch (err) {
+    try { root.innerHTML = (S.free && ui.view !== 'home' ? '<button class="freebar" data-act="home">' + esc(fill(T().free_bar, { n: freeLeft() })) + '</button>' : '') + views[ui.view](); } catch (err) {
       root.innerHTML = '<main class="stage"><p class="big-word" style="font-size:clamp(2rem,10vw,3.4rem)">Hoppla.</p><p class="said">Hier ist etwas schiefgelaufen. Deine Tipps sind sicher. / Something went wrong. Your tips are safe.</p><button class="btn" data-act="repair">OK</button><p class="small" style="opacity:.6">' + esc(String(err && err.message || err).slice(0, 160)) + '</p></main>';
     }
     const t = T();
     document.getElementById('foot').innerHTML =
-      '<div class="godrow"><button class="betabtn" data-act="beta" aria-pressed="' + !!S.beta + '"><span aria-hidden="true">✨</span> ' + esc(S.beta ? t.beta_on : t.beta_off) + '</button></div><div class="links">' + esc(t.made_by) + ' <a href="https://dreierlabs.com/" rel="noopener"><b>Dreier Labs™</b></a> · <a href="https://dreierlabs.com/impressum.html" rel="noopener">' + esc(t.imprint) + '</a> · ' +
+      '<div class="links">' + esc(t.made_by) + ' <a href="https://dreierlabs.com/" rel="noopener"><b>Dreier Labs™</b></a> · <a href="https://dreierlabs.com/impressum.html" rel="noopener">' + esc(t.imprint) + '</a> · ' +
       '<details><summary>' + esc(t.privacy) + '</summary><p>' + esc(t.privacy_text) + '</p></details></div>' +
       '<p class="credit">' + esc(t.data_credit) + '</p>';
     window.scrollTo(0, 0);
@@ -1875,6 +1904,7 @@
   }
 
   function chooseTip(yes) {
+    if (S.free && !ui.practice) { ui.tip = yes; ui.conf = 50; ui.error = false; submitInstant(); return; }
     ui.tip = yes; ui.view = 'conf'; ui.error = false; render();
   }
 
@@ -1940,20 +1970,15 @@
       S.current = { claim: ui.claim, ts: Date.now(), daily: key };
       save(S); render();
     }
-    else if (act === 'beta') {
-      if (!S.beta) { const snap = Object.assign({}, S); delete snap.godBackup; delete snap.beta; S.godBackup = JSON.stringify(snap); S.beta = true; }
+    else if (act === 'free') {
+      if (ui.busy) return;
+      if (!S.free) { const snap = Object.assign({}, S); delete snap.freeBackup; delete snap.free; S.freeBackup = JSON.stringify(snap); S.free = true; S.freeStart = Date.now(); }
       else {
-        /* Ausschalten: alles aus der Testphase verwerfen, Stand von vorher zurück */
-        try { const b = JSON.parse(S.godBackup); const keepLang = S.lang; S = Object.assign(blank(), b); S.lang = keepLang || S.lang; } catch (e) { /* kein Backup: nur ausschalten */ S.beta = false; }
-        delete S.godBackup; S.beta = false; ui.daily = null; ui.duel = null; ui.exam = null; ui.almRes = null; ui.almGod = null; ui.view = 'home';
+        const keepLang = S.lang, keepCount = S.freeCount, keepReports = S.reports;
+        try { S = Object.assign(blank(), JSON.parse(S.freeBackup)); } catch (e) { /* kein Backup: nur ausschalten */ }
+        S.lang = keepLang || S.lang; S.freeCount = keepCount; S.reports = keepReports || S.reports; delete S.freeBackup; delete S.free; delete S.freeStart;
       }
-      ui.msg = ''; save(S); render(); if (S.beta) { const b = document.querySelector('.betabtn'); if (b) { b.classList.add('gold'); setTimeout(function () { b.classList.remove('gold'); }, 1800); } } }
-    else if (act === 'peek') {
-      if (!S.beta || ui.busy || !ui.claim) return;
-      const c = ui.claim; ui.msg = '…'; render();
-      measure(c).then(function (m) {
-        ui.msg = (m.outcome ? T().beta_true : T().beta_false) + ' ' + measuredText(c, m.shown, S.lang); render();
-      }).catch(function () { ui.msg = T().beta_nopeek; render(); });
+      ui.daily = null; ui.duel = null; ui.exam = null; ui.almRes = null; ui.claim = null; ui.result = null; ui.msg = ''; ui.view = 'home'; save(S); render();
     }
     else if (act === 'alm') { almOpen(); }
     else if (act === 'alm-a') { almAnswer(v === '1'); }
@@ -1985,6 +2010,13 @@
     else if (act === 'start') {
       ui.daily = null;
       if (firstRun()) { ui.practice = true; ui.claim = { tpl: 'practice' }; ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.view = 'tip'; render(); return; }
+      if (S.free) {
+        if (freeLeft() <= 0) return;
+        S.freeCount = { day: DP.dayKey(), n: freeUsed() + 1 };
+        let c = newClaim(), k = 0; while (isLater(c) && k++ < 30) c = newClaim();
+        ui.msg = ''; ui.claim = c; ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.daily = null; ui.duel = null; ui.exam = null; ui.view = 'tip';
+        save(S); render(); return;
+      }
       if (todayCount() >= dailyLimit()) return;
       ui.msg = ''; ui.claim = newClaim(); ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.view = 'tip';
       S.current = { claim: ui.claim, ts: Date.now() };
