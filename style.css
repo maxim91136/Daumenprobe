@@ -1069,3 +1069,4 @@ body { overflow-x: hidden; }
 .tag.over { background: color-mix(in srgb, var(--red) 22%, transparent); color: var(--red); }
 .tag.bold { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--green); }
 .tag.shy { background: color-mix(in srgb, var(--ap) 22%, transparent); color: var(--ap); }
+.hero::before { pointer-events: none; }

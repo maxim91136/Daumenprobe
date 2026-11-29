@@ -108,7 +108,7 @@
         'Dein Rang fällt nie, er richtet sich nach deinem Höchststand.', 'Die erste Niete jedes Tages kostet nichts.', 'Es gibt nur Spielpunkte, nie Geld.'],
       back: 'Antwort ändern',
       first_go: 'Los geht\'s', pr_swipe: 'Wische nach rechts: stimmt. Nach links: stimmt nicht.', pr_conf: 'Je sicherer du bist, desto mehr bringt ein Treffer, aber desto mehr kostet ein Irrtum.', pr_done: 'Das war nur Übung, hier zählt nichts. Ab jetzt wird echt gemessen.', pr_next: 'Erste echte Frage', pr_unit: 'Übung',
-      rep_q: 'Stimmt etwas mit der Frage nicht?', rep_unclear: 'Unklar', rep_boring: 'Langweilig', rep_odd: 'Messung komisch', rep_thanks: 'Danke, gemerkt.', rep_send: 'Per Mail an mich schicken', rep_mail_sub: 'Daumenprobe: Meldung', rep_mail_hint: 'Ohne Senden bleibt die Meldung nur auf deinem Gerät.',
+      rep_q: 'Stimmt etwas mit der Frage nicht?', rep_unclear: 'Unklar', rep_boring: 'Langweilig', rep_odd: 'Messung komisch', rep_thanks: 'Danke, gemerkt.', rep_send: 'Meldung senden (z. B. WhatsApp)', rep_hint: 'Ohne Senden bleibt die Meldung nur auf deinem Gerät.', rep_copied: 'Meldung kopiert. Füg sie in WhatsApp ein.', rep_head: 'Daumenprobe-Meldung', rep_l_q: 'Frage', rep_l_m: 'Gemessen', rep_l_tip: 'Tipp',
       export_file: 'Datei sichern', export_code: 'Code kopieren', copied: 'Kopiert.',
       import_title: 'Laden',
       import_ph: 'Code oder Sicherungsdatei-Inhalt hier einfügen',
@@ -358,7 +358,7 @@
         'Your rank never drops, it follows your peak.', 'The first miss of each day costs nothing.', 'Play points only, never money.'],
       back: 'Change answer',
       first_go: 'Let\'s go', pr_swipe: 'Swipe right: true. Swipe left: not true.', pr_conf: 'The surer you are, the more a hit earns, but the more a mistake costs.', pr_done: 'That was only practice, nothing counts here. From now on it is measured for real.', pr_next: 'First real claim', pr_unit: 'practice',
-      rep_q: 'Something off about this question?', rep_unclear: 'Unclear', rep_boring: 'Boring', rep_odd: 'Odd measurement', rep_thanks: 'Thanks, noted.', rep_send: 'Send it to me by email', rep_mail_sub: 'Daumenprobe: report', rep_mail_hint: 'Unless you send it, the report stays on your device.',
+      rep_q: 'Something off about this question?', rep_unclear: 'Unclear', rep_boring: 'Boring', rep_odd: 'Odd measurement', rep_thanks: 'Thanks, noted.', rep_send: 'Send report (e.g. WhatsApp)', rep_hint: 'Unless you send it, the report stays on your device.', rep_copied: 'Report copied. Paste it into WhatsApp.', rep_head: 'Daumenprobe report', rep_l_q: 'Claim', rep_l_m: 'Measured', rep_l_tip: 'Tip',
       export_file: 'Save file', export_code: 'Copy code', copied: 'Copied.',
       import_title: 'Load',
       import_ph: 'Paste a code or the contents of a backup file here',
@@ -1610,13 +1610,23 @@
     return out.length ? '<div class="badges">' + out.join('') + '</div>' : '';
   }
 
-  function reportMail(x) {
-    const t = T();
-    const kind = t['rep_' + x.k] || x.k;
-    const body = [x.text, '', kind, x.tpl + ' | ' + JSON.stringify(x.claim) + ' | ' + JSON.stringify(x.shown), new Date(x.ts).toISOString()].join('\n');
-    return '<a class="chip" href="mailto:kontakt@daumenprobe.com?subject=' + encodeURIComponent(t.rep_mail_sub) + '&body=' + encodeURIComponent(body) + '">' + esc(t.rep_send) + '</a>';
+  function reportText(x) {
+    const t = T(), r = S.tips.filter(function (y) { return y.id === x.id; })[0];
+    return [t.rep_head + ': ' + (t['rep_' + x.k] || x.k),
+      t.rep_l_q + ': ' + claimText(x.claim, S.lang),
+      t.rep_l_m + ': ' + measuredText(x.claim, x.shown, S.lang),
+      r ? t.rep_l_tip + ': ' + (r.tip ? t.yes : t.no) + ', ' + r.conf + ' %' : '',
+      '', x.tpl + ' | ' + JSON.stringify(x.claim) + ' | ' + JSON.stringify(x.shown) + ' | ' + new Date(x.ts).toISOString()].filter(function (l, i) { return l || i === 4; }).join('\n');
   }
-  function reportDone(x) { return '<p class="report done">' + esc(T().rep_thanks) + ' ' + reportMail(x) + '<small class="rep-hint">' + esc(T().rep_mail_hint) + '</small></p>'; }
+  function shareReport(id) {
+    const t = T(), x = (S.reports || []).filter(function (y) { return y.id === id; })[0];
+    if (!x) return;
+    const text = reportText(x);
+    if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.rep_copied); });
+  }
+  function reportSend(x) { return '<button class="chip" data-act="report-share" data-v="' + esc(x.id) + '">' + esc(T().rep_send) + '</button>'; }
+  function reportDone(x) { return '<p class="report done">' + esc(T().rep_thanks) + ' ' + reportSend(x) + '<small class="rep-hint">' + esc(T().rep_hint) + '</small></p>'; }
   function reportRow(r) {
     const t = T();
     const had = (S.reports || []).filter(function (x) { return x.id === r.id; })[0];
@@ -1894,9 +1904,10 @@
         S.reports = (S.reports || []).concat([nr]);
         save(S);
         const box = el.closest('.report');
-        if (box) { box.className = 'report done'; box.innerHTML = esc(T().rep_thanks) + ' ' + reportMail(nr) + '<small class="rep-hint">' + esc(T().rep_mail_hint) + '</small>'; }
+        if (box) { box.className = 'report done'; box.innerHTML = esc(T().rep_thanks) + ' ' + reportSend(nr) + '<small class="rep-hint">' + esc(T().rep_hint) + '</small>'; }
       }
     }
+    else if (act === 'report-share') { shareReport(v); }
     else if (act === 'skin') { if (skinOk(v)) { S.skin = v; save(S); render(); } }
     else if (act === 'level') { if (STEPS[v]) { S.level = v; save(S); render(); } }
     else if (act === 'home') {
