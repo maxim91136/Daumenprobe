@@ -63,7 +63,7 @@ Sichern und Laden per Datei oder Code. Browser können Daten löschen (Safari na
 
 ## Design
 
-Auf dem Desktop breites Layout (Startseite in zwei Spalten, Spielansichten zentriert), auf dem Handy eine Spalte. Dunkles Spielkartenfeeling mit Vollbild-Farbflächen pro Ansicht, Wisch-Karte (rechts = stimmt, links = stimmt nicht, auch per Knopf und Pfeiltasten), Sicherheits-Schieber, Ergebnis in Mint (Treffer) oder Pink (Daneben). Logo: Daumenabdruck aus Wetterkarten-Linien (Isobaren) mit gelbem Punkt. Schrift: Bricolage Grotesque (SIL Open Font License, Datei und Lizenz in `fonts/`). Bewegung nur als Antwort auf Eingaben und mit `prefers-reduced-motion` abschaltbar.
+Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel als fester Hintergrund (atmet langsam, Farbwelten tauschen die Himmelsfarben), Glas-Karten mit Lichtkante, Leuchtziffern für Punkte und Sicherheit, Isobaren-Ringe (der Daumenabdruck) als Muster auf Startseite und Tipp-Karte, federnde Bewegung beim Wechsel der Ansicht. Hell und dunkel automatisch. Ergebnis als Vollbild-Licht in Grün (Treffer) oder Rot (Daneben). Geschichte beim ersten Start: Seefahrer messen den Himmel mit dem Daumen („Orden der Daumen“). Desktop breit, Handy eine Spalte. Schrift: Systemschrift (SF Pro auf Apple-Geräten). Bewegung nur als Antwort auf Eingaben und mit `prefers-reduced-motion` abschaltbar. Die neue Schicht steht am Ende von `style.css` ("v5 Horizont") und überschreibt die älteren Regeln darüber.
 
 ## Dateien
 

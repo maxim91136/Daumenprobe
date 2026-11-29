@@ -176,7 +176,7 @@
         alm: ['Zeitreisender', 'Einen Almanach-Tag mit allen drei Fragen zu Ende gespielt.']
       },
       story_title: 'Der Orden der Daumen',
-      story: 'Es gibt einen alten Brauch: Wer wissen will, woher der Wind weht, hält den Daumen hoch. Du bist neu im Orden der Daumen. Tippe, lass die Welt nachmessen und steige auf, bis du den Himmel lesen kannst wie ein Buch.',
+      story: 'Seefahrer maßen den Himmel mit dem Daumen: Eine Daumenbreite über dem Horizont, und sie wussten, wie spät es war. Pi mal Daumen, aber oft genau genug. Du bist neu im Orden der Daumen. Tippe, sag, wie sicher du bist, und lass die Welt nachmessen.',
       rank_lore: [
         'Der Daumen ist unten. Gleich geht er hoch.',
         'Du riechst den Regen, bevor er fällt. Meistens.',
@@ -422,7 +422,7 @@
         alm: ['Time traveller', 'Finished an Almanac day with all three questions.']
       },
       story_title: 'The Order of the Thumbs',
-      story: 'There is an old custom: whoever wants to know where the wind blows holds up a thumb. You are new to the Order of the Thumbs. Tip, let the world measure itself and climb until you can read the sky like a book.',
+      story: 'Sailors once measured the sky with a thumb: one thumb-width above the horizon, and they knew the hour. A rough guess, often good enough. You are new to the Order of the Thumbs. Tip, say how sure you are, and let the world measure itself.',
       rank_lore: [
         'Thumb is down. It will go up soon.',
         'You smell the rain before it falls. Mostly.',
@@ -950,7 +950,7 @@
   }
 
   /* ---------- Ansichten ---------- */
-  const THEME_HEX = { home: '#3a2cff', c0: '#3a2cff', c1: '#ffe45c', c2: '#ff7a1a', c3: '#43c7ff', yes: '#19e0a0', no: '#ff3b8d', hit: '#19e0a0', miss: '#ff3b8d', wait: '#ffe45c' };
+  const THEME_HEX = { home: '#070a1c', c0: '#070a1c', c1: '#070a1c', c2: '#070a1c', c3: '#070a1c', yes: '#0c7a4a', no: '#a5231d', hit: '#0c7a4a', miss: '#a5231d', wait: '#070a1c' };
   function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
   function claimTheme(claim) { return 'c' + (hashStr(JSON.stringify(claim)) % 4); }
   function themeFor() {
@@ -1282,6 +1282,7 @@
 
     const peak = DP.peak(S.tips);
     const rk = rankFor(peak), sk = streakDays();
+    if (!S.tips.length) h += '<section class="story">' + '<svg class="art" viewBox="0 0 320 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2370"/><stop offset=".62" stop-color="#8a3fa8"/><stop offset="1" stop-color="#ff8a5a"/></linearGradient><radialGradient id="su" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffb35a"/><stop offset="1" stop-color="#ff6a5a"/></radialGradient><linearGradient id="th" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b0d22"/><stop offset="1" stop-color="#1d1f44"/></linearGradient></defs><rect width="320" height="150" fill="url(#sk)"/><g stroke="#fff" stroke-opacity=".5" stroke-width="1.2"><path d="M0 118H320"/>' + [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32].map(function (i) { return '<path d="M' + (i * 10) + ' 118v' + (i % 5 ? 5 : 10) + '"/>'; }).join('') + '</g><circle class="sun" cx="188" cy="96" r="30" fill="url(#su)"/><g class="thumbfig"><rect x="160" y="62" width="40" height="110" rx="20" fill="url(#th)"/><rect x="128" y="112" width="104" height="70" rx="26" fill="url(#th)"/><path d="M163 84c0-12 6-19 17-19" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/></g></svg>' + '<div class="txt"><h2>' + esc(t.story_title) + '</h2><p>' + esc(t.story) + '</p></div></section>';
     h += '<div class="cols"><div class="col col-a">';
     h += '<div class="hero"><b class="hero-n">' + signed(st.pts + almS().pts) + '</b><span class="hero-l">' + esc(t.stat_pts) + '</span>' +
       '<div class="rank"><div class="rank-top"><b>' + esc(rk.name) + '</b>' + (sk ? '<span class="flame">' + ico('flame') + ' ' + esc(sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) + '</span>' : '') + '</div>' +
@@ -1311,7 +1312,6 @@
     if (left > 0) h += '<p class="hint">' + esc(fill(t.left, { n: left })) + '</p>';
     else h += '<p class="small" style="margin:14px 0 0;text-align:center">' + esc(t.goDone) + '</p>';
 
-    if (!S.tips.length) h += '<section class="story"><h2>' + esc(t.story_title) + '</h2><p>' + esc(t.story) + '</p></section>';
     h += rulesSheet();
     h += badgeShelf();
     h += passShelf();
@@ -1792,6 +1792,7 @@
     document.documentElement.lang = S.lang;
     const views = { faq: viewFaq, home: viewHome, tip: viewTip, conf: viewConf, result: viewResult, later: viewLater, alm: viewAlm, duelend: viewDuelEnd, examend: viewExamEnd };
     const theme = themeFor();
+    root.classList.toggle('enter', document.body.getAttribute('data-view') !== ui.view);
     document.body.setAttribute('data-theme', theme);
     document.body.setAttribute('data-view', ui.view);
     document.body.setAttribute('data-skin', activeSkin());
