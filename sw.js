@@ -1,6 +1,6 @@
 /* Offline-Hülle: gleiche Herkunft zuerst aus dem Netz (damit Updates sofort da sind), sonst aus dem Speicher. Messdaten laufen nie darüber. */
 const CACHE = 'daumenprobe-shell';
-const SHELL = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'fonts/bricolage.woff2', 'manifest.webmanifest', 'icon-192.png'];
+const SHELL = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });

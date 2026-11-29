@@ -63,11 +63,11 @@ Sichern und Laden per Datei oder Code. Browser können Daten löschen (Safari na
 
 ## Design
 
-Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel als fester Hintergrund (atmet langsam, Farbwelten tauschen die Himmelsfarben), Glas-Karten mit Lichtkante, Leuchtziffern für Punkte und Sicherheit, Isobaren-Ringe (der Daumenabdruck) als Muster auf Startseite und Tipp-Karte, federnde Bewegung beim Wechsel der Ansicht. Hell und dunkel automatisch. Ergebnis als Vollbild-Licht in Grün (Treffer) oder Rot (Daneben). Geschichte beim ersten Start: Seefahrer messen den Himmel mit dem Daumen („Orden der Daumen“). Desktop breit, Handy eine Spalte. Schrift: Systemschrift (SF Pro auf Apple-Geräten). Bewegung nur als Antwort auf Eingaben und mit `prefers-reduced-motion` abschaltbar. Die neue Schicht steht am Ende von `style.css` ("v5 Horizont") und überschreibt die älteren Regeln darüber.
+Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel als fester Hintergrund (atmet langsam, Farbwelten tauschen die Himmelsfarben), Glas-Karten mit Lichtkante, Leuchtziffern für Punkte und Sicherheit, Isobaren-Ringe (der Daumenabdruck) als Muster auf Startseite und Tipp-Karte, federnde Bewegung beim Wechsel der Ansicht. Hell und dunkel automatisch. Ergebnis als Vollbild-Licht in Grün (Treffer) oder Rot (Daneben). Geschichte beim ersten Start: Seefahrer messen den Himmel mit dem Daumen („Orden der Daumen“). Desktop breit, Handy eine Spalte. Schrift: Systemschrift (SF Pro auf Apple-Geräten). Bewegung nur als Antwort auf Eingaben und mit `prefers-reduced-motion` abschaltbar. `style.css` ist eine einzige Schicht ohne überschriebene Altregeln. Keine Live-Weichzeichner (backdrop-filter) und kein bewegter Hintergrund, damit das Scrollen auf dem Handy flüssig bleibt; die Seite ist horizontal fest.
 
 ## Dateien
 
-- `index.html`, `style.css`, `fonts/`: Oberfläche und Schrift
+- `index.html`, `style.css`: Oberfläche (Systemschrift, keine eigene Schriftdatei)
 - `logic.js`: Punkte, Kalibrierung, Messregeln, Mond, Zusammenführen von Sicherungen (ohne Browser-Abhängigkeit, mit Node testbar)
 - `app.js`: Ablauf, Texte (DE/EN), Messung per fetch, Speicher, Ränge, Abzeichen, Duell, Prüfung
 - `sw.js`, `manifest.webmanifest`, Symbole: PWA
