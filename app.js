@@ -75,7 +75,7 @@
       next: 'Weiter', home: 'Zur Startseite',
       err: 'Die Messung hat gerade nicht geklappt. Dein Tipp wird erst gezählt, wenn gemessen wurde.',
       retry: 'Nochmal messen',
-      cancel: 'Verwerfen (zählt als Versuch)',
+      cancel: 'Verwerfen', cancel_cost: 'Kostet 1 deiner 10 Fragen heute. Punkte verlierst du nicht.', cancel_later: 'Später weiterspielen', cancel_later_sub: 'Kostet nichts, es geht hier weiter.', cancel_free: 'Zurück', cancel_free_sub: 'Messung ausgefallen, zählt nicht.',
       waiting: 'Wartet auf morgen',
       open_title: 'Offene Behauptungen',
       resolve: 'Jetzt auflösen',
@@ -325,7 +325,7 @@
       next: 'Next', home: 'Home',
       err: 'The measurement did not work right now. Your tip only counts once it has been measured.',
       retry: 'Measure again',
-      cancel: 'Discard (counts as an attempt)',
+      cancel: 'Discard', cancel_cost: 'Uses 1 of your 10 claims today. You lose no points.', cancel_later: 'Continue later', cancel_later_sub: 'Costs nothing, you pick up right here.', cancel_free: 'Back', cancel_free_sub: 'Measurement failed, does not count.',
       waiting: 'Waiting for tomorrow',
       open_title: 'Open claims',
       resolve: 'Resolve now',
@@ -1056,7 +1056,8 @@
     flame: '<path d="M12 3C13 8 18 10 18 15A6 6 0 0 1 6 15C6 12 8 10.5 9 8C10.5 9.5 11 10.5 12 11C12.5 8 11.5 6 12 3Z"/>',
     swords: '<path d="M5 5L17 17M19 5L7 17"/><path d="M15 19L20 14M4 14L9 19"/>',
     point: '<path d="M9 11V5A1.5 1.5 0 0 1 12 5V11M12 10V9A1.5 1.5 0 0 1 15 9V11M15 11A1.5 1.5 0 0 1 18 11V16C18 19 16 21 13 21H11C8 21 6 19 5 17L3 13C2.5 12 4 11 5 12L9 15"/>',
-    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7V12L15 14"/>'
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7V12L15 14"/>',
+    alert: '<path d="M12 3L22 20H2Z"/><path d="M12 10V14M12 17.5V17.6"/>'
   };
   function ico(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>'; }
   function rowDots(row) { return '<span class="sqs">' + row.split('').map(function (c) { return '<i class="sq ' + (c === 'h' ? 'h' : 'm') + '"></i>'; }).join('') + '</span>'; }
@@ -1409,6 +1410,16 @@
     return h + '</main>';
   }
 
+  /* Verwerfen-Knopf: sagt je nach Modus klar, was es kostet */
+  function cancelBtn() {
+    const t = T();
+    if (ui.practice) return '<button class="linkbtn" data-act="home">' + esc(t.home) + '</button>';
+    let main, sub, cls;
+    if (ui.duel || ui.exam || ui.daily) { main = t.cancel_later; sub = t.cancel_later_sub; cls = 'free'; }
+    else if (ui.error || S.beta) { main = t.cancel_free; sub = ui.error ? t.cancel_free_sub : ''; cls = 'free'; }
+    else { main = t.cancel; sub = t.cancel_cost; cls = 'cost'; }
+    return '<button class="discard ' + cls + '" data-act="home"><b>' + (cls === 'cost' ? ico('alert') + ' ' : '') + esc(main) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>';
+  }
   function viewTip() {
     const t = T();
     return topbar() + '<main class="stage"><div class="deck"><div class="swipe" id="swipe">' +
@@ -1420,7 +1431,7 @@
       '<button class="thumb" data-act="tip" data-v="0"><span class="emoji" aria-hidden="true">' + ico('up', 'big down') + '</span>' + esc(t.no) + '</button>' +
       '<button class="thumb" data-act="tip" data-v="1"><span class="emoji" aria-hidden="true">' + ico('up', 'big') + '</span>' + esc(t.yes) + '</button></div>' +
       (S.beta && !ui.practice ? '<button class="chip" data-act="peek">' + esc(t.beta_peek) + '</button>' + (ui.msg ? '<p class="hint">' + esc(ui.msg) + '</p>' : '') : '') +
-      '<button class="linkbtn" data-act="home">' + esc(ui.practice ? t.home : t.cancel) + '</button></main>';
+      cancelBtn() + '</main>';
   }
 
   function stakeFor(c) {
@@ -1449,7 +1460,7 @@
     if (ui.error) h += '<div class="notice" style="margin-top:12px">' + esc(t.err) + '</div><button class="btn" data-act="retry">' + esc(t.retry) + '</button>';
     else h += '<button class="btn" data-act="measure"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.measure) + '</button>';
     if (!ui.busy && ui.backFor !== ui.claim) h += '<button class="btn ghost" data-act="back">← ' + esc(t.back) + '</button>';
-    h += '<button class="linkbtn" data-act="home">' + esc(ui.practice ? t.home : t.cancel) + '</button></main>';
+    h += cancelBtn() + '</main>';
     return h;
   }
 
