@@ -674,16 +674,16 @@
   };
   /* Wikipedia-Vergleich: feste, kinderfreundliche Liste (deutsche Titel, Unterstrich statt Leerzeichen). Nur diese Titel werden abgefragt. */
   const WIKI_GROUPS = [
-    ['Hauskatze', 'Haushund', 'Pferd', 'Löwe', 'Eisbär', 'Braunbär', 'Pinguine', 'Blauwal', 'Weißer_Hai', 'Elefanten', 'Tiger', 'Rotfuchs', 'Gorilla', 'Honigbiene'],
+    ['Hauskatze', 'Haushund', 'Pferd', 'Löwe', 'Eisbär', 'Braunbär', 'Pinguine', 'Blauwal', 'Weißer_Hai', 'Elefanten', 'Tiger', 'Rotfuchs', 'Gorillas', 'Westliche_Honigbiene'],
     ['Mond', 'Sonne', 'Mars_(Planet)', 'Venus_(Planet)', 'Jupiter_(Planet)', 'Saturn_(Planet)', 'Erde', 'Merkur_(Planet)', 'Milchstraße', 'Komet'],
     ['Mount_Everest', 'Alpen', 'Rhein', 'Donau', 'Nordsee', 'Ostsee', 'Sahara', 'Vulkan', 'Regenwald'],
-    ['Pizza', 'Schokolade', 'Kaffee', 'Tee', 'Brot', 'Apfel', 'Banane', 'Käse', 'Honig', 'Speiseeis']
+    ['Pizza', 'Schokolade', 'Kaffee', 'Tee', 'Brot', 'Kulturapfel', 'Banane', 'Käse', 'Honig', 'Speiseeis']
   ];
   /* Themen für die Wikipedia-Vergleiche: je Thema mehrere Gruppen; verglichen wird nur innerhalb einer Gruppe. Nur diese Titel werden abgefragt. */
   const WIKI_THEMES = {
     natur: { cat: 'wissen', tpl: ['wiki', 'wikixnatur', 'wikilnatur'], groups: WIKI_GROUPS },
     hist: { cat: 'geschichte', tpl: ['wikihist', 'wikixhist', 'wikilhist'], groups: [['Römisches_Reich', 'Mittelalter', 'Steinzeit', 'Wikinger', 'Dinosaurier', 'Pharao', 'Apollo_11', 'Berliner_Mauer', 'Albert_Einstein', 'Leonardo_da_Vinci', 'Isaac_Newton', 'Marie_Curie', 'Christoph_Kolumbus', 'Johannes_Gutenberg', 'Olympische_Spiele', 'Pyramiden_von_Gizeh', 'Alexander_der_Große', 'Napoleon_Bonaparte', 'Ritter', 'Kolosseum', 'Eiszeit', 'Dampfmaschine', 'Buchdruck', 'Mumie', 'Piraterie', 'Antike', 'Renaissance', 'Industrielle_Revolution']] },
-    sport: { cat: 'sport', tpl: ['wikisport', 'wikixsport', 'wikilsport'], groups: [['Fußball-Weltmeisterschaft', 'UEFA_Champions_League', 'FC_Bayern_München', 'Borussia_Dortmund', 'Real_Madrid', 'FC_Barcelona', 'Formel_1', 'Tour_de_France', 'Wimbledon_Championships', 'Eishockey', 'Skispringen', 'Biathlon', 'Tischtennis', 'Rugby', 'Judo', 'Basketball', 'Handball', 'Radsport', 'Leichtathletik', 'Volleyball', 'Badminton', 'Rudern', 'Segeln', 'Turnen', 'Skateboard', 'Surfen', 'Bogenschießen', 'Olympische_Sommerspiele', 'Olympische_Winterspiele']] },
+    sport: { cat: 'sport', tpl: ['wikisport', 'wikixsport', 'wikilsport'], groups: [['Fußball-Weltmeisterschaft', 'UEFA_Champions_League', 'FC_Bayern_München', 'Borussia_Dortmund', 'Real_Madrid', 'FC_Barcelona', 'Formel_1', 'Tour_de_France', 'Wimbledon_Championships', 'Eishockey', 'Skispringen', 'Biathlon', 'Tischtennis', 'Rugby', 'Judo', 'Basketball', 'Handball', 'Radsport', 'Leichtathletik', 'Volleyball', 'Badminton', 'Rudern', 'Segeln', 'Turnen', 'Skateboard', 'Wellenreiten', 'Bogenschießen', 'Olympische_Sommerspiele', 'Olympische_Winterspiele']] },
     geo: { cat: 'geografie', tpl: ['wikigeo', 'wikixgeo', 'wikilgeo'], groups: [
       ['Deutschland', 'Frankreich', 'Italien', 'Spanien', 'Portugal', 'Österreich', 'Schweiz', 'Polen', 'Norwegen', 'Schweden', 'Finnland', 'Island', 'Irland', 'Griechenland', 'Türkei', 'Ägypten', 'Marokko', 'Kenia', 'Südafrika', 'Brasilien', 'Argentinien', 'Chile', 'Mexiko', 'Kanada', 'Japan', 'China', 'Indien', 'Thailand', 'Indonesien', 'Australien', 'Neuseeland', 'Peru', 'Kuba', 'Niederlande', 'Belgien', 'Dänemark'],
       ['Berlin', 'Hamburg', 'München', 'Köln', 'Frankfurt_am_Main', 'Stuttgart', 'Wien', 'Zürich', 'Paris', 'London', 'Rom', 'Madrid', 'Barcelona', 'Amsterdam', 'Prag', 'Budapest', 'Athen', 'Istanbul', 'Moskau', 'Tokio', 'Peking', 'Kairo', 'Sydney', 'New_York_City', 'Rio_de_Janeiro', 'Venedig', 'Lissabon', 'Kopenhagen', 'Oslo', 'Stockholm']] }
@@ -1905,14 +1905,14 @@
   function stWiki() {
     if (ui.st && ui.st.wikiRunning) return;
     ui.st = ui.st || { rows: [] };
-    ui.st.wikiRunning = true; ui.st.wiki = { done: 0, total: WIKI_ALL.length, missing: [], redirects: [], error: '' }; render();
+    ui.st.wikiRunning = true; ui.st.wiki = { done: 0, total: WIKI_ALL.length, missing: [], redirects: [], disamb: [], error: '' }; render();
     const all = WIKI_ALL.slice();
     (function next() {
       const part = all.splice(0, 40);
       if (!part.length) { ui.st.wikiRunning = false; render(); return; }
-      fetchJson('https://de.wikipedia.org/w/api.php?action=query&prop=info&redirects=1&format=json&origin=*&titles=' + encodeURIComponent(part.join('|'))).then(function (j) {
+      fetchJson('https://de.wikipedia.org/w/api.php?action=query&prop=info%7Cpageprops&ppprop=disambiguation&redirects=1&format=json&origin=*&titles=' + encodeURIComponent(part.join('|'))).then(function (j) {
         const q = j && j.query || {};
-        Object.keys(q.pages || {}).forEach(function (k) { if (q.pages[k].missing !== undefined || q.pages[k].invalid !== undefined) ui.st.wiki.missing.push(q.pages[k].title); });
+        Object.keys(q.pages || {}).forEach(function (k) { if (q.pages[k].missing !== undefined || q.pages[k].invalid !== undefined) ui.st.wiki.missing.push(q.pages[k].title); else if (q.pages[k].pageprops && q.pages[k].pageprops.disambiguation !== undefined) ui.st.wiki.disamb.push(q.pages[k].title); });
         (q.redirects || []).forEach(function (r) { ui.st.wiki.redirects.push(r.from + ' → ' + r.to); });
         ui.st.wiki.done += part.length; render(); setTimeout(next, 300);
       }, function (e) { ui.st.wiki.error = String(e && e.message || e); ui.st.wikiRunning = false; render(); });
@@ -1921,7 +1921,7 @@
   function stReport() {
     const st = ui.st || { rows: [] }, L = ['Daumenprobe Selbsttest ' + new Date().toISOString(), navigator.userAgent];
     st.rows.forEach(function (r) { L.push((r.state === 'ok' ? 'OK   ' : r.state === 'fail' ? 'FEHL ' : '...  ') + r.tpl + (r.info ? ': ' + r.info : '')); });
-    if (st.wiki) L.push('Wikipedia-Titel: ' + st.wiki.done + '/' + st.wiki.total + ' geprüft, fehlend: ' + (st.wiki.missing.join(', ') || 'keine') + (st.wiki.redirects.length ? ', Weiterleitungen: ' + st.wiki.redirects.join(', ') : '') + (st.wiki.error ? ', Fehler: ' + st.wiki.error : ''));
+    if (st.wiki) L.push('Wikipedia-Titel: ' + st.wiki.done + '/' + st.wiki.total + ' geprüft, fehlend: ' + (st.wiki.missing.join(', ') || 'keine') + (st.wiki.redirects.length ? ', Weiterleitungen: ' + st.wiki.redirects.join(', ') : '') + ', Begriffsklärungen: ' + (st.wiki.disamb.join(', ') || 'keine') + (st.wiki.error ? ', Fehler: ' + st.wiki.error : ''));
     return L.join('\n');
   }
   function viewSelftest() {
@@ -1939,7 +1939,8 @@
     }
     h += '<button class="btn ghost" data-act="st-wiki"' + (st.wikiRunning ? ' disabled' : '') + '>Wikipedia-Titel prüfen (' + WIKI_ALL.length + ')</button>';
     if (st.wiki) {
-      h += '<p class="st-sum">' + st.wiki.done + ' von ' + st.wiki.total + ' geprüft · <b class="' + (st.wiki.missing.length ? 'pts-neg' : 'pts-pos') + '">' + st.wiki.missing.length + ' fehlen</b>' + (st.wiki.redirects.length ? ' · ' + st.wiki.redirects.length + ' Weiterleitungen' : '') + '</p>' +
+      h += '<p class="st-sum">' + st.wiki.done + ' von ' + st.wiki.total + ' geprüft · <b class="' + (st.wiki.missing.length ? 'pts-neg' : 'pts-pos') + '">' + st.wiki.missing.length + ' fehlen</b>' + (st.wiki.redirects.length ? ' · ' + st.wiki.redirects.length + ' Weiterleitungen' : '') + ' · <b class="' + (st.wiki.disamb.length ? 'pts-neg' : 'pts-pos') + '">' + st.wiki.disamb.length + ' Begriffsklärungen</b></p>' +
+        (st.wiki.disamb.length ? '<p class="small">Begriffsklärungen: ' + esc(st.wiki.disamb.join(', ')) + '</p>' : '') +
         (st.wiki.error ? '<p class="small pts-neg">' + esc(st.wiki.error) + '</p>' : '') +
         (st.wiki.missing.length ? '<p class="small">Fehlend: ' + esc(st.wiki.missing.join(', ')) + '</p>' : '') +
         (st.wiki.redirects.length ? '<p class="small">Weiterleitungen: ' + esc(st.wiki.redirects.join(', ')) + '</p>' : '');
