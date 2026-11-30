@@ -1854,6 +1854,7 @@
   const ALM_N = 3, ALM_HIT = 4, ALM_ALL = 4;
   const ALM_NO = /krieg|schlacht|mord|attentat|anschlag|massaker|hinricht|terror|holocaust|völkermord|genozid|hitler|nazi|nationalsozial|\bns-|getötet|\btote[nr]?\b|\btod|opfer|selbstmord|suizid|absturz|abgestürzt|unglück|katastroph|erdbeben|überschwemm|\bflut|seuche|\bpest\b|epidemie|pandemie|hunger|folter|vergewalt|geisel|entführ|bombe|angriff|invasion|besetz|erschoss|hingerichtet|gefangen|sklav|verbrech|\bwaffe|waffen|rebellion|aufstand|putsch|kämpf|sprengstoff|\bbrand\b|brannte|feuer|explosion|ertrunk|untergang|versenk|unfall|stirbt|sterben|starb|ums leben|vergift|drogen|konzentrationslager|deport|vertreib|ethnisch|armee|militär|soldat|truppen|\bwar\b|battle|murder|assassin|attack|massacre|execut|terror|holocaust|genocide|nazi|killed|\bdead\b|death|victim|suicide|crash|disaster|earthquake|flood|plague|epidemic|famine|torture|hostage|kidnap|bomb|invasion|occup|\bshot\b|prisoner|slave|crime|weapon|uprising|\bcoup\b|explosion|drown|\bsank\b|accident|\bdies\b|\bdied\b|poison|deport|riot|siege|troops|military|soldier|shipwreck|\bfire\b|\bmassacre/i;
   const ALM_YES = /erfind|eröffn|entdeck|landung|landet|premiere|weltmeister|olympi|gründ|uraufführ|\berste[rnms]?\b|\bstart|rakete|patent|weltrekord|veröffentlich|erscheint|\bfilm|\boper\b|roman|musical|fernseh|radio|telefon|computer|internet|satellit|raumfahr|astronaut|\bmond|\bmars\b|sonde|eisenbahn|brücke|turm|museum|\bzoo\b|universität|nobelpreis|erstmals|krönung|invent|discover|opens|opened|launch|landed|premiere|founded|first|record|champion|olympic|satellite|spacecraft|astronaut|moon|telephone|patent|published|released|bridge|tower|museum|university|nobel/i;
+  const ALM_DULL = /uraufführ|uraufgeführt|erstaufführ|\boper\b|\bopern|operette|ballett|sinfonie|symphon|schauspiel|\bdrama|theaterstück|singspiel|\bopera\b|operetta|ballet|symphony|\bplay\b/i;
   function almS() { if (!S.alm || typeof S.alm !== 'object') S.alm = { pts: 0, days: {} }; if (!S.alm.days) S.alm.days = {}; return S.alm; }
   function almToday() { return almS().days[utcKey()] || []; }
   function almDone() { return almToday().length; }
@@ -1872,9 +1873,12 @@
     }).sort(function (a, b) { return a.text < b.text ? -1 : a.text > b.text ? 1 : 0; });
     const r = mulberry(hashStr('alm:' + key + ':' + lang));
     const shuffle = function (a) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const tmp = x[i]; x[i] = x[j]; x[j] = tmp; } return x; };
-    const good = shuffle(ok.filter(function (e) { return ALM_YES.test(e.text); }));
-    const rest = shuffle(ok.filter(function (e) { return !ALM_YES.test(e.text); }));
-    const chosen = good.concat(rest).slice(0, ALM_N);
+    /* Opern- und Theater-Uraufführungen kennt kaum jemand und die Liste ist voll davon: nur nehmen, wenn sonst nichts da ist. */
+    const dull = function (e) { return ALM_DULL.test(e.text); };
+    const good = shuffle(ok.filter(function (e) { return ALM_YES.test(e.text) && !dull(e); }));
+    const rest = shuffle(ok.filter(function (e) { return !ALM_YES.test(e.text) && !dull(e); }));
+    const last = shuffle(ok.filter(dull));
+    const chosen = good.concat(rest, last).slice(0, ALM_N);
     return chosen.map(function (e) {
       const truth = r() < 0.5;
       let y = e.year;
