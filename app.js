@@ -806,11 +806,14 @@
     const k = DP.dayKey();
     const todays = S.tips.filter(function (x) { return !x.daily && !x.duel && !x.exam && DP.dayKey(new Date(x.ts)) === k && x.claim; }).sort(function (a, b) { return a.ts - b.ts; });
     const recent = todays.slice(-3).reduce(function (a, x) { return a.concat([x.claim.city, x.claim.city2]); }, []);
+    const seen = {};
+    todays.forEach(function (x) { seen[JSON.stringify(x.claim)] = 1; });
     let c;
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 16; i++) {
       HARD = S.level === 'l';
       try { c = MAKERS[balanced(pool, todays.map(function (x) { return x.claim.tpl; }), true)](); } finally { HARD = false; }
-      if (!c.city || recent.indexOf(c.city) < 0) break;
+      /* nicht dieselbe Behauptung zweimal am Tag (z. B. die Mondfrage) und keine Stadt aus den letzten drei */
+      if (!seen[JSON.stringify(c)] && (!c.city || recent.indexOf(c.city) < 0)) break;
     }
     return c;
   }
