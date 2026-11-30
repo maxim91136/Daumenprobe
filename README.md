@@ -90,7 +90,7 @@ Grenzen liegen nahe am Üblichen (Monatsmittel der Stadt für Temperatur, typisc
 
 ## Selbsttest
 
-`https://daumenprobe.com/#selftest` (nicht verlinkt) misst jeden Fragetyp einmal live im Browser und zeigt je Typ „ok“ mit Messwert oder den Fehler. Zweiter Knopf prüft alle festen Wikipedia-Titel gegen die deutsche Wikipedia (fehlende Titel, Weiterleitungen). „Bericht senden oder kopieren“ gibt das Ergebnis als Text aus. Zählt nirgends und ändert keinen Spielstand. Stand 30.11.2026: Sonnenwind, Kp (neues Format) und Erdbeben sind gegen echte Antworten geprüft (Auswertung, nicht im Browser); der Lauf des Selbsttests im echten Browser steht noch aus.
+`https://daumenprobe.com/#selftest` (nicht verlinkt) misst jeden Fragetyp einmal live im Browser und zeigt je Typ „ok“ mit Messwert oder den Fehler. Zweiter Knopf prüft alle festen Wikipedia-Titel gegen die deutsche Wikipedia (fehlende Titel, Weiterleitungen). „Bericht senden oder kopieren“ gibt das Ergebnis als Text aus. Zählt nirgends und ändert keinen Spielstand. Stand 30.11.2026: Im echten Browser (iPhone, Safari) gelaufen, alle 35 Fragetypen „ok“, also Wetter, Luft, Erdbeben, ISS, Sonnenwind, Kp und alle Wikipedia-Typen. Offen: die Titelprüfung (zweiter Knopf). Verdacht: Einige Titel sind Weiterleitungen und liefern deshalb viel zu kleine Aufrufzahlen (z. B. „Apfel“ 25, „Honigbiene“ 4 Aufrufe).
 
 ## Freies Spiel
 
