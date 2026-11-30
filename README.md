@@ -88,6 +88,10 @@ Nur Spielpunkte, nie echtes Geld. Nur messbare Behauptungen mit Datenquelle und 
 ## Schwierigkeit „Schwer“
 Grenzen liegen nahe am Üblichen (Monatsmittel der Stadt für Temperatur, typische Werte für Wind, Luft, Erdbeben, Druck). Wer das Klima kennt, hat einen Vorteil; volle Punkte. Leicht und Mittel behalten die groben Grenzen. Die Monatsmittel sind gerundete Näherungswerte (siehe NORMS in app.js).
 
+## Themenmischung
+
+Die Behauptungen eines Tages werden über die Themen ausgeglichen gezogen. Seit 30.11.2026 zählen alle Wikipedia-Fragen (Aufrufe, Länge, Sprachvergleich) dabei als ein Thema; vorher belegten sie drei Kategorien und machten gut 4 von 10 Fragen aus (Tester-Rückmeldung „Aufruf-Fragen kommen zu häufig“), jetzt etwa 2 von 10. Gilt für das normale und das freie Spiel. Tagesfrage, Duell und Prüfung ziehen weiter nach dem alten Verfahren, damit feste Reihen für alle gleich bleiben.
+
 ## Selbsttest
 
 `https://daumenprobe.com/#selftest` (nicht verlinkt) misst jeden Fragetyp einmal live im Browser und zeigt je Typ „ok“ mit Messwert oder den Fehler. Zweiter Knopf prüft alle festen Wikipedia-Titel gegen die deutsche Wikipedia (fehlende Titel, Weiterleitungen). „Bericht senden oder kopieren“ gibt das Ergebnis als Text aus. Zählt nirgends und ändert keinen Spielstand. Stand 30.11.2026: Im echten Browser (iPhone, Safari) gelaufen, alle 35 Fragetypen „ok“, also Wetter, Luft, Erdbeben, ISS, Sonnenwind, Kp und alle Wikipedia-Typen. Titelprüfung gelaufen (166 Titel, keiner fehlt): drei Weiterleitungen und eine Begriffsklärung gefunden und ersetzt (Honigbiene → Westliche_Honigbiene, Gorilla → Gorillas, Surfen → Wellenreiten, Apfel → Kulturapfel), weil die Aufrufzahlen sonst viel zu klein ausfallen. Die Titelprüfung meldet seitdem auch Begriffsklärungsseiten; der erweiterte Lauf fand drei weitere, ebenfalls ersetzt (Pferd → Hauspferd, Banane → Dessertbanane, Eiszeit → Eiszeitalter). Abschlusslauf am 30.11.2026: 166 von 166 Titeln geprüft, keiner fehlt, keine Weiterleitungen, keine Begriffsklärungen.

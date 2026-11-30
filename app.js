@@ -553,11 +553,13 @@
   const SHARED_POOL = ['temp', 'isday', 'rain', 'wind', 'iss', 'quake', 'quakemax', 'aqi', 'winddir', 'daylen', 'moon', 'pressure', 'humidity', 'cloud', 'warmer', 'sunhigh', 'aurora', 'wiki', 'wikihist', 'wikisport', 'isssun', 'isseast', 'solarwind', 'wikisize'];
   /* Erst die Kategorie, dann das Thema: Wetter, Luft, Erde, Weltraum, Himmel, Zeit wechseln sich ab. */
   const CAT_OF = { temp: 'w', isday: 'w', rain: 'w', wind: 'w', cloud: 'w', humidity: 'w', pressure: 'w', winddir: 'w', warmer: 'w', tomorrow: 'w', aqi: 'w', quake: 'erde', quakemax: 'erde', iss: 'raum', aurora: 'raum', isssun: 'raum', isseast: 'raum', solarwind: 'raum', wikisize: 'wissen', moon: 'himmel', daylen: 'himmel', sunhigh: 'himmel', clock: 'zeit' };
-  function balanced(pool, used) {
+  /* one = true: alle Wikipedia-Fragen zählen als ein Thema, sonst kämen sie über drei Kategorien zu oft. Feste Reihen (Tagesfrage, Duell, Prüfung) bleiben beim alten Verfahren, damit sie für alle gleich bleiben. */
+  function balanced(pool, used, one) {
     const cats = {};
-    pool.forEach(function (t) { (cats[CAT_OF[t]] = cats[CAT_OF[t]] || []).push(t); });
+    const catOf = function (t) { return one && (WIKI_TPL[t] || t === 'wikisize') ? 'wiki' : CAT_OF[t]; };
+    pool.forEach(function (t) { (cats[catOf(t)] = cats[catOf(t)] || []).push(t); });
     const names = Object.keys(cats);
-    const cnt = function (c) { return used.filter(function (t) { return CAT_OF[t] === c; }).length; };
+    const cnt = function (c) { return used.filter(function (t) { return catOf(t) === c; }).length; };
     const min = Math.min.apply(null, names.map(cnt));
     const cat = pick(names.filter(function (c) { return cnt(c) === min; }));
     const fresh = cats[cat].filter(function (t) { return used.indexOf(t) < 0; });
@@ -745,7 +747,7 @@
     let c;
     for (let i = 0; i < 8; i++) {
       HARD = S.level === 'l';
-      try { c = MAKERS[balanced(pool, todays.map(function (x) { return x.claim.tpl; }))](); } finally { HARD = false; }
+      try { c = MAKERS[balanced(pool, todays.map(function (x) { return x.claim.tpl; }), true)](); } finally { HARD = false; }
       if (!c.city || recent.indexOf(c.city) < 0) break;
     }
     return c;
