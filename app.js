@@ -728,6 +728,67 @@
     };
   }
   Object.keys(WIKI_TPL).forEach(function (n) { MAKERS[n] = wikiMaker(n); });
+
+  /* ---------- Schätzfragen aus Wikidata (offene Datenbank hinter Wikipedia): Höhe, Länge, Einwohner.
+     Feste Listen deutscher Wikipedia-Titel; verglichen wird nur innerhalb einer Liste. Der Wert kommt live aus Wikidata.
+     Noch nicht in den POOLS: erst nach der Werteprüfung im Selbsttest (#selftest) freischalten. ---------- */
+  const FACTS = {
+    fberg: { prop: 'P2044', kind: 'len', div: 1, list: ['Mount_Everest', 'K2', 'Mont_Blanc', 'Matterhorn', 'Zugspitze', 'Großglockner', 'Watzmann', 'Brocken', 'Eiger', 'Aconcagua', 'Denali', 'Elbrus', 'Ätna', 'Vesuv', 'Ben_Nevis', 'Kilimandscharo'] },
+    fbau: { prop: 'P2048', kind: 'len', div: 1, list: ['Eiffelturm', 'Kölner_Dom', 'Burj_Khalifa', 'Berliner_Fernsehturm', 'Empire_State_Building', 'Ulmer_Münster', 'Freiheitsstatue', 'Schiefer_Turm_von_Pisa', 'Elbphilharmonie', 'Cheops-Pyramide', 'Petersdom', 'Brandenburger_Tor'] },
+    ffluss: { prop: 'P2043', kind: 'len', div: 1000, list: ['Rhein', 'Donau', 'Elbe', 'Nil', 'Amazonas', 'Wolga', 'Themse', 'Seine', 'Main', 'Mosel', 'Weser', 'Oder', 'Ganges', 'Mississippi_River', 'Jangtsekiang', 'Loire', 'Tiber', 'Rhone', 'Inn'] },
+    fland: { prop: 'P1082', kind: 'count', div: 1, list: WIKI_THEMES.geo.groups[0] },
+    fstadt: { prop: 'P1082', kind: 'count', div: 1, list: WIKI_THEMES.geo.groups[1] }
+  };
+  const FACT_TXT = {
+    de: {
+      claims: { fberg: 'Der Berg „{X}“ ist höher als der Berg „{Y}“.', fbau: 'Das Bauwerk „{X}“ ist höher als das Bauwerk „{Y}“.', ffluss: 'Der Fluss „{X}“ ist länger als der Fluss „{Y}“.', fland: 'Das Land „{X}“ hat mehr Einwohner als das Land „{Y}“.', fstadt: 'Die Stadt „{X}“ hat mehr Einwohner als die Stadt „{Y}“.' },
+      rules: { fberg: 'Stimmt, wenn Wikidata (die offene Datenbank hinter Wikipedia) für „{X}“ jetzt eine größere Höhe über dem Meer angibt als für „{Y}“. Gleichstand zählt als nein.', fbau: 'Stimmt, wenn Wikidata (die offene Datenbank hinter Wikipedia) für „{X}“ jetzt eine größere Höhe angibt als für „{Y}“. Gleichstand zählt als nein.', ffluss: 'Stimmt, wenn Wikidata (die offene Datenbank hinter Wikipedia) für „{X}“ jetzt eine größere Länge angibt als für „{Y}“. Gleichstand zählt als nein.', fland: 'Stimmt, wenn Wikidata (die offene Datenbank hinter Wikipedia) für „{X}“ jetzt eine höhere Einwohnerzahl angibt als für „{Y}“. Gleichstand zählt als nein.', fstadt: 'Stimmt, wenn Wikidata (die offene Datenbank hinter Wikipedia) für „{X}“ jetzt eine höhere Einwohnerzahl angibt als für „{Y}“. Gleichstand zählt als nein.' },
+      measure_msg: { fberg: 'Laut Wikidata: „{X}“ {a} m, „{Y}“ {b} m.', fbau: 'Laut Wikidata: „{X}“ {a} m, „{Y}“ {b} m.', ffluss: 'Laut Wikidata: „{X}“ {a} km, „{Y}“ {b} km.', fland: 'Laut Wikidata: „{X}“ {a} Einwohner, „{Y}“ {b} Einwohner.', fstadt: 'Laut Wikidata: „{X}“ {a} Einwohner, „{Y}“ {b} Einwohner.' }
+    },
+    en: {
+      claims: { fberg: 'The mountain “{X}” is higher than the mountain “{Y}”.', fbau: 'The structure “{X}” is taller than the structure “{Y}”.', ffluss: 'The river “{X}” is longer than the river “{Y}”.', fland: 'The country “{X}” has more inhabitants than the country “{Y}”.', fstadt: 'The city “{X}” has more inhabitants than the city “{Y}”.' },
+      rules: { fberg: 'True if Wikidata (the open database behind Wikipedia) currently gives a greater elevation above sea level for “{X}” than for “{Y}”. A tie counts as false.', fbau: 'True if Wikidata (the open database behind Wikipedia) currently gives a greater height for “{X}” than for “{Y}”. A tie counts as false.', ffluss: 'True if Wikidata (the open database behind Wikipedia) currently gives a greater length for “{X}” than for “{Y}”. A tie counts as false.', fland: 'True if Wikidata (the open database behind Wikipedia) currently gives a higher population for “{X}” than for “{Y}”. A tie counts as false.', fstadt: 'True if Wikidata (the open database behind Wikipedia) currently gives a higher population for “{X}” than for “{Y}”. A tie counts as false.' },
+      measure_msg: { fberg: 'According to Wikidata: “{X}” {a} m, “{Y}” {b} m.', fbau: 'According to Wikidata: “{X}” {a} m, “{Y}” {b} m.', ffluss: 'According to Wikidata: “{X}” {a} km, “{Y}” {b} km.', fland: 'According to Wikidata: “{X}” {a} inhabitants, “{Y}” {b} inhabitants.', fstadt: 'According to Wikidata: “{X}” {a} inhabitants, “{Y}” {b} inhabitants.' }
+    }
+  };
+  ['de', 'en'].forEach(function (lg) { ['claims', 'rules', 'measure_msg'].forEach(function (k) { Object.keys(FACTS).forEach(function (n) { I18N[lg][k][n] = FACT_TXT[lg][k][n]; }); }); });
+  Object.keys(FACTS).forEach(function (n) {
+    CAT_OF[n] = 'geografie';
+    MAKERS[n] = function () {
+      const g = FACTS[n].list.filter(function (t) { return !(S.badFacts && S.badFacts[n + ':' + t]); });
+      const x = pick(g); let y = pick(g);
+      while (y === x) y = pick(g);
+      return { tpl: n, x: x, y: y };
+    };
+  });
+  const WD_API = 'https://www.wikidata.org/w/api.php?format=json&origin=*';
+  /* Titel der deutschen Wikipedia -> Wikidata-Kennung (höchstens 50 Titel je Abruf) */
+  function wdIds(titles) {
+    return fetchJson(WD_API + '&action=wbgetentities&sites=dewiki&props=sitelinks&sitefilter=dewiki&titles=' + encodeURIComponent(titles.map(function (t) { return t.replace(/_/g, ' '); }).join('|'))).then(function (j) {
+      const map = {};
+      Object.keys(j && j.entities || {}).forEach(function (id) {
+        const e = j.entities[id], sl = e && e.sitelinks && e.sitelinks.dewiki;
+        if (sl && /^Q\d+$/.test(id)) map[String(sl.title).replace(/ /g, '_')] = id;
+      });
+      return map;
+    });
+  }
+  function wdValue(id, f) {
+    return fetchJson(WD_API + '&action=wbgetclaims&entity=' + id + '&property=' + f.prop).then(function (j) { return DP.factValue(j && j.claims && j.claims[f.prop], f.kind); });
+  }
+  function factData(claim) {
+    const f = FACTS[claim.tpl];
+    const bad = function (t) { S.badFacts = S.badFacts || {}; S.badFacts[claim.tpl + ':' + t] = 1; save(S); throw new Error('Kein Wert in Wikidata: ' + t); };
+    return wdIds([claim.x, claim.y]).then(function (ids) {
+      if (!ids[claim.x]) bad(claim.x);
+      if (!ids[claim.y]) bad(claim.y);
+      return Promise.all([wdValue(ids[claim.x], f), wdValue(ids[claim.y], f)]);
+    }).then(function (r) {
+      if (r[0] === null) bad(claim.x);
+      if (r[1] === null) bad(claim.y);
+      return { a: r[0] / f.div, b: r[1] / f.div };
+    });
+  }
   const WIKILANG = {
     de: { en: 'Englisch', de: 'Deutsch', fr: 'Französisch', es: 'Spanisch', it: 'Italienisch', nl: 'Niederländisch', sv: 'Schwedisch', pl: 'Polnisch', ru: 'Russisch', ja: 'Japanisch', pt: 'Portugiesisch', ar: 'Arabisch', uk: 'Ukrainisch', zh: 'Chinesisch', fi: 'Finnisch', da: 'Dänisch', cs: 'Tschechisch', hu: 'Ungarisch', tr: 'Türkisch', ko: 'Koreanisch', id: 'Indonesisch', vi: 'Vietnamesisch' },
     en: { en: 'English', de: 'German', fr: 'French', es: 'Spanish', it: 'Italian', nl: 'Dutch', sv: 'Swedish', pl: 'Polish', ru: 'Russian', ja: 'Japanese', pt: 'Portuguese', ar: 'Arabic', uk: 'Ukrainian', zh: 'Chinese', fi: 'Finnish', da: 'Danish', cs: 'Czech', hu: 'Hungarian', tr: 'Turkish', ko: 'Korean', id: 'Indonesian', vi: 'Vietnamese' }
@@ -736,6 +797,7 @@
   function wikiDay() { const d = new Date(Date.now() - 2 * 864e5); return d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0'); }
   const NOCITY = { wikisize: 1, isssun: 1, isseast: 1, solarwind: 1, iss: 1, quake: 1, quakemax: 1, moon: 1, aurora: 1 };
   Object.keys(WIKI_TPL).forEach(function (n) { NOCITY[n] = 1; });
+  Object.keys(FACTS).forEach(function (n) { NOCITY[n] = 1; });
 
   /* Abwechslung: heute noch nicht gespielte Themen zuerst, und keine Stadt aus den letzten drei Behauptungen. */
   function firstRun() { return !S.onbDone && !S.tips.length; }
@@ -760,6 +822,7 @@
     if (c.tpl === 'wikisize' && (WIKI_LANGS.indexOf(c.x) < 0 || WIKI_LANGS.indexOf(c.y) < 0 || c.x === c.y)) return false;
     if (c.tpl === 'solarwind' && !(c.S > 0 && c.S < 2000)) return false;
     if (WIKI_TPL[c.tpl] && (!wikiGroupOf(WIKI_TPL[c.tpl].theme, c.x, c.y) || c.x === c.y || (WIKI_TPL[c.tpl].mode === 'x' && [2, 3, 5].indexOf(c.F) < 0))) return false;
+    if (FACTS[c.tpl] && (FACTS[c.tpl].list.indexOf(c.x) < 0 || FACTS[c.tpl].list.indexOf(c.y) < 0 || c.x === c.y)) return false;
     if (c.tpl === 'winddir' && ['N', 'E', 'S', 'W'].indexOf(c.D) < 0) return false;
     if (c.tpl === 'tomorrow' && !(/^\d{4}-\d{2}-\d{2}$/.test(c.created) && /^\d{4}-\d{2}-\d{2}$/.test(c.due))) return false;
     return true;
@@ -786,6 +849,7 @@
     if (claim.tpl === 'tomorrow') { vars.a = num(shown.today, lang); vars.b = num(shown.tomorrow, lang); }
     else if (claim.tpl === 'daylen' || claim.tpl === 'warmer') { vars.a = num(shown.a, lang); vars.b = num(shown.b, lang); }
     else if (WIKI_TPL[claim.tpl] || claim.tpl === 'wikisize') { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
+    else if (FACTS[claim.tpl]) { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
     else if (claim.tpl === 'isssun') vars.v = t.iss_vis[shown] || shown;
     else if (claim.tpl === 'solarwind') vars.v = num(shown, lang, 0);
     else if (claim.tpl === 'sunhigh') { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
@@ -807,6 +871,7 @@
   }
   function getData(claim) {
     if (claim.tpl === 'iss' || claim.tpl === 'isssun' || claim.tpl === 'isseast') return fetchJson('https://api.wheretheiss.at/v1/satellites/25544');
+    if (FACTS[claim.tpl]) return factData(claim);
     if (claim.tpl === 'solarwind') return fetchJson('https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json');
     if (claim.tpl === 'wikisize') {
       const arts = function (code) {
@@ -1890,7 +1955,7 @@
   function stRun() {
     if (ui.st && ui.st.running) return;
     const tpls = Object.keys(MAKERS);
-    ui.st = { running: true, rows: tpls.map(function (n) { return { tpl: n, state: 'wait' }; }), wiki: ui.st ? ui.st.wiki : null };
+    ui.st = { running: true, rows: tpls.map(function (n) { return { tpl: n, state: 'wait' }; }), wiki: ui.st ? ui.st.wiki : null, facts: ui.st ? ui.st.facts : null };
     render();
     let i = 0;
     (function next() {
@@ -1920,10 +1985,35 @@
       }, function (e) { ui.st.wiki.error = String(e && e.message || e); ui.st.wikiRunning = false; render(); });
     })();
   }
+  function stFacts() {
+    if (ui.st && ui.st.factsRunning) return;
+    ui.st = ui.st || { rows: [] };
+    const todo = [];
+    Object.keys(FACTS).forEach(function (n) { FACTS[n].list.forEach(function (t) { todo.push({ tpl: n, title: t }); }); });
+    ui.st.factsRunning = true; ui.st.facts = { done: 0, total: todo.length, rows: [], error: '' }; render();
+    const fail = function (e) { ui.st.facts.error = String(e && e.message || e); ui.st.factsRunning = false; render(); };
+    const ids = {}, uniq = todo.map(function (x) { return x.title; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    (function nextIds() {
+      const part = uniq.splice(0, 40);
+      if (!part.length) { nextVal(); return; }
+      wdIds(part).then(function (m) { Object.keys(m).forEach(function (k) { ids[k] = m[k]; }); setTimeout(nextIds, 250); }, fail);
+    })();
+    function nextVal() {
+      const x = todo.shift();
+      if (!x) { ui.st.factsRunning = false; render(); return; }
+      const f = FACTS[x.tpl], push = function (v, note) { ui.st.facts.rows.push({ tpl: x.tpl, title: x.title, v: v, note: note || '' }); ui.st.facts.done++; render(); setTimeout(nextVal, 120); };
+      if (!ids[x.title]) { push(null, 'kein Eintrag'); return; }
+      wdValue(ids[x.title], f).then(function (v) { push(v === null ? null : v / f.div, v === null ? 'kein Wert' : ''); }, function (e) { push(null, String(e && e.message || e)); });
+    }
+  }
   function stReport() {
     const st = ui.st || { rows: [] }, L = ['Daumenprobe Selbsttest ' + new Date().toISOString(), navigator.userAgent];
     st.rows.forEach(function (r) { L.push((r.state === 'ok' ? 'OK   ' : r.state === 'fail' ? 'FEHL ' : '...  ') + r.tpl + (r.info ? ': ' + r.info : '')); });
     if (st.wiki) L.push('Wikipedia-Titel: ' + st.wiki.done + '/' + st.wiki.total + ' geprüft, fehlend: ' + (st.wiki.missing.join(', ') || 'keine') + (st.wiki.redirects.length ? ', Weiterleitungen: ' + st.wiki.redirects.join(', ') : '') + ', Begriffsklärungen: ' + (st.wiki.disamb.join(', ') || 'keine') + (st.wiki.error ? ', Fehler: ' + st.wiki.error : ''));
+    if (st.facts) {
+      L.push('Wissens-Werte: ' + st.facts.done + '/' + st.facts.total + (st.facts.error ? ', Fehler: ' + st.facts.error : ''));
+      st.facts.rows.forEach(function (r) { L.push((r.v === null ? 'FEHL ' : 'OK   ') + r.tpl + ' ' + r.title + ': ' + (r.v === null ? r.note : Math.round(r.v * 10) / 10)); });
+    }
     return L.join('\n');
   }
   function viewSelftest() {
@@ -1947,7 +2037,14 @@
         (st.wiki.missing.length ? '<p class="small">Fehlend: ' + esc(st.wiki.missing.join(', ')) + '</p>' : '') +
         (st.wiki.redirects.length ? '<p class="small">Weiterleitungen: ' + esc(st.wiki.redirects.join(', ')) + '</p>' : '');
     }
-    if (st.rows.length || st.wiki) h += '<button class="btn ghost" data-act="st-share">Bericht senden oder kopieren</button>' + (ui.msg ? '<p class="hint">' + esc(ui.msg) + '</p>' : '');
+    h += '<button class="btn ghost" data-act="st-facts"' + (st.factsRunning ? ' disabled' : '') + '>Wissens-Werte prüfen (Wikidata)</button>';
+    if (st.facts) {
+      const fb = st.facts.rows.filter(function (r) { return r.v === null; });
+      h += '<p class="st-sum">' + st.facts.done + ' von ' + st.facts.total + ' geprüft · <b class="' + (fb.length ? 'pts-neg' : 'pts-pos') + '">' + fb.length + ' ohne Wert</b></p>' +
+        (st.facts.error ? '<p class="small pts-neg">' + esc(st.facts.error) + '</p>' : '') +
+        (fb.length ? '<p class="small">Ohne Wert: ' + esc(fb.map(function (r) { return r.title + ' (' + r.note + ')'; }).join(', ')) + '</p>' : '');
+    }
+    if (st.rows.length || st.wiki || st.facts) h += '<button class="btn ghost" data-act="st-share">Bericht senden oder kopieren</button>' + (ui.msg ? '<p class="hint">' + esc(ui.msg) + '</p>' : '');
     return h + '<button class="linkbtn" data-act="st-exit">Zur Startseite</button></main>';
   }
 
@@ -2043,7 +2140,8 @@
     }
     else if (act === 'st-run') { stRun(); }
     else if (act === 'st-wiki') { stWiki(); }
-    else if (act === 'st-exit') { if (ui.st && (ui.st.running || ui.st.wikiRunning)) return; ui.st = null; ui.msg = ''; history.replaceState(null, '', location.pathname); ui.view = 'home'; render(); }
+    else if (act === 'st-facts') { stFacts(); }
+    else if (act === 'st-exit') { if (ui.st && (ui.st.running || ui.st.wikiRunning || ui.st.factsRunning)) return; ui.st = null; ui.msg = ''; history.replaceState(null, '', location.pathname); ui.view = 'home'; render(); }
     else if (act === 'st-share') {
       const text = stReport();
       if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); }

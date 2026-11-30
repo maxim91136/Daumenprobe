@@ -223,3 +223,19 @@ test('measure: Mond, morgen, Wikipedia-Vergleiche', () => {
   assert.deepEqual(M.wikixnatur({ F: 2 }, { a: 9, b: 4 }), { outcome: true, shown: { a: 9, b: 4 } });
   assert.equal(M.wikixgeo({ F: 0 }, { a: 9, b: 4 }), null);
 });
+
+test('Wikidata-Werte: Rang, Stichtag und Einheiten', () => {
+  const q = (amount, unit, rank, time) => ({ rank: rank || 'normal', mainsnak: { snaktype: 'value', datavalue: { type: 'quantity', value: { amount: amount, unit: unit } } },
+    qualifiers: time ? { P585: [{ datavalue: { value: { time: time } } }] } : undefined });
+  const M = 'http://www.wikidata.org/entity/Q11573', KM = 'http://www.wikidata.org/entity/Q828224';
+  assert.equal(L.factValue([q('+2962', M)], 'len'), 2962);
+  assert.equal(L.factValue([q('+1233', KM)], 'len'), 1233000);
+  assert.equal(L.factValue([q('+5', 'http://www.wikidata.org/entity/Q999')], 'len'), null);
+  assert.equal(L.factValue([q('+80', '1', 'normal', '+2011-01-01T00:00:00Z'), q('+84', '1', 'normal', '+2023-01-01T00:00:00Z')], 'count'), 84);
+  assert.equal(L.factValue([q('+80', '1', 'preferred', '+2011-01-01T00:00:00Z'), q('+84', '1', 'normal', '+2023-01-01T00:00:00Z')], 'count'), 80);
+  assert.equal(L.factValue([q('+90', '1', 'deprecated')], 'count'), null);
+  assert.equal(L.factValue([q('+90', M)], 'count'), null);
+  assert.equal(L.factValue(null, 'len'), null);
+  assert.deepEqual(L.measure.fberg({}, { a: 8848, b: 2962 }), { outcome: true, shown: { a: 8848, b: 2962 } });
+  assert.equal(L.measure.fland({}, { a: 0, b: 5 }), null);
+});

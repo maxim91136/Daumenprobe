@@ -297,6 +297,38 @@
   });
 
   /* Sicherungsdatei: prüft und führt Spielstände zusammen (ohne Doppelte). */
+  /* Wikidata: besten Zahlenwert einer Eigenschaft lesen. claims = Liste der Aussagen zu dieser Eigenschaft.
+     Bevorzugter Rang zuerst, sonst die Aussage mit dem jüngsten Stichtag (P585), sonst die erste. Längen und Höhen in Metern. */
+  const FACT_UNITS = { Q11573: 1, Q828224: 1000, Q174728: 0.01, Q3710: 0.3048, Q253276: 1609.344 };
+  L.factValue = function (claims, kind) {
+    if (!Array.isArray(claims)) return null;
+    const ok = claims.filter(function (c) {
+      return c && c.rank !== 'deprecated' && c.mainsnak && c.mainsnak.snaktype === 'value' && c.mainsnak.datavalue && c.mainsnak.datavalue.type === 'quantity';
+    });
+    if (!ok.length) return null;
+    const pref = ok.filter(function (c) { return c.rank === 'preferred'; });
+    const pool = pref.length ? pref : ok;
+    const when = function (c) {
+      const q = c.qualifiers && c.qualifiers.P585 && c.qualifiers.P585[0];
+      const t = q && q.datavalue && q.datavalue.value && q.datavalue.value.time;
+      return typeof t === 'string' ? t.replace(/^\+/, '') : '';
+    };
+    let best = pool[0];
+    pool.forEach(function (c) { if (when(c) > when(best)) best = c; });
+    const v = best.mainsnak.datavalue.value;
+    const n = Number(v.amount);
+    if (!isFinite(n) || n <= 0) return null;
+    if (kind === 'count') return String(v.unit) === '1' ? n : null;
+    const u = String(v.unit || '').split('/').pop();
+    return FACT_UNITS[u] ? n * FACT_UNITS[u] : null;
+  };
+  ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt'].forEach(function (n) {
+    L.measure[n] = function (claim, data) {
+      if (!data || typeof data.a !== 'number' || typeof data.b !== 'number' || !isFinite(data.a) || !isFinite(data.b) || data.a <= 0 || data.b <= 0) return null;
+      return { outcome: data.a > data.b, shown: { a: data.a, b: data.b } };
+    };
+  });
+
   L.mergeState = function (current, incoming) {
     if (!incoming || typeof incoming !== 'object' || !Array.isArray(incoming.tips)) {
       throw new Error('Ungültige Sicherung');
