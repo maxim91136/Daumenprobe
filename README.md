@@ -88,6 +88,10 @@ Nur Spielpunkte, nie echtes Geld. Nur messbare Behauptungen mit Datenquelle und 
 ## Schwierigkeit „Schwer“
 Grenzen liegen nahe am Üblichen (Monatsmittel der Stadt für Temperatur, typische Werte für Wind, Luft, Erdbeben, Druck). Wer das Klima kennt, hat einen Vorteil; volle Punkte. Leicht und Mittel behalten die groben Grenzen. Die Monatsmittel sind gerundete Näherungswerte (siehe NORMS in app.js).
 
+## Selbsttest
+
+`https://daumenprobe.com/#selftest` (nicht verlinkt) misst jeden Fragetyp einmal live im Browser und zeigt je Typ „ok“ mit Messwert oder den Fehler. Zweiter Knopf prüft alle festen Wikipedia-Titel gegen die deutsche Wikipedia (fehlende Titel, Weiterleitungen). „Bericht senden oder kopieren“ gibt das Ergebnis als Text aus. Zählt nirgends und ändert keinen Spielstand. Stand 30.11.2026: Sonnenwind, Kp (neues Format) und Erdbeben sind gegen echte Antworten geprüft (Auswertung, nicht im Browser); der Lauf des Selbsttests im echten Browser steht noch aus.
+
 ## Freies Spiel
 
 Knopf „Frei spielen, ohne Punkte“ unter dem Start-Knopf bzw. der Tagesbilanz. Ersetzt den früheren God Mode und ist für alle gedacht, die ohne Druck spielen wollen. Beim Einschalten wird der Spielstand gesichert, beim Beenden kommt er genau so zurück: Nichts aus dem freien Spiel zählt (keine Punkte, kein Rang, keine Abzeichen, keine Serie), nur Meldungen bleiben erhalten. Höchstens 100 Fragen am Tag (Verwerfen zählt mit), getrennt von den zehn echten; der Zähler bleibt auch nach dem Beenden stehen. Keine Sicherheits-Abfrage, keine Wetten auf morgen, kein Lösungs-Knopf. Eigener ruhiger Look (Türkis, Leiste „Freies Spiel · zählt nicht · noch n von 100“). Alte God-Mode-Stände werden beim Laden in ein freies Spiel überführt.

@@ -1880,10 +1880,78 @@
       '<div class="spacer"></div><button class="btn" data-act="alm-next">' + esc(last ? t.alm_end : t.alm_next) + '</button></main>';
   }
 
+  /* ---------- Selbsttest (daumenprobe.com/#selftest): misst jeden Fragetyp einmal im echten Browser. Nur Prüfwerkzeug, zählt nirgends. ---------- */
+  function stClaim(tpl) {
+    if (tpl === 'tomorrow') { const d = DP.dayKey(); return { tpl: 'tomorrow', city: CITIES.filter(function (c) { return c.eu; })[0].id, created: DP.addDays(d, -2), due: DP.addDays(d, -1) }; }
+    return MAKERS[tpl]();
+  }
+  function stRun() {
+    if (ui.st && ui.st.running) return;
+    const tpls = Object.keys(MAKERS);
+    ui.st = { running: true, rows: tpls.map(function (n) { return { tpl: n, state: 'wait' }; }), wiki: ui.st ? ui.st.wiki : null };
+    render();
+    let i = 0;
+    (function next() {
+      if (i >= tpls.length) { ui.st.running = false; render(); return; }
+      const row = ui.st.rows[i++];
+      let c;
+      try { c = stClaim(row.tpl); } catch (e) { row.state = 'fail'; row.info = 'Maker: ' + String(e && e.message); render(); setTimeout(next, 50); return; }
+      row.claim = claimText(c, 'de'); row.state = 'run'; render();
+      measure(c).then(function (m) { row.state = 'ok'; row.info = measuredText(c, m.shown, 'de'); },
+        function (e) { row.state = 'fail'; row.info = String(e && e.message || e); })
+        .then(function () { render(); setTimeout(next, 350); });
+    })();
+  }
+  function stWiki() {
+    if (ui.st && ui.st.wikiRunning) return;
+    ui.st = ui.st || { rows: [] };
+    ui.st.wikiRunning = true; ui.st.wiki = { done: 0, total: WIKI_ALL.length, missing: [], redirects: [], error: '' }; render();
+    const all = WIKI_ALL.slice();
+    (function next() {
+      const part = all.splice(0, 40);
+      if (!part.length) { ui.st.wikiRunning = false; render(); return; }
+      fetchJson('https://de.wikipedia.org/w/api.php?action=query&prop=info&redirects=1&format=json&origin=*&titles=' + encodeURIComponent(part.join('|'))).then(function (j) {
+        const q = j && j.query || {};
+        Object.keys(q.pages || {}).forEach(function (k) { if (q.pages[k].missing !== undefined || q.pages[k].invalid !== undefined) ui.st.wiki.missing.push(q.pages[k].title); });
+        (q.redirects || []).forEach(function (r) { ui.st.wiki.redirects.push(r.from + ' → ' + r.to); });
+        ui.st.wiki.done += part.length; render(); setTimeout(next, 300);
+      }, function (e) { ui.st.wiki.error = String(e && e.message || e); ui.st.wikiRunning = false; render(); });
+    })();
+  }
+  function stReport() {
+    const st = ui.st || { rows: [] }, L = ['Daumenprobe Selbsttest ' + new Date().toISOString(), navigator.userAgent];
+    st.rows.forEach(function (r) { L.push((r.state === 'ok' ? 'OK   ' : r.state === 'fail' ? 'FEHL ' : '...  ') + r.tpl + (r.info ? ': ' + r.info : '')); });
+    if (st.wiki) L.push('Wikipedia-Titel: ' + st.wiki.done + '/' + st.wiki.total + ' geprüft, fehlend: ' + (st.wiki.missing.join(', ') || 'keine') + (st.wiki.redirects.length ? ', Weiterleitungen: ' + st.wiki.redirects.join(', ') : '') + (st.wiki.error ? ', Fehler: ' + st.wiki.error : ''));
+    return L.join('\n');
+  }
+  function viewSelftest() {
+    const st = ui.st || { rows: [] };
+    const ok = st.rows.filter(function (r) { return r.state === 'ok'; }).length, bad = st.rows.filter(function (r) { return r.state === 'fail'; }).length;
+    let h = '<header class="top"><b class="st-h">Selbsttest</b></header><main class="stpage">' +
+      '<p class="small">Misst jeden Fragetyp einmal live in diesem Browser. Zählt nirgends und ändert keinen Spielstand.</p>' +
+      '<button class="btn" data-act="st-run"' + (st.running ? ' disabled' : '') + '>' + (st.running ? 'Läuft …' : st.rows.length ? 'Noch einmal messen' : 'Alle Fragetypen messen') + '</button>';
+    if (st.rows.length) {
+      h += '<p class="st-sum"><b class="pts-pos">' + ok + ' ok</b> · <b class="' + (bad ? 'pts-neg' : '') + '">' + bad + ' Fehler</b> · ' + st.rows.length + ' Fragetypen</p><div class="st-list">';
+      st.rows.forEach(function (r) {
+        h += '<div class="st-row ' + r.state + '"><i></i><div><b>' + esc(r.tpl) + '</b>' + (r.claim ? '<small>' + esc(r.claim) + '</small>' : '') + (r.info ? '<small class="st-info">' + esc(r.info) + '</small>' : '') + '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '<button class="btn ghost" data-act="st-wiki"' + (st.wikiRunning ? ' disabled' : '') + '>Wikipedia-Titel prüfen (' + WIKI_ALL.length + ')</button>';
+    if (st.wiki) {
+      h += '<p class="st-sum">' + st.wiki.done + ' von ' + st.wiki.total + ' geprüft · <b class="' + (st.wiki.missing.length ? 'pts-neg' : 'pts-pos') + '">' + st.wiki.missing.length + ' fehlen</b>' + (st.wiki.redirects.length ? ' · ' + st.wiki.redirects.length + ' Weiterleitungen' : '') + '</p>' +
+        (st.wiki.error ? '<p class="small pts-neg">' + esc(st.wiki.error) + '</p>' : '') +
+        (st.wiki.missing.length ? '<p class="small">Fehlend: ' + esc(st.wiki.missing.join(', ')) + '</p>' : '') +
+        (st.wiki.redirects.length ? '<p class="small">Weiterleitungen: ' + esc(st.wiki.redirects.join(', ')) + '</p>' : '');
+    }
+    if (st.rows.length || st.wiki) h += '<button class="btn ghost" data-act="st-share">Bericht senden oder kopieren</button>' + (ui.msg ? '<p class="hint">' + esc(ui.msg) + '</p>' : '');
+    return h + '<button class="linkbtn" data-act="st-exit">Zur Startseite</button></main>';
+  }
+
   function render() {
     const root = document.getElementById('app');
     document.documentElement.lang = S.lang;
-    const views = { faq: viewFaq, home: viewHome, tip: viewTip, conf: viewConf, result: viewResult, later: viewLater, alm: viewAlm, duelend: viewDuelEnd, examend: viewExamEnd };
+    const views = { faq: viewFaq, home: viewHome, tip: viewTip, conf: viewConf, result: viewResult, later: viewLater, alm: viewAlm, duelend: viewDuelEnd, examend: viewExamEnd, selftest: viewSelftest };
     const theme = themeFor();
     root.classList.toggle('enter', document.body.getAttribute('data-view') !== ui.view);
     document.body.setAttribute('data-theme', theme);
@@ -1969,6 +2037,14 @@
       ui.daily = key; ui.claim = dailyClaim(key); ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.view = 'tip';
       S.current = { claim: ui.claim, ts: Date.now(), daily: key };
       save(S); render();
+    }
+    else if (act === 'st-run') { stRun(); }
+    else if (act === 'st-wiki') { stWiki(); }
+    else if (act === 'st-exit') { if (ui.st && (ui.st.running || ui.st.wikiRunning)) return; ui.st = null; ui.msg = ''; history.replaceState(null, '', location.pathname); ui.view = 'home'; render(); }
+    else if (act === 'st-share') {
+      const text = stReport();
+      if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); }
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { ui.msg = 'Bericht kopiert.'; render(); });
     }
     else if (act === 'free') {
       if (ui.busy) return;
@@ -2129,11 +2205,12 @@
   });
 
   readInvite();
-  window.addEventListener('hashchange', function () { readInvite(); if (ui.view === 'home') render(); });
+  window.addEventListener('hashchange', function () { readInvite(); if (location.hash === '#selftest' && ui.view === 'home') ui.view = 'selftest'; if (ui.view === 'home' || ui.view === 'selftest') render(); });
   if (S.current && validClaim(S.current.claim) && DP.dayKey(new Date(S.current.ts)) === DP.dayKey()) {
     ui.claim = S.current.claim; ui.view = 'tip'; ui.daily = S.current.daily || null;
   } else if (S.current) { S.current = null; save(S); }
 
+  if (location.hash === '#selftest') { ui.view = 'selftest'; ui.claim = null; }
   render();
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
