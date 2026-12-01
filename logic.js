@@ -343,7 +343,7 @@
     return table[u] ? n * table[u] : null;
   };
   /* Vergleich zweier Wikidata-Werte: gt = X größer als Y, lt = X kleiner als Y (früher, älter). Gleichstand zählt als nein. */
-  const FACT_CMP = { fberg: 'gt', fbau: 'gt', ffluss: 'gt', fland: 'gt', fstadt: 'gt', ftier: 'gt', ftempo: 'gt', ffahrzeug: 'gt', fsee: 'gt', finsel: 'gt', fareal: 'gt', fplanet: 'gt', fdist: 'gt', fbruecke: 'gt', ffall: 'gt', funi: 'lt', ffirma: 'lt', fverein: 'lt', fbaualt: 'lt', fperson: 'lt' };
+  const FACT_CMP = { fberg: 'gt', fbau: 'gt', ffluss: 'gt', fland: 'gt', fstadt: 'gt', fsee: 'gt', finsel: 'gt', fareal: 'gt', fplanet: 'gt', fdist: 'gt', fbruecke: 'gt', ffall: 'gt', funi: 'lt', ffirma: 'lt', fverein: 'lt', fperson: 'lt' };
   Object.keys(FACT_CMP).forEach(function (n) {
     L.measure[n] = function (claim, data) {
       const year = FACT_CMP[n] === 'lt';

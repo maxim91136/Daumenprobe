@@ -562,7 +562,7 @@
     isday: 'sonne', sunhigh: 'sonne', daylen: 'sonne', aurora: 'sonne', solarwind: 'sonne', moon: 'mond', iss: 'iss', isseast: 'iss', isssun: 'iss', quake: 'erdbeben', quakemax: 'erdbeben', clock: 'zeit', wikisize: 'sprachen' };
   function familyOf(t) {
     if (WIKI_TPL[t]) return 'wiki-' + WIKI_TPL[t].theme;
-    if (FACTS[t]) return FACTS[t].fam || (FACT_GEO.indexOf(t) >= 0 ? 'geo' : t);
+    if (FACTS[t]) return FACTS[t].fam || (FACT_GEO.indexOf(t) >= 0 ? 'geo' : t === 'fbau' ? 'bau' : t);
     return FAMILY[t] || t;
   }
   /* last = die Frage davor, recent = die letzten drei. Erst streng (andere Kategorie und andere Familie als die letzte), dann weich (Familie nicht in den letzten drei). */
@@ -764,22 +764,13 @@
   /* Weitere Schätzfragen aus Wikidata. Jede Zeile: Eigenschaft, Art, Anzeige-Einheit, Kategorie, Themenfamilie, Liste deutscher Wikipedia-Titel.
      Neue Typen sind erst im Spiel, wenn sie in FACT_LIVE stehen (nach dem Selbsttest „Wissens-Werte prüfen“). */
   const FACT_DEFS = [
-    { id: 'ftier', prop: 'P2067', kind: 'mass', div: 1, dec: 1, cat: 'tiere', fam: 'tiere', cmp: 'gt', unit: 'kg',
-      list: ['Blauwal', 'Pottwal', 'Schwertwal', 'Afrikanischer_Elefant', 'Breitmaulnashorn', 'Flusspferd', 'Giraffe', 'Eisbär', 'Braunbär', 'Löwe', 'Tiger', 'Wolf', 'Rotfuchs', 'Hauskatze', 'Feldhase', 'Westlicher_Gorilla', 'Weißkopfseeadler', 'Afrikanischer_Strauß'],
-      de: ['Das Tier „{X}“ ist schwerer als das Tier „{Y}“.', 'ein höheres Gewicht'], en: ['The animal “{X}” is heavier than the animal “{Y}”.', 'a higher weight'] },
-    { id: 'ftempo', prop: 'P2052', kind: 'speed', div: 1, dec: 0, cat: 'tiere', fam: 'tiere', cmp: 'gt', unit: 'km/h',
-      list: ['Gepard', 'Wanderfalke', 'Löwe', 'Rotfuchs', 'Afrikanischer_Strauß', 'Hauspferd', 'Mauersegler', 'Schwertwal', 'Blauwal', 'Hauskatze', 'Eisbär', 'Afrikanischer_Elefant', 'Giraffe', 'Wolf', 'Feldhase'],
-      de: ['Das Tier „{X}“ ist schneller als das Tier „{Y}“.', 'eine höhere Höchstgeschwindigkeit'], en: ['The animal “{X}” is faster than the animal “{Y}”.', 'a higher top speed'] },
-    { id: 'ffahrzeug', prop: 'P2052', kind: 'speed', div: 1, dec: 0, cat: 'technik', fam: 'fahrzeug', cmp: 'gt', unit: 'km/h',
-      list: ['ICE_3', 'TGV', 'Concorde', 'Boeing_747', 'Airbus_A380', 'Transrapid', 'Bugatti_Veyron', 'Space_Shuttle', 'Boeing_737', 'Airbus_A320', 'Volkswagen_Käfer', 'Tupolew_Tu-144'],
-      de: ['Das Fahrzeug „{X}“ ist schneller als das Fahrzeug „{Y}“.', 'eine höhere Höchstgeschwindigkeit'], en: ['The vehicle “{X}” is faster than the vehicle “{Y}”.', 'a higher top speed'] },
-    { id: 'fsee', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²',
-      list: ['Bodensee', 'Müritz', 'Starnberger_See', 'Chiemsee', 'Gardasee', 'Genfersee', 'Plattensee', 'Baikalsee', 'Kaspisches_Meer', 'Victoriasee', 'Michigansee', 'Ammersee', 'Neusiedler_See', 'Lago_Maggiore', 'Comer_See', 'Titicacasee', 'Ladogasee'],
+    { id: 'fsee', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²', extra: ['Balaton'],
+      list: ['Bodensee', 'Müritz', 'Starnberger_See', 'Chiemsee', 'Gardasee', 'Genfersee', 'Baikalsee', 'Kaspisches_Meer', 'Victoriasee', 'Michigansee', 'Ammersee', 'Neusiedler_See', 'Lago_Maggiore', 'Comer_See', 'Titicacasee', 'Ladogasee'],
       de: ['Der See „{X}“ hat eine größere Fläche als der See „{Y}“.', 'eine größere Fläche'], en: ['The lake “{X}” has a larger area than the lake “{Y}”.', 'a larger area'] },
     { id: 'finsel', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²',
-      list: ['Grönland', 'Madagaskar', 'Borneo', 'Sumatra', 'Sizilien', 'Sardinien', 'Korsika', 'Mallorca', 'Rügen', 'Sylt', 'Island', 'Irland_(Insel)', 'Großbritannien', 'Kuba', 'Kreta', 'Zypern', 'Teneriffa', 'Honshū', 'Neuguinea', 'Baffininsel'],
+      list: ['Grönland', 'Madagaskar', 'Borneo', 'Sumatra', 'Sizilien', 'Sardinien', 'Korsika', 'Mallorca', 'Rügen', 'Sylt', 'Island', 'Irland_(Insel)', 'Kuba', 'Kreta', 'Zypern', 'Teneriffa', 'Honshū', 'Neuguinea', 'Baffininsel'],
       de: ['Die Insel „{X}“ ist größer als die Insel „{Y}“.', 'eine größere Fläche'], en: ['The island “{X}” is larger than the island “{Y}”.', 'a larger area'] },
-    { id: 'fareal', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²', listOf: 'fland',
+    { id: 'fareal', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²', listOf: 'fland', skip: ['China', 'Tokio'],
       list: [],
       de: ['Das Land „{X}“ ist flächenmäßig größer als das Land „{Y}“.', 'eine größere Fläche'], en: ['The country “{X}” has a larger area than the country “{Y}”.', 'a larger area'] },
     { id: 'fplanet', prop: 'P2120', kind: 'len', div: 1000, dec: 0, cat: 'raum', fam: 'planeten', cmp: 'gt', unit: 'km',
@@ -789,30 +780,27 @@
       list: ['Merkur_(Planet)', 'Venus_(Planet)', 'Erde', 'Mars_(Planet)', 'Jupiter_(Planet)', 'Saturn_(Planet)', 'Uranus_(Planet)', 'Neptun_(Planet)'],
       de: ['Der Planet „{X}“ ist weiter von der Sonne entfernt als der Planet „{Y}“.', 'eine größere mittlere Entfernung zur Sonne'], en: ['The planet “{X}” is farther from the Sun than the planet “{Y}”.', 'a greater average distance from the Sun'] },
     { id: 'fbruecke', prop: 'P2043', kind: 'len', div: 1, dec: 0, cat: 'technik', fam: 'bau', cmp: 'gt', unit: 'm',
-      list: ['Golden_Gate_Bridge', 'Tower_Bridge', 'Brooklyn_Bridge', 'Akashi-Kaikyō-Brücke', 'Öresundbrücke', 'Köhlbrandbrücke', 'Viaduc_de_Millau', 'Rialtobrücke', 'Karlsbrücke', 'Gotthard-Basistunnel', 'Eurotunnel', 'Seikan-Tunnel', 'Mont-Blanc-Tunnel', 'Arlbergtunnel'],
+      list: ['Golden_Gate_Bridge', 'Tower_Bridge', 'Brooklyn_Bridge', 'Akashi-Kaikyō-Brücke', 'Öresundbrücke', 'Köhlbrandbrücke', 'Viaduc_de_Millau', 'Rialtobrücke', 'Karlsbrücke', 'Gotthard-Basistunnel', 'Eurotunnel', 'Seikan-Tunnel', 'Mont-Blanc-Tunnel'],
       de: ['Das Bauwerk „{X}“ ist länger als das Bauwerk „{Y}“.', 'eine größere Länge'], en: ['The structure “{X}” is longer than the structure “{Y}”.', 'a greater length'] },
     { id: 'ffall', prop: 'P2048', kind: 'len', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'm',
-      list: ['Salto_Ángel', 'Niagarafälle', 'Victoriafälle', 'Rheinfall', 'Iguazú-Wasserfälle', 'Staubbachfall', 'Krimmler_Wasserfälle', 'Reichenbachfall', 'Yosemite_Falls', 'Trümmelbachfälle'],
+      list: ['Salto_Ángel', 'Niagarafälle', 'Victoriafälle', 'Rheinfall', 'Iguazú-Wasserfälle', 'Krimmler_Wasserfälle', 'Yosemite_Falls'],
       de: ['Der Wasserfall „{X}“ ist höher als der Wasserfall „{Y}“.', 'eine größere Höhe'], en: ['The waterfall “{X}” is higher than the waterfall “{Y}”.', 'a greater height'] },
-    { id: 'funi', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'geschichte', fam: 'gruendung', cmp: 'lt', unit: '',
-      list: ['Universität_Heidelberg', 'Universität_Wien', 'Karls-Universität_Prag', 'Universität_Leipzig', 'Humboldt-Universität_zu_Berlin', 'Ludwig-Maximilians-Universität_München', 'Universität_Oxford', 'University_of_Cambridge', 'Harvard_University', 'Yale_University', 'Stanford_University', 'ETH_Zürich', 'Universität_Bologna', 'Universität_zu_Köln'],
+    { id: 'funi', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'geschichte', fam: 'gruendung', cmp: 'lt', unit: '', extra: ['Ruprecht-Karls-Universität_Heidelberg', 'Karls-Universität', 'University_of_Oxford'],
+      list: ['Universität_Wien', 'Universität_Leipzig', 'Humboldt-Universität_zu_Berlin', 'Ludwig-Maximilians-Universität_München', 'University_of_Cambridge', 'Harvard_University', 'Yale_University', 'Stanford_University', 'ETH_Zürich', 'Universität_Bologna', 'Universität_zu_Köln'],
       de: ['„{X}“ wurde früher gegründet als „{Y}“.', 'ein früheres Gründungsjahr'], en: ['“{X}” was founded earlier than “{Y}”.', 'an earlier founding year'] },
-    { id: 'ffirma', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'wirtschaft', fam: 'gruendung', cmp: 'lt', unit: '',
-      list: ['Apple', 'Microsoft', 'Google', 'Amazon_(Unternehmen)', 'Siemens', 'BMW', 'Volkswagen', 'Adidas', 'Nike', 'Coca-Cola', 'IKEA', 'Lego', 'Nintendo', 'Sony', 'Toyota', 'Tesla,_Inc.', 'Mercedes-Benz_Group', 'Netflix'],
+    { id: 'ffirma', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'wirtschaft', fam: 'gruendung', cmp: 'lt', unit: '', extra: ['Amazon.com'],
+      list: ['Apple', 'Microsoft', 'Siemens', 'BMW', 'Volkswagen', 'Adidas', 'Coca-Cola', 'IKEA', 'Lego', 'Nintendo', 'Sony', 'Toyota', 'Tesla,_Inc.', 'Netflix'],
       de: ['Das Unternehmen „{X}“ wurde früher gegründet als „{Y}“.', 'ein früheres Gründungsjahr'], en: ['The company “{X}” was founded earlier than the company “{Y}”.', 'an earlier founding year'] },
     { id: 'fverein', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'sport', fam: 'gruendung', cmp: 'lt', unit: '',
       list: ['FC_Bayern_München', 'Borussia_Dortmund', 'Real_Madrid', 'FC_Barcelona', 'FC_Liverpool', 'Manchester_United', 'Juventus_Turin', 'AC_Mailand', 'Ajax_Amsterdam', 'FC_Schalke_04', 'Hamburger_SV', 'Werder_Bremen', 'Bayer_04_Leverkusen', 'Eintracht_Frankfurt', 'VfB_Stuttgart', 'Borussia_Mönchengladbach', '1._FC_Köln', 'FC_Chelsea', 'FC_Arsenal'],
       de: ['Der Verein „{X}“ wurde früher gegründet als der Verein „{Y}“.', 'ein früheres Gründungsjahr'], en: ['The club “{X}” was founded earlier than the club “{Y}”.', 'an earlier founding year'] },
-    { id: 'fbaualt', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'technik', fam: 'bau', cmp: 'lt', unit: '',
-      list: ['Eiffelturm', 'Kölner_Dom', 'Brandenburger_Tor', 'Kolosseum', 'Pantheon_(Rom)', 'Petersdom', 'Schloss_Neuschwanstein', 'Tower_Bridge', 'Golden_Gate_Bridge', 'Taj_Mahal', 'Louvre', 'Sagrada_Família', 'Berliner_Fernsehturm', 'Burj_Khalifa', 'Sydney_Opera_House', 'Elbphilharmonie', 'Wartburg', 'Heidelberger_Schloss', 'Reichstagsgebäude_(Berlin)', 'Alhambra', 'Stonehenge'],
-      de: ['Das Bauwerk „{X}“ ist älter als das Bauwerk „{Y}“.', 'ein früheres Baujahr'], en: ['The structure “{X}” is older than the structure “{Y}”.', 'an earlier year of construction'] },
     { id: 'fperson', prop: 'P569', kind: 'year', div: 1, dec: 0, cat: 'geschichte', fam: 'person', cmp: 'lt', unit: '',
-      list: ['Albert_Einstein', 'Isaac_Newton', 'Leonardo_da_Vinci', 'Wolfgang_Amadeus_Mozart', 'Ludwig_van_Beethoven', 'Johann_Wolfgang_von_Goethe', 'Friedrich_Schiller', 'Johann_Sebastian_Bach', 'Marie_Curie', 'Mahatma_Gandhi', 'Napoleon_Bonaparte', 'Christoph_Kolumbus', 'Galileo_Galilei', 'Charles_Darwin', 'Nikola_Tesla', 'Thomas_Edison', 'Sigmund_Freud', 'Martin_Luther', 'Michelangelo_Buonarroti', 'Rembrandt', 'Vincent_van_Gogh', 'Pablo_Picasso', 'Walt_Disney', 'Charlie_Chaplin', 'Nelson_Mandela', 'Anne_Frank', 'Stephen_Hawking', 'Neil_Armstrong', 'Steve_Jobs', 'Elvis_Presley'],
+      list: ['Albert_Einstein', 'Isaac_Newton', 'Leonardo_da_Vinci', 'Wolfgang_Amadeus_Mozart', 'Ludwig_van_Beethoven', 'Johann_Wolfgang_von_Goethe', 'Friedrich_Schiller', 'Johann_Sebastian_Bach', 'Marie_Curie', 'Mohandas_Karamchand_Gandhi', 'Napoleon_Bonaparte', 'Christoph_Kolumbus', 'Galileo_Galilei', 'Charles_Darwin', 'Nikola_Tesla', 'Thomas_Alva_Edison', 'Sigmund_Freud', 'Martin_Luther', 'Michelangelo', 'Rembrandt_van_Rijn', 'Vincent_van_Gogh', 'Pablo_Picasso', 'Walt_Disney', 'Charlie_Chaplin', 'Nelson_Mandela', 'Anne_Frank', 'Stephen_Hawking', 'Neil_Armstrong', 'Steve_Jobs', 'Elvis_Presley'],
       de: ['„{X}“ wurde früher geboren als „{Y}“.', 'ein früheres Geburtsjahr'], en: ['“{X}” was born earlier than “{Y}”.', 'an earlier birth year'] }
   ];
-  FACT_DEFS.forEach(function (d) { FACTS[d.id] = { prop: d.prop, kind: d.kind, div: d.div, dec: d.dec, cat: d.cat, fam: d.fam, cmp: d.cmp, year: d.kind === 'year', unit: d.unit, list: d.listOf ? FACTS[d.listOf].list.slice() : d.list.slice(), isNew: true }; });
+  FACT_DEFS.forEach(function (d) { FACTS[d.id] = { prop: d.prop, kind: d.kind, div: d.div, dec: d.dec, cat: d.cat, fam: d.fam, cmp: d.cmp, year: d.kind === 'year', unit: d.unit, list: (d.listOf ? FACTS[d.listOf].list.slice() : d.list.slice()).filter(function (t) { return (d.skip || []).indexOf(t) < 0; }), extra: d.extra || [], isNew: true }; });
   /* Im Spiel freigeschaltet: die fünf ersten Typen (Selbsttest 01.12.2026). Neue Typen erst nach ihrem eigenen Selbsttest hier eintragen. */
-  const FACT_LIVE = ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt'];
+  const FACT_LIVE = ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt', 'fsee', 'finsel', 'fareal', 'fplanet', 'fdist', 'fbruecke', 'ffall', 'funi', 'ffirma', 'fverein'];
   /* Aus dem Selbsttest 01.12.2026: Einträge mit unklarer oder veralteter Messung bleiben draußen (Höhe mit oder ohne Sockel, umstrittene Flusslängen, Stadt oder Großraum, kein Wert). */
   const FACT_SKIP = ['Freiheitsstatue', 'Cheops-Pyramide', 'Empire_State_Building', 'Amazonas', 'Weser', 'China', 'Tokio'];
   Object.keys(FACTS).forEach(function (n) { if (!FACTS[n].isNew) FACTS[n].list = FACTS[n].list.filter(function (t) { return FACT_SKIP.indexOf(t) < 0; }); });
@@ -847,7 +835,7 @@
     };
   });
   /* freigeschaltet nach dem Selbsttest vom 01.12.2026 (111 von 113 Werten ok); Tagesfrage, Duell und Prüfung (SHARED_POOL) folgen, damit die Tagesfrage heute für alle gleich bleibt */
-  { const easy = ['fberg', 'fland', 'fstadt', 'ftier', 'fplanet', 'finsel'];
+  { const easy = ['fberg', 'fland', 'fstadt', 'fplanet', 'finsel', 'fsee'];
     FACT_LIVE.forEach(function (n) { ['m', 'l'].concat(easy.indexOf(n) >= 0 ? ['s'] : []).forEach(function (k) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); }); }
   const WD_API = 'https://www.wikidata.org/w/api.php?format=json&origin=*';
   /* Titel der deutschen Wikipedia -> Wikidata-Kennung (höchstens 50 Titel je Abruf) */
@@ -2106,25 +2094,30 @@
     if (ui.st && ui.st.factsRunning) return;
     ui.st = ui.st || { rows: [] };
     const todo = [];
-    Object.keys(FACTS).forEach(function (n) { FACTS[n].list.forEach(function (t) { todo.push({ tpl: n, title: t }); }); });
+    Object.keys(FACTS).forEach(function (n) { FACTS[n].list.concat(FACTS[n].extra || []).forEach(function (t) { todo.push({ tpl: n, title: t }); }); });
     ui.st.factsRunning = true; ui.st.facts = { done: 0, total: todo.length, rows: [], error: '' }; render();
     const fail = function (e) { ui.st.facts.error = String(e && e.message || e); ui.st.factsRunning = false; render(); };
     const ids = {}, uniq = todo.map(function (x) { return x.title; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
     (function nextIds() {
       const part = uniq.splice(0, 40);
       if (!part.length) { startVals(); return; }
-      wdIds(part).then(function (m) { Object.keys(m).forEach(function (k) { ids[k] = m[k]; }); setTimeout(nextIds, 250); }, fail);
+      wdIds(part).then(function (m) { Object.keys(m).forEach(function (k) { ids[k] = m[k]; }); setTimeout(nextIds, 700); }, fail);
     })();
     let active = 0;
     function nextVal() {
       const x = todo.shift();
       if (!x) { if (!active && ui.st.factsRunning) { ui.st.factsRunning = false; render(); } return; }
       active++;
-      const f = FACTS[x.tpl], push = function (v, note) { active--; ui.st.facts.rows.push({ tpl: x.tpl, title: x.title, v: v, note: note || '' }); ui.st.facts.done++; render(); setTimeout(nextVal, 60); };
+      const f = FACTS[x.tpl], push = function (v, note) { active--; ui.st.facts.rows.push({ tpl: x.tpl, title: x.title, v: v, note: note || '' }); ui.st.facts.done++; render(); setTimeout(nextVal, 150); };
       if (!ids[x.title]) { push(null, 'kein Eintrag'); return; }
-      wdValue(ids[x.title], f).then(function (v) { push(v === null ? null : v / f.div, v === null ? 'kein Wert' : ''); }, function (e) { push(null, String(e && e.message || e)); });
+      wdValue(ids[x.title], f).then(function (v) { push(v === null ? null : v / f.div, v === null ? 'kein Wert' : ''); }, function (e) {
+        const msg = String(e && e.message || e);
+        /* zu viele Abfragen (429): kurz warten und dieselbe noch einmal versuchen, bis zu vier Mal */
+        if (/429/.test(msg) && (x.tries || 0) < 4) { x.tries = (x.tries || 0) + 1; setTimeout(function () { active--; todo.unshift(x); nextVal(); }, 2000 * x.tries); return; }
+        push(null, msg);
+      });
     }
-    function startVals() { nextVal(); nextVal(); nextVal(); }
+    function startVals() { nextVal(); nextVal(); }
   }
   function stReport() {
     const st = ui.st || { rows: [] }, L = ['Daumenprobe Selbsttest ' + new Date().toISOString(), navigator.userAgent];

@@ -260,7 +260,7 @@ test('Wikidata-Werte: Gewicht, Tempo, Fläche, Jahr und Vergleich in beide Richt
   assert.equal(L.measure.funi({}, { a: 1409, b: 1386 }).outcome, false);
   assert.equal(L.measure.fperson({}, { a: 1900, b: 1900 }).outcome, false);
   assert.equal(L.measure.fperson({}, { a: -44, b: 1879 }).outcome, true);
-  assert.equal(L.measure.ftier({}, { a: 5, b: 3 }).outcome, true);
-  assert.equal(L.measure.ftier({}, { a: 3, b: 3 }).outcome, false);
-  assert.equal(L.measure.ftier({}, { a: 0, b: 3 }), null);
+  assert.equal(L.measure.fsee({}, { a: 5, b: 3 }).outcome, true);
+  assert.equal(L.measure.fsee({}, { a: 3, b: 3 }).outcome, false);
+  assert.equal(L.measure.fsee({}, { a: 0, b: 3 }), null);
 });
