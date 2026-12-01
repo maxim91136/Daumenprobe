@@ -741,6 +741,9 @@
     fland: { prop: 'P1082', kind: 'count', div: 1, list: WIKI_THEMES.geo.groups[0] },
     fstadt: { prop: 'P1082', kind: 'count', div: 1, list: WIKI_THEMES.geo.groups[1] }
   };
+  /* Aus dem Selbsttest 01.12.2026: Einträge mit unklarer oder veralteter Messung bleiben draußen (Höhe mit oder ohne Sockel, umstrittene Flusslängen, Stadt oder Großraum, kein Wert). */
+  const FACT_SKIP = ['Freiheitsstatue', 'Cheops-Pyramide', 'Empire_State_Building', 'Amazonas', 'Weser', 'China', 'Tokio'];
+  Object.keys(FACTS).forEach(function (n) { FACTS[n].list = FACTS[n].list.filter(function (t) { return FACT_SKIP.indexOf(t) < 0; }); });
   const FACT_TXT = {
     de: {
       claims: { fberg: 'Der Berg „{X}“ ist höher als der Berg „{Y}“.', fbau: 'Das Bauwerk „{X}“ ist höher als das Bauwerk „{Y}“.', ffluss: 'Der Fluss „{X}“ ist länger als der Fluss „{Y}“.', fland: 'Das Land „{X}“ hat mehr Einwohner als das Land „{Y}“.', fstadt: 'Die Stadt „{X}“ hat mehr Einwohner als die Stadt „{Y}“.' },
@@ -763,6 +766,9 @@
       return { tpl: n, x: x, y: y };
     };
   });
+  /* freigeschaltet nach dem Selbsttest vom 01.12.2026 (111 von 113 Werten ok); Tagesfrage, Duell und Prüfung (SHARED_POOL) folgen, damit die Tagesfrage heute für alle gleich bleibt */
+  { const fl = { s: ['fberg', 'fland', 'fstadt'], m: ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt'], l: ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt'] };
+    Object.keys(fl).forEach(function (k) { fl[k].forEach(function (n) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); }); }
   const WD_API = 'https://www.wikidata.org/w/api.php?format=json&origin=*';
   /* Titel der deutschen Wikipedia -> Wikidata-Kennung (höchstens 50 Titel je Abruf) */
   function wdIds(titles) {

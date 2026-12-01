@@ -92,9 +92,11 @@ Grenzen liegen nahe am Üblichen (Monatsmittel der Stadt für Temperatur, typisc
 
 Die Behauptungen eines Tages werden über die Themen ausgeglichen gezogen. Seit 30.11.2026 zählen alle Wikipedia-Fragen (Aufrufe, Länge, Sprachvergleich) dabei als ein Thema; vorher belegten sie drei Kategorien und machten gut 4 von 10 Fragen aus (Tester-Rückmeldung „Aufruf-Fragen kommen zu häufig“), jetzt etwa 2 von 10. Gilt für das normale und das freie Spiel. Tagesfrage, Duell und Prüfung ziehen weiter nach dem alten Verfahren, damit feste Reihen für alle gleich bleiben.
 
-## Schätzfragen (Wikidata), noch nicht freigeschaltet
+## Schätzfragen (Wikidata)
 
-Fünf neue Fragetypen, Wunsch aus dem Tester-Feedback (30.11.2026): Berg höher (`fberg`), Bauwerk höher (`fbau`), Fluss länger (`ffluss`), Land mehr Einwohner (`fland`), Stadt mehr Einwohner (`fstadt`). Feste Listen deutscher Wikipedia-Titel in `FACTS` (`app.js`); der Wert kommt live aus Wikidata (Höhe über dem Meer P2044, Höhe P2048, Länge P2043, Einwohner P1082), ausgelesen von `factValue` in `logic.js` (bevorzugter Rang, sonst jüngster Stichtag; Einheiten Meter, Kilometer, Zentimeter, Fuß, Meile). Stand: gebaut und mit nachgestellten Antworten getestet, aber noch in keinem Pool, also noch nicht im Spiel. Vor dem Freischalten im Selbsttest „Wissens-Werte prüfen (Wikidata)“ laufen lassen: Der Bericht nennt je Eintrag den gelesenen Wert oder „kein Wert“. Einträge ohne oder mit falschem Wert aus den Listen nehmen, dann die Typen in `POOLS` und `SHARED_POOL` aufnehmen.
+Fünf Fragetypen, Wunsch aus dem Tester-Feedback (30.11.2026): Berg höher (`fberg`), Bauwerk höher (`fbau`), Fluss länger (`ffluss`), Land mehr Einwohner (`fland`), Stadt mehr Einwohner (`fstadt`). Feste Listen deutscher Wikipedia-Titel in `FACTS` (`app.js`); der Wert kommt live aus Wikidata (Höhe über dem Meer P2044, Höhe P2048, Länge P2043, Einwohner P1082), ausgelesen von `factValue` in `logic.js` (bevorzugter Rang, sonst jüngster Stichtag; Einheiten Meter, Kilometer, Zentimeter, Fuß, Meile). Verglichen wird nur innerhalb einer Liste, Gleichstand zählt als nein.
+
+Stand 01.12.2026: Im echten Browser (iPhone, Safari) geprüft, 111 von 113 Werten kamen sauber zurück. Aus den Listen genommen (`FACT_SKIP`): Freiheitsstatue und Cheops-Pyramide (Höhe mit oder ohne Sockel bzw. heute oder ursprünglich), Empire State Building (Spitze oder Dach), Amazonas und Weser (umstrittene Länge), Tokio (Stadt oder Großraum), China (kein Wert). Die Oder ist drin, ihre Abfrage brach beim Test einmal ab und sollte beim nächsten Selbsttest noch einmal bestätigt werden. Im Spiel (Pools `s`, `m`, `l`) freigeschaltet; Tagesfrage, Duell und Prüfung (`SHARED_POOL`) folgen später, damit die Tagesfrage mitten am Tag für alle gleich bleibt.
 
 ## Selbsttest
 
