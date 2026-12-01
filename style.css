@@ -151,7 +151,7 @@ footer p { margin: 0 0 8px; }
 footer details { margin: 0 0 8px; }
 footer summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
 footer details p { margin-top: 6px; }
-footer .credit { opacity: .8; font-size: .75rem; }
+footer .credit { opacity: 1; font-size: .75rem; }
 .hero { margin: 8px 0 18px; }
 .hero-n { display: block; font-stretch: 75%; }
 .hero-sub { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
@@ -517,6 +517,8 @@ body[data-theme="yes"] .small, body[data-theme="no"] .small, body[data-theme="ye
   text-transform: uppercase;
 }
 body[data-theme="hit"] .beta, body[data-theme="miss"] .beta { color: inherit; }
+/* Beta-Schild hell: kräftigeres Blau, damit die kleine Schrift 4,5 : 1 Kontrast hat (Barrierefreiheit). */
+@media (prefers-color-scheme: light) { body:not([data-theme="hit"]):not([data-theme="miss"]) .beta { color: #333cb8; } }
 @media (max-width: 430px) {
 .beta { font-size: .55rem; padding: 2px 6px; margin-top: .25em; }
 }
@@ -590,7 +592,7 @@ body {
 body {
   --bg: #efeaff;
   --fg: #15152b;
-  --fg2: rgba(21,21,43,.6);
+  --fg2: rgba(21,21,43,.68);
   --glass: rgba(255,255,255,.62);
   --glass2: rgba(255,255,255,.85);
   --glass-line: rgba(255,255,255,.9);
