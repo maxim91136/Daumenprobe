@@ -764,8 +764,8 @@
   /* Weitere Schätzfragen aus Wikidata. Jede Zeile: Eigenschaft, Art, Anzeige-Einheit, Kategorie, Themenfamilie, Liste deutscher Wikipedia-Titel.
      Neue Typen sind erst im Spiel, wenn sie in FACT_LIVE stehen (nach dem Selbsttest „Wissens-Werte prüfen“). */
   const FACT_DEFS = [
-    { id: 'fsee', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²', extra: ['Balaton'],
-      list: ['Bodensee', 'Müritz', 'Starnberger_See', 'Chiemsee', 'Gardasee', 'Genfersee', 'Baikalsee', 'Kaspisches_Meer', 'Victoriasee', 'Michigansee', 'Ammersee', 'Neusiedler_See', 'Lago_Maggiore', 'Comer_See', 'Titicacasee', 'Ladogasee'],
+    { id: 'fsee', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²', extra: [],
+      list: ['Bodensee', 'Müritz', 'Starnberger_See', 'Chiemsee', 'Gardasee', 'Genfersee', 'Baikalsee', 'Kaspisches_Meer', 'Victoriasee', 'Michigansee', 'Ammersee', 'Neusiedler_See', 'Lago_Maggiore', 'Comer_See', 'Titicacasee', 'Ladogasee', 'Balaton'],
       de: ['Der See „{X}“ hat eine größere Fläche als der See „{Y}“.', 'eine größere Fläche'], en: ['The lake “{X}” has a larger area than the lake “{Y}”.', 'a larger area'] },
     { id: 'finsel', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²',
       list: ['Grönland', 'Madagaskar', 'Borneo', 'Sumatra', 'Sizilien', 'Sardinien', 'Korsika', 'Mallorca', 'Rügen', 'Sylt', 'Island', 'Irland_(Insel)', 'Kuba', 'Kreta', 'Zypern', 'Teneriffa', 'Honshū', 'Neuguinea', 'Baffininsel'],
@@ -785,10 +785,10 @@
     { id: 'ffall', prop: 'P2048', kind: 'len', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'm',
       list: ['Salto_Ángel', 'Niagarafälle', 'Victoriafälle', 'Rheinfall', 'Iguazú-Wasserfälle', 'Krimmler_Wasserfälle', 'Yosemite_Falls'],
       de: ['Der Wasserfall „{X}“ ist höher als der Wasserfall „{Y}“.', 'eine größere Höhe'], en: ['The waterfall “{X}” is higher than the waterfall “{Y}”.', 'a greater height'] },
-    { id: 'funi', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'geschichte', fam: 'gruendung', cmp: 'lt', unit: '', extra: ['Ruprecht-Karls-Universität_Heidelberg', 'Karls-Universität', 'University_of_Oxford'],
-      list: ['Universität_Wien', 'Universität_Leipzig', 'Humboldt-Universität_zu_Berlin', 'Ludwig-Maximilians-Universität_München', 'University_of_Cambridge', 'Harvard_University', 'Yale_University', 'Stanford_University', 'ETH_Zürich', 'Universität_Bologna', 'Universität_zu_Köln'],
+    { id: 'funi', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'geschichte', fam: 'gruendung', cmp: 'lt', unit: '', extra: [],
+      list: ['Universität_Wien', 'Universität_Leipzig', 'Humboldt-Universität_zu_Berlin', 'Ludwig-Maximilians-Universität_München', 'University_of_Cambridge', 'Harvard_University', 'Yale_University', 'Stanford_University', 'ETH_Zürich', 'Universität_Bologna', 'Universität_zu_Köln', 'Ruprecht-Karls-Universität_Heidelberg', 'University_of_Oxford'],
       de: ['„{X}“ wurde früher gegründet als „{Y}“.', 'ein früheres Gründungsjahr'], en: ['“{X}” was founded earlier than “{Y}”.', 'an earlier founding year'] },
-    { id: 'ffirma', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'wirtschaft', fam: 'gruendung', cmp: 'lt', unit: '', extra: ['Amazon.com'],
+    { id: 'ffirma', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'wirtschaft', fam: 'gruendung', cmp: 'lt', unit: '', extra: [],
       list: ['Apple', 'Microsoft', 'Siemens', 'BMW', 'Volkswagen', 'Adidas', 'Coca-Cola', 'IKEA', 'Lego', 'Nintendo', 'Sony', 'Toyota', 'Tesla,_Inc.', 'Netflix'],
       de: ['Das Unternehmen „{X}“ wurde früher gegründet als „{Y}“.', 'ein früheres Gründungsjahr'], en: ['The company “{X}” was founded earlier than the company “{Y}”.', 'an earlier founding year'] },
     { id: 'fverein', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'sport', fam: 'gruendung', cmp: 'lt', unit: '',
@@ -800,7 +800,7 @@
   ];
   FACT_DEFS.forEach(function (d) { FACTS[d.id] = { prop: d.prop, kind: d.kind, div: d.div, dec: d.dec, cat: d.cat, fam: d.fam, cmp: d.cmp, year: d.kind === 'year', unit: d.unit, list: (d.listOf ? FACTS[d.listOf].list.slice() : d.list.slice()).filter(function (t) { return (d.skip || []).indexOf(t) < 0; }), extra: d.extra || [], isNew: true }; });
   /* Im Spiel freigeschaltet: die fünf ersten Typen (Selbsttest 01.12.2026). Neue Typen erst nach ihrem eigenen Selbsttest hier eintragen. */
-  const FACT_LIVE = ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt', 'fsee', 'finsel', 'fareal', 'fplanet', 'fdist', 'fbruecke', 'ffall', 'funi', 'ffirma', 'fverein'];
+  const FACT_LIVE = ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt', 'fsee', 'finsel', 'fareal', 'fplanet', 'fdist', 'fbruecke', 'ffall', 'funi', 'ffirma', 'fverein', 'fperson'];
   /* Aus dem Selbsttest 01.12.2026: Einträge mit unklarer oder veralteter Messung bleiben draußen (Höhe mit oder ohne Sockel, umstrittene Flusslängen, Stadt oder Großraum, kein Wert). */
   const FACT_SKIP = ['Freiheitsstatue', 'Cheops-Pyramide', 'Empire_State_Building', 'Amazonas', 'Weser', 'China', 'Tokio'];
   Object.keys(FACTS).forEach(function (n) { if (!FACTS[n].isNew) FACTS[n].list = FACTS[n].list.filter(function (t) { return FACT_SKIP.indexOf(t) < 0; }); });
