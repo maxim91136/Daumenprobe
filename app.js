@@ -85,6 +85,7 @@
       none: 'Noch nichts getippt.',
       backup: 'Sichern und laden',
       backup_help: 'Dein Spielstand liegt nur in diesem Browser. Sichere ihn ab und zu, falls der Browser Daten löscht (Safari kann das nach etwa 7 Tagen ohne Besuch).',
+      mode_auto: 'Auto', mode_light: 'Hell', mode_dark: 'Dunkel', mode_label: 'Darstellung',
       faq_btn: 'FAQ', faq_title: 'Häufige Fragen', faq_back: 'Zurück zum Spiel',
       faq: [
         ['Worum geht es?', 'Du bekommst eine Behauptung über die Wirklichkeit, tippst „stimmt“ oder „stimmt nicht“ und sagst, wie sicher du bist. Danach messen wir live aus offenen Daten nach.'],
@@ -337,6 +338,7 @@
       none: 'No tips yet.',
       backup: 'Save and load',
       backup_help: 'Your progress lives only in this browser. Save it now and then in case the browser clears data (Safari can do that after about 7 days without a visit).',
+      mode_auto: 'Auto', mode_light: 'Light', mode_dark: 'Dark', mode_label: 'Appearance',
       faq_btn: 'FAQ', faq_title: 'Frequently asked questions', faq_back: 'Back to the game',
       faq: [
         ['What is this about?', 'You get a claim about the real world, tip “true” or “not true” and say how sure you are. Then we measure it live from open data.'],
@@ -1292,11 +1294,17 @@
 
   function signed(n) { return n > 0 ? '+' + n : String(n).replace('-', '−'); }
 
+  function modeChip() {
+    const t = T(), m = window.dpMode ? window.dpMode.get() : 'auto';
+    const name = m === 'light' ? t.mode_light : m === 'dark' ? t.mode_dark : t.mode_auto;
+    return '<button class="chip mode" data-act="mode" aria-label="' + esc(t.mode_label + ': ' + name) + '" title="' + esc(t.mode_label) + '">' + esc(name) + '</button>';
+  }
   function langs(withFaq) {
     return '<div class="langs">' +
       (withFaq ? '<button class="chip faq" data-act="faq" aria-label="' + esc(T().faq_btn + ': ' + T().faq_title) + '">' + '<span class="f-long">' + esc(T().faq_btn) + '</span><span class="f-short" aria-hidden="true">?</span></button>' : '') +
       '<button class="chip" data-act="lang" data-v="de" aria-pressed="' + (S.lang === 'de') + '">DE</button>' +
       '<button class="chip" data-act="lang" data-v="en" aria-pressed="' + (S.lang === 'en') + '">EN</button>' +
+      modeChip() +
       '</div>';
   }
   const THUMB = '<svg class="print-logo" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a6ff"/><stop offset=".5" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff6a8a"/></linearGradient><radialGradient id="ls"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffc35a"/><stop offset="1" stop-color="#ff7a5a" stop-opacity="0"/></radialGradient></defs><circle r="16" fill="url(#ls)"/><g fill="none" stroke="url(#lg)" stroke-width="5.5" stroke-linecap="round" transform="rotate(-10)"><ellipse rx="8.0" ry="9.8" stroke-dasharray="26 3 16 3" stroke-dashoffset="26"/><ellipse rx="15.4" ry="18.8" stroke-dasharray="51 5 19 5" stroke-dashoffset="55"/><ellipse rx="22.8" ry="27.8" stroke-dasharray="81 9 26 9" stroke-dashoffset="48"/><ellipse rx="30.2" ry="36.8" stroke-dasharray="79 11 54 11" stroke-dashoffset="9"/><ellipse rx="37.6" ry="45.9" stroke-dasharray="157 16 65 16" stroke-dashoffset="162"/></g><circle r="4.5" fill="#fff6d6"/></svg>';
@@ -2065,7 +2073,7 @@
     document.body.setAttribute('data-view', ui.view);
     document.body.setAttribute('data-skin', activeSkin());
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', THEME_HEX[theme]);
+    if (meta) meta.setAttribute('content', document.documentElement.getAttribute('data-mode') === 'light' && theme !== 'yes' && theme !== 'no' && theme !== 'hit' && theme !== 'miss' ? '#efeaff' : THEME_HEX[theme]);
     try { root.innerHTML = (S.free && ui.view !== 'home' ? '<button class="freebar" data-act="home">' + esc(fill(T().free_bar, { n: freeLeft() })) + '</button>' : '') + views[ui.view](); } catch (err) {
       root.innerHTML = '<main class="stage"><p class="big-word" style="font-size:clamp(2rem,10vw,3.4rem)">Hoppla.</p><p class="said">Hier ist etwas schiefgelaufen. Deine Tipps sind sicher. / Something went wrong. Your tips are safe.</p><button class="btn" data-act="repair">OK</button><p class="small" style="opacity:.6">' + esc(String(err && err.message || err).slice(0, 160)) + '</p></main>';
     }
@@ -2116,6 +2124,7 @@
     const act = el.getAttribute('data-act');
     const v = el.getAttribute('data-v');
     if (act === 'lang') { S.lang = v; save(S); render(); }
+    else if (act === 'mode') { const cur = window.dpMode ? window.dpMode.get() : 'auto'; if (window.dpMode) window.dpMode.set(cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto'); }
     else if (act === 'repair') { S.current = null; S.duelActive = null; S.examActive = null; ui.view = 'home'; ui.claim = null; ui.result = null; ui.busy = false; save(S); render(); }
     else if (act === 'report') {
       const r = ui.result;
@@ -2319,6 +2328,7 @@
   } else if (S.current) { S.current = null; save(S); }
 
   if (location.hash === '#selftest') { ui.view = 'selftest'; ui.claim = null; }
+  window.dpRepaint = render;
   render();
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
