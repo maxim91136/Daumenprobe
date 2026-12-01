@@ -93,7 +93,7 @@
         ['Warum kostet „ganz sicher“ so viel?', 'Wer immer „ganz sicher“ sagt, soll auf Dauer verlieren. Wer ehrlich einschätzt, steht am besten da. Darum geht es im Spiel.'],
         ['Ich habe mich verklickt.', 'Einmal pro Frage kannst du vor dem Messen mit „Antwort ändern“ zurück und neu antworten.'],
         ['Was heißen Leicht, Mittel und Schwer?', 'Leicht: Wörter statt Prozent, halbe Punkte, kein Minus. Mittel: Wörter, drei Viertel der Punkte, Minus höchstens −8. Schwer: Prozent, volle Punkte. Die Stufe ändert nur Bedienung und Punkte, nie die Inhalte.'],
-        ['Woher kommen die Daten?', 'Wetter und Luft von Open-Meteo, Erdbeben vom USGS, den Polarlicht-Index (Kp) von der NOAA, die ISS von wheretheiss.at, Wikipedia-Aufrufe von Wikimedia. Mond, Sonnenhöhe und Ortszeit rechnet dein Gerät selbst.'],
+        ['Woher kommen die Daten?', 'Wetter und Luft von Open-Meteo, Erdbeben vom USGS, den Polarlicht-Index (Kp) von der NOAA, die ISS von wheretheiss.at, Wikipedia-Aufrufe von Wikimedia, Höhen, Längen, Einwohner und Jahreszahlen von Wikidata. Mond, Sonnenhöhe und Ortszeit rechnet dein Gerät selbst.'],
         ['Was sind Tagesfrage, Duell und Aufstiegsprüfung?', 'Die Tagesfrage ist für alle auf der Welt dieselbe. Beim Duell spielst du mit einem Freund per Link dieselben 5 Behauptungen. Die Aufstiegsprüfung brauchst du an manchen Rängen: 3 Behauptungen, mindestens 2 Treffer. Alle drei zählen nicht zu den zehn pro Tag.'],
         ['Ich bin im Minus. Was jetzt?', 'Das gehört zum Lernen. Sag bei Unsicherheit 50 oder 60 %, dann kostet ein Irrtum fast nichts, und geh nur höher, wenn du es wirklich weißt. Dein Rang fällt nie, und die erste Niete jedes Tages ist gratis. Auf Leicht gibt es gar kein Minus.'],
         ['Darf ich nachschauen?', 'Klar, niemand hält dich auf. Aber dann misst du nicht dein Bauchgefühl, sondern Google. Die Punkte gehören nur dir, also schummelst du nur gegen dich selbst.'],
@@ -120,8 +120,8 @@
       remind: 'Zeit für ein Backup. Tippen zum Sichern →',
       lang: 'Sprache',
       made_by: 'Ein Spiel von', imprint: 'Impressum', privacy: 'Datenschutz',
-      privacy_text: 'Daumenprobe speichert Tipps und Punkte nur in deinem Browser (localStorage). Kein Konto, kein Tracking, keine Cookies. Zum Messen ruft dein Browser Open-Meteo.com (Wetter, Luft), wheretheiss.at (ISS) und earthquake.usgs.gov (Erdbeben) services.swpc.noaa.gov (Polarlicht-Index) und wikimedia.org und wikipedia.org (Wikipedia-Zahlen) ab; diese Dienste sehen dabei deine IP-Adresse. Dein Standort wird nicht abgefragt, die Orte sind fest vorgegeben. Hosting: Cloudflare.',
-      data_credit: 'Beta: Das Spiel ist noch in Entwicklung. Regeln, Punkte und Fragen können sich jederzeit ändern. Wetterdaten: Open-Meteo.com (CC BY 4.0). ISS-Position: wheretheiss.at. Erdbeben: USGS. Polarlicht-Index: NOAA SWPC. Wikipedia-Aufrufe: Wikimedia. Nur Spielpunkte, nie Geld.',
+      privacy_text: 'Daumenprobe speichert Tipps und Punkte nur in deinem Browser (localStorage). Kein Konto, kein Tracking, keine Cookies. Zum Messen ruft dein Browser Open-Meteo.com (Wetter, Luft), wheretheiss.at (ISS) und earthquake.usgs.gov (Erdbeben) services.swpc.noaa.gov (Polarlicht-Index) und wikimedia.org, wikipedia.org und wikidata.org (Wikipedia-Zahlen, Schätzfragen) ab; diese Dienste sehen dabei deine IP-Adresse. Dein Standort wird nicht abgefragt, die Orte sind fest vorgegeben. Hosting: Cloudflare.',
+      data_credit: 'Beta: Das Spiel ist noch in Entwicklung. Regeln, Punkte und Fragen können sich jederzeit ändern. Wetterdaten: Open-Meteo.com (CC BY 4.0). ISS-Position: wheretheiss.at. Erdbeben: USGS. Polarlicht-Index: NOAA SWPC. Wikipedia-Aufrufe: Wikimedia. Schätzfragen (Höhen, Längen, Einwohner, Jahreszahlen): Wikidata (CC0). Nur Spielpunkte, nie Geld.',
       iss_vis: { daylight: 'im Sonnenlicht', visible: 'im Sonnenlicht und vom Boden aus zu sehen', eclipsed: 'im Erdschatten' },
       measure_msg: {
         quake: 'Der USGS meldet {v} Beben ab Stärke 4,5 in den letzten 24 Stunden.',
@@ -346,7 +346,7 @@
         ['Why does “totally sure” cost so much?', 'If you always say “totally sure” you should lose in the long run. Honest guessing wins. That is the game.'],
         ['I tapped the wrong thing.', 'Once per claim you can go back with “Change answer” before measuring and answer again.'],
         ['What do Easy, Medium and Hard mean?', 'Easy: words instead of percent, half points, no minus. Medium: words, three quarters of the points, minus at most −8. Hard: percent, full points. The level only changes controls and points, never the content.'],
-        ['Where does the data come from?', 'Weather and air from Open-Meteo, earthquakes from USGS, the aurora index (Kp) from NOAA, the ISS from wheretheiss.at, Wikipedia page views from Wikimedia. Your device calculates moon, sun height and local time itself.'],
+        ['Where does the data come from?', 'Weather and air from Open-Meteo, earthquakes from USGS, the aurora index (Kp) from NOAA, the ISS from wheretheiss.at, Wikipedia page views from Wikimedia, heights, lengths, populations and years from Wikidata. Your device calculates moon, sun height and local time itself.'],
         ['What are the daily claim, duel and rank exam?', 'The daily claim is the same for everyone worldwide. In a duel you play the same 5 claims as a friend via a link. The rank exam is needed at some ranks: 3 claims, at least 2 hits. None of them count towards the ten per day.'],
         ['I am in the red. Now what?', 'That is part of learning. When unsure say 50 or 60 %, then a mistake costs almost nothing, and go higher only when you really know. Your rank never drops, and the first miss of each day is free. Easy has no minus at all.'],
         ['May I look it up?', 'Sure, nobody stops you. But then you are not measuring your gut, you are measuring Google. The points are yours alone, so you only cheat yourself.'],
@@ -373,8 +373,8 @@
       remind: 'Time for a backup. Tap to save →',
       lang: 'Language',
       made_by: 'A game by', imprint: 'Legal notice', privacy: 'Privacy',
-      privacy_text: 'Daumenprobe stores tips and points only in your browser (localStorage). No account, no tracking, no cookies. To measure, your browser calls Open-Meteo.com (weather, air), wheretheiss.at (ISS) and earthquake.usgs.gov (earthquakes) services.swpc.noaa.gov (aurora index) and wikimedia.org and wikipedia.org (Wikipedia numbers); these services see your IP address. Your location is not requested, the places are fixed. Hosting: Cloudflare.',
-      data_credit: 'Beta: the game is still in development. Rules, points and claims can change at any time. Weather data: Open-Meteo.com (CC BY 4.0). ISS position: wheretheiss.at. Earthquakes: USGS. Aurora index: NOAA SWPC. Wikipedia page views: Wikimedia. Play points only, never money.',
+      privacy_text: 'Daumenprobe stores tips and points only in your browser (localStorage). No account, no tracking, no cookies. To measure, your browser calls Open-Meteo.com (weather, air), wheretheiss.at (ISS) and earthquake.usgs.gov (earthquakes) services.swpc.noaa.gov (aurora index) and wikimedia.org, wikipedia.org and wikidata.org (Wikipedia numbers, estimation questions); these services see your IP address. Your location is not requested, the places are fixed. Hosting: Cloudflare.',
+      data_credit: 'Beta: the game is still in development. Rules, points and claims can change at any time. Weather data: Open-Meteo.com (CC BY 4.0). ISS position: wheretheiss.at. Earthquakes: USGS. Aurora index: NOAA SWPC. Wikipedia page views: Wikimedia. Estimation questions (heights, lengths, populations, years): Wikidata (CC0). Play points only, never money.',
       iss_vis: { daylight: 'in sunlight', visible: 'in sunlight and visible from the ground', eclipsed: 'in Earth’s shadow' },
       measure_msg: {
         quake: 'The USGS reports {v} quakes of magnitude 4.5+ in the last 24 hours.',
@@ -556,9 +556,28 @@
   /* Erst die Kategorie, dann das Thema: Wetter, Luft, Erde, Weltraum, Himmel, Zeit wechseln sich ab. */
   const CAT_OF = { temp: 'w', isday: 'w', rain: 'w', wind: 'w', cloud: 'w', humidity: 'w', pressure: 'w', winddir: 'w', warmer: 'w', tomorrow: 'w', aqi: 'w', quake: 'erde', quakemax: 'erde', iss: 'raum', aurora: 'raum', isssun: 'raum', isseast: 'raum', solarwind: 'raum', wikisize: 'wissen', moon: 'himmel', daylen: 'himmel', sunhigh: 'himmel', clock: 'zeit' };
   /* one = true: alle Wikipedia-Fragen zählen als ein Thema, sonst kämen sie über drei Kategorien zu oft. Feste Reihen (Tagesfrage, Duell, Prüfung) bleiben beim alten Verfahren, damit sie für alle gleich bleiben. */
-  function balanced(pool, used, one) {
+  /* Themenfamilien: Fragen derselben Familie dürfen nicht direkt aufeinander folgen (zwei Mondfragen, zwei Sonnenfragen, zwei Temperaturfragen). */
+  const FACT_GEO = ['fberg', 'ffluss', 'fland', 'fstadt'];
+  const FAMILY = { temp: 'temperatur', warmer: 'temperatur', tomorrow: 'temperatur', rain: 'niederschlag', cloud: 'niederschlag', humidity: 'niederschlag', wind: 'wind', winddir: 'wind', aqi: 'luft', pressure: 'druck',
+    isday: 'sonne', sunhigh: 'sonne', daylen: 'sonne', aurora: 'sonne', solarwind: 'sonne', moon: 'mond', iss: 'iss', isseast: 'iss', isssun: 'iss', quake: 'erdbeben', quakemax: 'erdbeben', clock: 'zeit', wikisize: 'sprachen' };
+  function familyOf(t) {
+    if (WIKI_TPL[t]) return 'wiki-' + WIKI_TPL[t].theme;
+    if (FACTS[t]) return FACTS[t].fam || (FACT_GEO.indexOf(t) >= 0 ? 'geo' : t);
+    return FAMILY[t] || t;
+  }
+  /* last = die Frage davor, recent = die letzten drei. Erst streng (andere Kategorie und andere Familie als die letzte), dann weich (Familie nicht in den letzten drei). */
+  function balanced(pool, used, one, last, recent) {
     const cats = {};
-    const catOf = function (t) { return one && (WIKI_TPL[t] || t === 'wikisize') ? 'wiki' : CAT_OF[t]; };
+    const wikiLike = function (t) { return one && (WIKI_TPL[t] || t === 'wikisize'); };
+    /* Zufallsmodus (recent gesetzt): jede Themenfamilie zählt gleich, alle Wikipedia-Fragen zusammen als eine. Sonst die feste Kategorie-Reihe (Tagesfrage, Duell, Prüfung). */
+    const catOf = recent !== undefined ? function (t) { return wikiLike(t) ? 'wiki' : familyOf(t); } : function (t) { return wikiLike(t) ? 'wiki' : CAT_OF[t]; };
+    const bigCat = function (t) { return wikiLike(t) ? 'wiki' : CAT_OF[t]; };
+    if (last) {
+      const strict = pool.filter(function (t) { return bigCat(t) !== bigCat(last) && familyOf(t) !== familyOf(last); });
+      if (strict.length) pool = strict;
+      const soft = pool.filter(function (t) { return (recent || []).every(function (r) { return familyOf(t) !== familyOf(r); }); });
+      if (soft.length) pool = soft;
+    }
     pool.forEach(function (t) { (cats[catOf(t)] = cats[catOf(t)] || []).push(t); });
     const names = Object.keys(cats);
     const cnt = function (c) { return used.filter(function (t) { return catOf(t) === c; }).length; };
@@ -741,9 +760,62 @@
     fland: { prop: 'P1082', kind: 'count', div: 1, list: WIKI_THEMES.geo.groups[0] },
     fstadt: { prop: 'P1082', kind: 'count', div: 1, list: WIKI_THEMES.geo.groups[1] }
   };
+
+  /* Weitere Schätzfragen aus Wikidata. Jede Zeile: Eigenschaft, Art, Anzeige-Einheit, Kategorie, Themenfamilie, Liste deutscher Wikipedia-Titel.
+     Neue Typen sind erst im Spiel, wenn sie in FACT_LIVE stehen (nach dem Selbsttest „Wissens-Werte prüfen“). */
+  const FACT_DEFS = [
+    { id: 'ftier', prop: 'P2067', kind: 'mass', div: 1, dec: 1, cat: 'tiere', fam: 'tiere', cmp: 'gt', unit: 'kg',
+      list: ['Blauwal', 'Pottwal', 'Schwertwal', 'Afrikanischer_Elefant', 'Breitmaulnashorn', 'Flusspferd', 'Giraffe', 'Eisbär', 'Braunbär', 'Löwe', 'Tiger', 'Wolf', 'Rotfuchs', 'Hauskatze', 'Feldhase', 'Westlicher_Gorilla', 'Weißkopfseeadler', 'Afrikanischer_Strauß'],
+      de: ['Das Tier „{X}“ ist schwerer als das Tier „{Y}“.', 'ein höheres Gewicht'], en: ['The animal “{X}” is heavier than the animal “{Y}”.', 'a higher weight'] },
+    { id: 'ftempo', prop: 'P2052', kind: 'speed', div: 1, dec: 0, cat: 'tiere', fam: 'tiere', cmp: 'gt', unit: 'km/h',
+      list: ['Gepard', 'Wanderfalke', 'Löwe', 'Rotfuchs', 'Afrikanischer_Strauß', 'Hauspferd', 'Mauersegler', 'Schwertwal', 'Blauwal', 'Hauskatze', 'Eisbär', 'Afrikanischer_Elefant', 'Giraffe', 'Wolf', 'Feldhase'],
+      de: ['Das Tier „{X}“ ist schneller als das Tier „{Y}“.', 'eine höhere Höchstgeschwindigkeit'], en: ['The animal “{X}” is faster than the animal “{Y}”.', 'a higher top speed'] },
+    { id: 'ffahrzeug', prop: 'P2052', kind: 'speed', div: 1, dec: 0, cat: 'technik', fam: 'fahrzeug', cmp: 'gt', unit: 'km/h',
+      list: ['ICE_3', 'TGV', 'Concorde', 'Boeing_747', 'Airbus_A380', 'Transrapid', 'Bugatti_Veyron', 'Space_Shuttle', 'Boeing_737', 'Airbus_A320', 'Volkswagen_Käfer', 'Tupolew_Tu-144'],
+      de: ['Das Fahrzeug „{X}“ ist schneller als das Fahrzeug „{Y}“.', 'eine höhere Höchstgeschwindigkeit'], en: ['The vehicle “{X}” is faster than the vehicle “{Y}”.', 'a higher top speed'] },
+    { id: 'fsee', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²',
+      list: ['Bodensee', 'Müritz', 'Starnberger_See', 'Chiemsee', 'Gardasee', 'Genfersee', 'Plattensee', 'Baikalsee', 'Kaspisches_Meer', 'Victoriasee', 'Michigansee', 'Ammersee', 'Neusiedler_See', 'Lago_Maggiore', 'Comer_See', 'Titicacasee', 'Ladogasee'],
+      de: ['Der See „{X}“ hat eine größere Fläche als der See „{Y}“.', 'eine größere Fläche'], en: ['The lake “{X}” has a larger area than the lake “{Y}”.', 'a larger area'] },
+    { id: 'finsel', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²',
+      list: ['Grönland', 'Madagaskar', 'Borneo', 'Sumatra', 'Sizilien', 'Sardinien', 'Korsika', 'Mallorca', 'Rügen', 'Sylt', 'Island', 'Irland_(Insel)', 'Großbritannien', 'Kuba', 'Kreta', 'Zypern', 'Teneriffa', 'Honshū', 'Neuguinea', 'Baffininsel'],
+      de: ['Die Insel „{X}“ ist größer als die Insel „{Y}“.', 'eine größere Fläche'], en: ['The island “{X}” is larger than the island “{Y}”.', 'a larger area'] },
+    { id: 'fareal', prop: 'P2046', kind: 'area', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'km²', listOf: 'fland',
+      list: [],
+      de: ['Das Land „{X}“ ist flächenmäßig größer als das Land „{Y}“.', 'eine größere Fläche'], en: ['The country “{X}” has a larger area than the country “{Y}”.', 'a larger area'] },
+    { id: 'fplanet', prop: 'P2120', kind: 'len', div: 1000, dec: 0, cat: 'raum', fam: 'planeten', cmp: 'gt', unit: 'km',
+      list: ['Merkur_(Planet)', 'Venus_(Planet)', 'Erde', 'Mars_(Planet)', 'Jupiter_(Planet)', 'Saturn_(Planet)', 'Uranus_(Planet)', 'Neptun_(Planet)', 'Mond', 'Sonne'],
+      de: ['Der Himmelskörper „{X}“ hat einen größeren Radius als „{Y}“.', 'einen größeren Radius'], en: ['The body “{X}” has a larger radius than “{Y}”.', 'a larger radius'] },
+    { id: 'fdist', prop: 'P2233', kind: 'len', div: 1e9, dec: 1, cat: 'raum', fam: 'planeten', cmp: 'gt', unit: 'Mio. km',
+      list: ['Merkur_(Planet)', 'Venus_(Planet)', 'Erde', 'Mars_(Planet)', 'Jupiter_(Planet)', 'Saturn_(Planet)', 'Uranus_(Planet)', 'Neptun_(Planet)'],
+      de: ['Der Planet „{X}“ ist weiter von der Sonne entfernt als der Planet „{Y}“.', 'eine größere mittlere Entfernung zur Sonne'], en: ['The planet “{X}” is farther from the Sun than the planet “{Y}”.', 'a greater average distance from the Sun'] },
+    { id: 'fbruecke', prop: 'P2043', kind: 'len', div: 1, dec: 0, cat: 'technik', fam: 'bau', cmp: 'gt', unit: 'm',
+      list: ['Golden_Gate_Bridge', 'Tower_Bridge', 'Brooklyn_Bridge', 'Akashi-Kaikyō-Brücke', 'Öresundbrücke', 'Köhlbrandbrücke', 'Viaduc_de_Millau', 'Rialtobrücke', 'Karlsbrücke', 'Gotthard-Basistunnel', 'Eurotunnel', 'Seikan-Tunnel', 'Mont-Blanc-Tunnel', 'Arlbergtunnel'],
+      de: ['Das Bauwerk „{X}“ ist länger als das Bauwerk „{Y}“.', 'eine größere Länge'], en: ['The structure “{X}” is longer than the structure “{Y}”.', 'a greater length'] },
+    { id: 'ffall', prop: 'P2048', kind: 'len', div: 1, dec: 0, cat: 'geografie', fam: 'geo', cmp: 'gt', unit: 'm',
+      list: ['Salto_Ángel', 'Niagarafälle', 'Victoriafälle', 'Rheinfall', 'Iguazú-Wasserfälle', 'Staubbachfall', 'Krimmler_Wasserfälle', 'Reichenbachfall', 'Yosemite_Falls', 'Trümmelbachfälle'],
+      de: ['Der Wasserfall „{X}“ ist höher als der Wasserfall „{Y}“.', 'eine größere Höhe'], en: ['The waterfall “{X}” is higher than the waterfall “{Y}”.', 'a greater height'] },
+    { id: 'funi', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'geschichte', fam: 'gruendung', cmp: 'lt', unit: '',
+      list: ['Universität_Heidelberg', 'Universität_Wien', 'Karls-Universität_Prag', 'Universität_Leipzig', 'Humboldt-Universität_zu_Berlin', 'Ludwig-Maximilians-Universität_München', 'Universität_Oxford', 'University_of_Cambridge', 'Harvard_University', 'Yale_University', 'Stanford_University', 'ETH_Zürich', 'Universität_Bologna', 'Universität_zu_Köln'],
+      de: ['„{X}“ wurde früher gegründet als „{Y}“.', 'ein früheres Gründungsjahr'], en: ['“{X}” was founded earlier than “{Y}”.', 'an earlier founding year'] },
+    { id: 'ffirma', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'wirtschaft', fam: 'gruendung', cmp: 'lt', unit: '',
+      list: ['Apple', 'Microsoft', 'Google', 'Amazon_(Unternehmen)', 'Siemens', 'BMW', 'Volkswagen', 'Adidas', 'Nike', 'Coca-Cola', 'IKEA', 'Lego', 'Nintendo', 'Sony', 'Toyota', 'Tesla,_Inc.', 'Mercedes-Benz_Group', 'Netflix'],
+      de: ['Das Unternehmen „{X}“ wurde früher gegründet als „{Y}“.', 'ein früheres Gründungsjahr'], en: ['The company “{X}” was founded earlier than the company “{Y}”.', 'an earlier founding year'] },
+    { id: 'fverein', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'sport', fam: 'gruendung', cmp: 'lt', unit: '',
+      list: ['FC_Bayern_München', 'Borussia_Dortmund', 'Real_Madrid', 'FC_Barcelona', 'FC_Liverpool', 'Manchester_United', 'Juventus_Turin', 'AC_Mailand', 'Ajax_Amsterdam', 'FC_Schalke_04', 'Hamburger_SV', 'Werder_Bremen', 'Bayer_04_Leverkusen', 'Eintracht_Frankfurt', 'VfB_Stuttgart', 'Borussia_Mönchengladbach', '1._FC_Köln', 'FC_Chelsea', 'FC_Arsenal'],
+      de: ['Der Verein „{X}“ wurde früher gegründet als der Verein „{Y}“.', 'ein früheres Gründungsjahr'], en: ['The club “{X}” was founded earlier than the club “{Y}”.', 'an earlier founding year'] },
+    { id: 'fbaualt', prop: 'P571', kind: 'year', div: 1, dec: 0, cat: 'technik', fam: 'bau', cmp: 'lt', unit: '',
+      list: ['Eiffelturm', 'Kölner_Dom', 'Brandenburger_Tor', 'Kolosseum', 'Pantheon_(Rom)', 'Petersdom', 'Schloss_Neuschwanstein', 'Tower_Bridge', 'Golden_Gate_Bridge', 'Taj_Mahal', 'Louvre', 'Sagrada_Família', 'Berliner_Fernsehturm', 'Burj_Khalifa', 'Sydney_Opera_House', 'Elbphilharmonie', 'Wartburg', 'Heidelberger_Schloss', 'Reichstagsgebäude_(Berlin)', 'Alhambra', 'Stonehenge'],
+      de: ['Das Bauwerk „{X}“ ist älter als das Bauwerk „{Y}“.', 'ein früheres Baujahr'], en: ['The structure “{X}” is older than the structure “{Y}”.', 'an earlier year of construction'] },
+    { id: 'fperson', prop: 'P569', kind: 'year', div: 1, dec: 0, cat: 'geschichte', fam: 'person', cmp: 'lt', unit: '',
+      list: ['Albert_Einstein', 'Isaac_Newton', 'Leonardo_da_Vinci', 'Wolfgang_Amadeus_Mozart', 'Ludwig_van_Beethoven', 'Johann_Wolfgang_von_Goethe', 'Friedrich_Schiller', 'Johann_Sebastian_Bach', 'Marie_Curie', 'Mahatma_Gandhi', 'Napoleon_Bonaparte', 'Christoph_Kolumbus', 'Galileo_Galilei', 'Charles_Darwin', 'Nikola_Tesla', 'Thomas_Edison', 'Sigmund_Freud', 'Martin_Luther', 'Michelangelo_Buonarroti', 'Rembrandt', 'Vincent_van_Gogh', 'Pablo_Picasso', 'Walt_Disney', 'Charlie_Chaplin', 'Nelson_Mandela', 'Anne_Frank', 'Stephen_Hawking', 'Neil_Armstrong', 'Steve_Jobs', 'Elvis_Presley'],
+      de: ['„{X}“ wurde früher geboren als „{Y}“.', 'ein früheres Geburtsjahr'], en: ['“{X}” was born earlier than “{Y}”.', 'an earlier birth year'] }
+  ];
+  FACT_DEFS.forEach(function (d) { FACTS[d.id] = { prop: d.prop, kind: d.kind, div: d.div, dec: d.dec, cat: d.cat, fam: d.fam, cmp: d.cmp, year: d.kind === 'year', unit: d.unit, list: d.listOf ? FACTS[d.listOf].list.slice() : d.list.slice(), isNew: true }; });
+  /* Im Spiel freigeschaltet: die fünf ersten Typen (Selbsttest 01.12.2026). Neue Typen erst nach ihrem eigenen Selbsttest hier eintragen. */
+  const FACT_LIVE = ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt'];
   /* Aus dem Selbsttest 01.12.2026: Einträge mit unklarer oder veralteter Messung bleiben draußen (Höhe mit oder ohne Sockel, umstrittene Flusslängen, Stadt oder Großraum, kein Wert). */
   const FACT_SKIP = ['Freiheitsstatue', 'Cheops-Pyramide', 'Empire_State_Building', 'Amazonas', 'Weser', 'China', 'Tokio'];
-  Object.keys(FACTS).forEach(function (n) { FACTS[n].list = FACTS[n].list.filter(function (t) { return FACT_SKIP.indexOf(t) < 0; }); });
+  Object.keys(FACTS).forEach(function (n) { if (!FACTS[n].isNew) FACTS[n].list = FACTS[n].list.filter(function (t) { return FACT_SKIP.indexOf(t) < 0; }); });
   const FACT_TXT = {
     de: {
       claims: { fberg: 'Der Berg „{X}“ ist höher als der Berg „{Y}“.', fbau: 'Das Bauwerk „{X}“ ist höher als das Bauwerk „{Y}“.', ffluss: 'Der Fluss „{X}“ ist länger als der Fluss „{Y}“.', fland: 'Das Land „{X}“ hat mehr Einwohner als das Land „{Y}“.', fstadt: 'Die Stadt „{X}“ hat mehr Einwohner als die Stadt „{Y}“.' },
@@ -756,9 +828,17 @@
       measure_msg: { fberg: 'According to Wikidata: “{X}” {a} m, “{Y}” {b} m.', fbau: 'According to Wikidata: “{X}” {a} m, “{Y}” {b} m.', ffluss: 'According to Wikidata: “{X}” {a} km, “{Y}” {b} km.', fland: 'According to Wikidata: “{X}” {a} inhabitants, “{Y}” {b} inhabitants.', fstadt: 'According to Wikidata: “{X}” {a} inhabitants, “{Y}” {b} inhabitants.' }
     }
   };
+  FACT_DEFS.forEach(function (d) {
+    FACT_TXT.de.claims[d.id] = d.de[0]; FACT_TXT.en.claims[d.id] = d.en[0];
+    FACT_TXT.de.rules[d.id] = 'Stimmt, wenn Wikidata (die offene Datenbank hinter Wikipedia) für „{X}“ jetzt ' + d.de[1] + ' angibt als für „{Y}“. Gleichstand zählt als nein.';
+    FACT_TXT.en.rules[d.id] = 'True if Wikidata (the open database behind Wikipedia) currently gives ' + d.en[1] + ' for “{X}” than for “{Y}”. A tie counts as false.';
+    const u = d.unit ? ' ' + d.unit : '';
+    FACT_TXT.de.measure_msg[d.id] = 'Laut Wikidata: „{X}“ {a}' + u + ', „{Y}“ {b}' + u + '.';
+    FACT_TXT.en.measure_msg[d.id] = 'According to Wikidata: “{X}” {a}' + u + ', “{Y}” {b}' + u + '.';
+  });
   ['de', 'en'].forEach(function (lg) { ['claims', 'rules', 'measure_msg'].forEach(function (k) { Object.keys(FACTS).forEach(function (n) { I18N[lg][k][n] = FACT_TXT[lg][k][n]; }); }); });
   Object.keys(FACTS).forEach(function (n) {
-    CAT_OF[n] = 'geografie';
+    CAT_OF[n] = FACTS[n].cat || 'geografie';
     MAKERS[n] = function () {
       const g = FACTS[n].list.filter(function (t) { return !(S.badFacts && S.badFacts[n + ':' + t]); });
       const x = pick(g); let y = pick(g);
@@ -767,8 +847,8 @@
     };
   });
   /* freigeschaltet nach dem Selbsttest vom 01.12.2026 (111 von 113 Werten ok); Tagesfrage, Duell und Prüfung (SHARED_POOL) folgen, damit die Tagesfrage heute für alle gleich bleibt */
-  { const fl = { s: ['fberg', 'fland', 'fstadt'], m: ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt'], l: ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt'] };
-    Object.keys(fl).forEach(function (k) { fl[k].forEach(function (n) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); }); }
+  { const easy = ['fberg', 'fland', 'fstadt', 'ftier', 'fplanet', 'finsel'];
+    FACT_LIVE.forEach(function (n) { ['m', 'l'].concat(easy.indexOf(n) >= 0 ? ['s'] : []).forEach(function (k) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); }); }
   const WD_API = 'https://www.wikidata.org/w/api.php?format=json&origin=*';
   /* Titel der deutschen Wikipedia -> Wikidata-Kennung (höchstens 50 Titel je Abruf) */
   function wdIds(titles) {
@@ -808,21 +888,29 @@
   Object.keys(FACTS).forEach(function (n) { NOCITY[n] = 1; });
 
   /* Abwechslung: heute noch nicht gespielte Themen zuerst, und keine Stadt aus den letzten drei Behauptungen. */
+  const RECENT_CLAIMS = [];
   function firstRun() { return !S.onbDone && !S.tips.length; }
   function newClaim() {
     const pool = POOLS[S.level] || POOLS.l;
     const k = DP.dayKey();
     const todays = S.tips.filter(function (x) { return !x.daily && !x.duel && !x.exam && DP.dayKey(new Date(x.ts)) === k && x.claim; }).sort(function (a, b) { return a.ts - b.ts; });
-    const recent = todays.slice(-3).reduce(function (a, x) { return a.concat([x.claim.city, x.claim.city2]); }, []);
     const seen = {};
     todays.forEach(function (x) { seen[JSON.stringify(x.claim)] = 1; });
+    const tpls = todays.map(function (x) { return x.claim.tpl; });
+    /* Reihenfolge: die zuletzt gestellten Fragen dieser Sitzung (zählt auch im freien Spiel), sonst die von heute */
+    const mem = RECENT_CLAIMS.length ? RECENT_CLAIMS : todays.map(function (x) { return x.claim; });
+    const last = mem.length ? mem[mem.length - 1].tpl : undefined, lastThree = mem.slice(-3).map(function (x) { return x.tpl; });
+    const recent = mem.slice(-3).reduce(function (a, x) { return a.concat([x.city, x.city2]); }, []);
+    /* dieselben Titel (Berg, Land, Person …) nicht in den letzten sechs Fragen noch einmal */
+    const titles = mem.slice(-6).reduce(function (a, x) { return a.concat([x.x, x.y]); }, []);
     let c;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 24; i++) {
       HARD = S.level === 'l';
-      try { c = MAKERS[balanced(pool, todays.map(function (x) { return x.claim.tpl; }), true)](); } finally { HARD = false; }
-      /* nicht dieselbe Behauptung zweimal am Tag (z. B. die Mondfrage) und keine Stadt aus den letzten drei */
-      if (!seen[JSON.stringify(c)] && (!c.city || recent.indexOf(c.city) < 0)) break;
+      try { c = MAKERS[balanced(pool, S.free ? mem.map(function (x) { return x.tpl; }) : tpls, true, last, lastThree)](); } finally { HARD = false; }
+      /* nicht dieselbe Behauptung zweimal am Tag (z. B. die Mondfrage), keine Stadt aus den letzten drei, keine Titel aus den letzten sechs */
+      if (!seen[JSON.stringify(c)] && (!c.city || recent.indexOf(c.city) < 0) && !(c.x && (titles.indexOf(c.x) >= 0 || titles.indexOf(c.y) >= 0))) break;
     }
+    RECENT_CLAIMS.push(c); if (RECENT_CLAIMS.length > 8) RECENT_CLAIMS.shift();
     return c;
   }
   function isLater(claim) { return claim.tpl === 'tomorrow'; }
@@ -860,7 +948,10 @@
     if (claim.tpl === 'tomorrow') { vars.a = num(shown.today, lang); vars.b = num(shown.tomorrow, lang); }
     else if (claim.tpl === 'daylen' || claim.tpl === 'warmer') { vars.a = num(shown.a, lang); vars.b = num(shown.b, lang); }
     else if (WIKI_TPL[claim.tpl] || claim.tpl === 'wikisize') { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
-    else if (FACTS[claim.tpl]) { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
+    else if (FACTS[claim.tpl]) {
+      const f = FACTS[claim.tpl], yr = function (y) { return y < 0 ? (lang === 'de' ? (-y) + ' v. Chr.' : (-y) + ' BC') : String(y); };
+      vars.a = f.year ? yr(shown.a) : num(shown.a, lang, f.dec || 0); vars.b = f.year ? yr(shown.b) : num(shown.b, lang, f.dec || 0);
+    }
     else if (claim.tpl === 'isssun') vars.v = t.iss_vis[shown] || shown;
     else if (claim.tpl === 'solarwind') vars.v = num(shown, lang, 0);
     else if (claim.tpl === 'sunhigh') { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
@@ -2021,16 +2112,19 @@
     const ids = {}, uniq = todo.map(function (x) { return x.title; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
     (function nextIds() {
       const part = uniq.splice(0, 40);
-      if (!part.length) { nextVal(); return; }
+      if (!part.length) { startVals(); return; }
       wdIds(part).then(function (m) { Object.keys(m).forEach(function (k) { ids[k] = m[k]; }); setTimeout(nextIds, 250); }, fail);
     })();
+    let active = 0;
     function nextVal() {
       const x = todo.shift();
-      if (!x) { ui.st.factsRunning = false; render(); return; }
-      const f = FACTS[x.tpl], push = function (v, note) { ui.st.facts.rows.push({ tpl: x.tpl, title: x.title, v: v, note: note || '' }); ui.st.facts.done++; render(); setTimeout(nextVal, 120); };
+      if (!x) { if (!active && ui.st.factsRunning) { ui.st.factsRunning = false; render(); } return; }
+      active++;
+      const f = FACTS[x.tpl], push = function (v, note) { active--; ui.st.facts.rows.push({ tpl: x.tpl, title: x.title, v: v, note: note || '' }); ui.st.facts.done++; render(); setTimeout(nextVal, 60); };
       if (!ids[x.title]) { push(null, 'kein Eintrag'); return; }
       wdValue(ids[x.title], f).then(function (v) { push(v === null ? null : v / f.div, v === null ? 'kein Wert' : ''); }, function (e) { push(null, String(e && e.message || e)); });
     }
+    function startVals() { nextVal(); nextVal(); nextVal(); }
   }
   function stReport() {
     const st = ui.st || { rows: [] }, L = ['Daumenprobe Selbsttest ' + new Date().toISOString(), navigator.userAgent];

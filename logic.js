@@ -299,15 +299,34 @@
   /* Sicherungsdatei: prüft und führt Spielstände zusammen (ohne Doppelte). */
   /* Wikidata: besten Zahlenwert einer Eigenschaft lesen. claims = Liste der Aussagen zu dieser Eigenschaft.
      Bevorzugter Rang zuerst, sonst die Aussage mit dem jüngsten Stichtag (P585), sonst die erste. Längen und Höhen in Metern. */
-  const FACT_UNITS = { Q11573: 1, Q828224: 1000, Q174728: 0.01, Q3710: 0.3048, Q253276: 1609.344 };
+  /* Einheiten je Art (Faktor in die Grundeinheit): len = Meter, mass = Kilogramm, speed = km/h, area = km². */
+  const FACT_UNITS = {
+    len: { Q11573: 1, Q828224: 1000, Q174728: 0.01, Q3710: 0.3048, Q253276: 1609.344, Q1811: 149597870700, Q531: 9460730472580800 },
+    mass: { Q11570: 1, Q41803: 0.001, Q191118: 1000, Q100995: 0.45359237 },
+    speed: { Q180154: 1, Q182429: 3.6, Q128822: 1.852, Q211256: 1.609344 },
+    area: { Q712226: 1, Q25343: 1e-6, Q35852: 0.01, Q232291: 2.589988 }
+  };
+  /* Jahreszahl aus einer Wikidata-Zeitangabe ("+1889-03-31T00:00:00Z"); vor Christus negativ; nur bei mindestens jahrgenauer Angabe. */
+  function factYear(v) {
+    const t = v && typeof v.time === 'string' ? v.time : '';
+    const m = /^([+-])(\d{1,})-/.exec(t);
+    if (!m || !(Number(v.precision) >= 9)) return null;
+    const y = Number(m[2]) * (m[1] === '-' ? -1 : 1);
+    return isFinite(y) ? y : null;
+  }
   L.factValue = function (claims, kind) {
     if (!Array.isArray(claims)) return null;
+    const type = kind === 'year' ? 'time' : 'quantity';
     const ok = claims.filter(function (c) {
-      return c && c.rank !== 'deprecated' && c.mainsnak && c.mainsnak.snaktype === 'value' && c.mainsnak.datavalue && c.mainsnak.datavalue.type === 'quantity';
+      return c && c.rank !== 'deprecated' && c.mainsnak && c.mainsnak.snaktype === 'value' && c.mainsnak.datavalue && c.mainsnak.datavalue.type === type;
     });
     if (!ok.length) return null;
     const pref = ok.filter(function (c) { return c.rank === 'preferred'; });
     const pool = pref.length ? pref : ok;
+    if (kind === 'year') {
+      for (let i = 0; i < pool.length; i++) { const y = factYear(pool[i].mainsnak.datavalue.value); if (y !== null) return y; }
+      return null;
+    }
     const when = function (c) {
       const q = c.qualifiers && c.qualifiers.P585 && c.qualifiers.P585[0];
       const t = q && q.datavalue && q.datavalue.value && q.datavalue.value.time;
@@ -319,13 +338,17 @@
     const n = Number(v.amount);
     if (!isFinite(n) || n <= 0) return null;
     if (kind === 'count') return String(v.unit) === '1' ? n : null;
+    const table = FACT_UNITS[kind === 'len' || kind === 'mass' || kind === 'speed' || kind === 'area' ? kind : 'len'];
     const u = String(v.unit || '').split('/').pop();
-    return FACT_UNITS[u] ? n * FACT_UNITS[u] : null;
+    return table[u] ? n * table[u] : null;
   };
-  ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt'].forEach(function (n) {
+  /* Vergleich zweier Wikidata-Werte: gt = X größer als Y, lt = X kleiner als Y (früher, älter). Gleichstand zählt als nein. */
+  const FACT_CMP = { fberg: 'gt', fbau: 'gt', ffluss: 'gt', fland: 'gt', fstadt: 'gt', ftier: 'gt', ftempo: 'gt', ffahrzeug: 'gt', fsee: 'gt', finsel: 'gt', fareal: 'gt', fplanet: 'gt', fdist: 'gt', fbruecke: 'gt', ffall: 'gt', funi: 'lt', ffirma: 'lt', fverein: 'lt', fbaualt: 'lt', fperson: 'lt' };
+  Object.keys(FACT_CMP).forEach(function (n) {
     L.measure[n] = function (claim, data) {
-      if (!data || typeof data.a !== 'number' || typeof data.b !== 'number' || !isFinite(data.a) || !isFinite(data.b) || data.a <= 0 || data.b <= 0) return null;
-      return { outcome: data.a > data.b, shown: { a: data.a, b: data.b } };
+      const year = FACT_CMP[n] === 'lt';
+      if (!data || typeof data.a !== 'number' || typeof data.b !== 'number' || !isFinite(data.a) || !isFinite(data.b) || (!year && (data.a <= 0 || data.b <= 0))) return null;
+      return { outcome: FACT_CMP[n] === 'gt' ? data.a > data.b : data.a < data.b, shown: { a: data.a, b: data.b } };
     };
   });
 

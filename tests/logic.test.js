@@ -239,3 +239,28 @@ test('Wikidata-Werte: Rang, Stichtag und Einheiten', () => {
   assert.deepEqual(L.measure.fberg({}, { a: 8848, b: 2962 }), { outcome: true, shown: { a: 8848, b: 2962 } });
   assert.equal(L.measure.fland({}, { a: 0, b: 5 }), null);
 });
+
+test('Wikidata-Werte: Gewicht, Tempo, Fläche, Jahr und Vergleich in beide Richtungen', () => {
+  const q = (amount, unit) => ({ rank: 'normal', mainsnak: { snaktype: 'value', datavalue: { type: 'quantity', value: { amount: amount, unit: 'http://www.wikidata.org/entity/' + unit } } } });
+  const t = (time, precision, rank) => ({ rank: rank || 'normal', mainsnak: { snaktype: 'value', datavalue: { type: 'time', value: { time: time, precision: precision } } } });
+  assert.equal(L.factValue([q('+4500', 'Q41803')], 'mass'), 4.5);
+  assert.equal(L.factValue([q('+150', 'Q191118')], 'mass'), 150000);
+  assert.equal(L.factValue([q('+120', 'Q180154')], 'speed'), 120);
+  assert.equal(L.factValue([q('+30', 'Q182429')], 'speed'), 108);
+  assert.equal(L.factValue([q('+536', 'Q712226')], 'area'), 536);
+  assert.equal(L.factValue([q('+50000', 'Q35852')], 'area'), 500);
+  assert.equal(L.factValue([q('+1', 'Q1811')], 'len'), 149597870700);
+  assert.equal(L.factValue([q('+120', 'Q180154')], 'mass'), null);
+  assert.equal(L.factValue([t('+1889-03-31T00:00:00Z', 11)], 'year'), 1889);
+  assert.equal(L.factValue([t('-0044-03-15T00:00:00Z', 11)], 'year'), -44);
+  assert.equal(L.factValue([t('+1500-00-00T00:00:00Z', 7)], 'year'), null);
+  assert.equal(L.factValue([t('+1700-01-01T00:00:00Z', 9), t('+1600-01-01T00:00:00Z', 9, 'preferred')], 'year'), 1600);
+  assert.equal(L.factValue([q('+5', 'Q11573')], 'year'), null);
+  assert.deepEqual(L.measure.funi({}, { a: 1386, b: 1409 }), { outcome: true, shown: { a: 1386, b: 1409 } });
+  assert.equal(L.measure.funi({}, { a: 1409, b: 1386 }).outcome, false);
+  assert.equal(L.measure.fperson({}, { a: 1900, b: 1900 }).outcome, false);
+  assert.equal(L.measure.fperson({}, { a: -44, b: 1879 }).outcome, true);
+  assert.equal(L.measure.ftier({}, { a: 5, b: 3 }).outcome, true);
+  assert.equal(L.measure.ftier({}, { a: 3, b: 3 }).outcome, false);
+  assert.equal(L.measure.ftier({}, { a: 0, b: 3 }), null);
+});
