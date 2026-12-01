@@ -2031,7 +2031,7 @@
     st.rows.forEach(function (r) { L.push((r.state === 'ok' ? 'OK   ' : r.state === 'fail' ? 'FEHL ' : '...  ') + r.tpl + (r.info ? ': ' + r.info : '')); });
     if (st.wiki) L.push('Wikipedia-Titel: ' + st.wiki.done + '/' + st.wiki.total + ' geprüft, fehlend: ' + (st.wiki.missing.join(', ') || 'keine') + (st.wiki.redirects.length ? ', Weiterleitungen: ' + st.wiki.redirects.join(', ') : '') + ', Begriffsklärungen: ' + (st.wiki.disamb.join(', ') || 'keine') + (st.wiki.error ? ', Fehler: ' + st.wiki.error : ''));
     if (st.facts) {
-      L.push('Wissens-Werte: ' + st.facts.done + '/' + st.facts.total + (st.facts.error ? ', Fehler: ' + st.facts.error : ''));
+      L.push('Wissens-Werte: ' + st.facts.done + '/' + st.facts.total + (st.facts.error ? ', Fehler: ' + st.facts.error : '') + (st.factsRunning ? ' – NOCH NICHT FERTIG, bitte warten und erst dann den Bericht kopieren' : ''));
       st.facts.rows.forEach(function (r) { L.push((r.v === null ? 'FEHL ' : 'OK   ') + r.tpl + ' ' + r.title + ': ' + (r.v === null ? r.note : Math.round(r.v * 10) / 10)); });
     }
     return L.join('\n');
