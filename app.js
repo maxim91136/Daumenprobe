@@ -1294,10 +1294,15 @@
 
   function signed(n) { return n > 0 ? '+' + n : String(n).replace('-', '−'); }
 
+  const MODE_ICON = {
+    auto: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/>',
+    light: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
+    dark: '<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" fill="currentColor" stroke="none"/>'
+  };
   function modeChip() {
     const t = T(), m = window.dpMode ? window.dpMode.get() : 'auto';
     const name = m === 'light' ? t.mode_light : m === 'dark' ? t.mode_dark : t.mode_auto;
-    return '<button class="chip mode" data-act="mode" aria-label="' + esc(t.mode_label + ': ' + name) + '" title="' + esc(t.mode_label) + '">' + esc(name) + '</button>';
+    return '<button class="chip mode" data-act="mode" aria-label="' + esc(t.mode_label + ': ' + name) + '" title="' + esc(t.mode_label + ': ' + name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">' + MODE_ICON[m === 'light' || m === 'dark' ? m : 'auto'] + '</svg></button>';
   }
   function langs(withFaq) {
     return '<div class="langs">' +

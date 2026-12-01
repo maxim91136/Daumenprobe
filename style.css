@@ -1059,3 +1059,6 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 .st-row small { display: block; color: var(--fg2); font-size: .85rem; line-height: 1.35; overflow-wrap: anywhere; }
 .st-row.fail .st-info { color: var(--red); }
 .st-row.ok .st-info { color: var(--fg); }
+
+.chip.mode { display: inline-flex; align-items: center; justify-content: center; padding-left: 10px; padding-right: 10px; }
+.chip.mode svg { width: 1.15rem; height: 1.15rem; display: block; }
