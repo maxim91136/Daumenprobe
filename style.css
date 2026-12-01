@@ -846,7 +846,7 @@ body[data-theme="hit"] .measure, body[data-theme="yes"] .measure, body[data-them
   border-radius: 30px;
   border-color: color-mix(in srgb, var(--sky3) 45%, transparent);
 }
-.story .art { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; max-height: 360px; }
+.story .art { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; max-height: 360px; object-fit: cover; }
 .story .txt { padding: 18px 22px 22px; }
 .story h2 { font-size: 1.5rem; font-weight: 750; letter-spacing: -.04em; margin: 0 0 6px; }
 .story p { color: var(--fg2); line-height: 1.45; }
