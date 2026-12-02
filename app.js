@@ -874,7 +874,7 @@
   ];
   FACT_DEFS.forEach(function (d) { FACTS[d.id] = { prop: d.prop, kind: d.kind, div: d.div, dec: d.dec, cat: d.cat, fam: d.fam, cmp: d.cmp, year: d.kind === 'year', unit: d.unit, list: (d.listOf ? FACTS[d.listOf].list.slice() : d.list.slice()).filter(function (t) { return (d.skip || []).indexOf(t) < 0; }), extra: d.extra || [], isNew: true }; });
   /* Messfragen: erst im Spiel, wenn der Selbsttest sie bestätigt hat (MEAS_LIVE). */
-  const MEAS_LIVE = [];
+  const MEAS_LIVE = ['feels', 'gust', 'uv', 'dayrange', 'rainsum', 'sunrise', 'wave', 'seatemp', 'windier'];
   const MEAS_LEVELS = { feels: 'sml', gust: 'ml', uv: 'ml', dayrange: 'ml', rainsum: 'ml', sunrise: 'ml', wave: 'ml', seatemp: 'ml', windier: 'ml' };
   /* Im Spiel freigeschaltet: die fünf ersten Typen (Selbsttest 01.12.2026). Neue Typen erst nach ihrem eigenen Selbsttest hier eintragen. */
   const FACT_LIVE = ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt', 'fsee', 'finsel', 'fareal', 'fplanet', 'fdist', 'fbruecke', 'ffall', 'funi', 'ffirma', 'fverein', 'fperson'];
