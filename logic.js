@@ -200,6 +200,55 @@
       if (typeof a !== 'number' || typeof b !== 'number') return null;
       return { outcome: a > b, shown: { a: a, b: b } };
     },
+    feels: function (claim, data) {
+      const v = data && data.current && data.current.apparent_temperature;
+      if (typeof v !== 'number') return null;
+      return { outcome: v > claim.T, shown: v };
+    },
+    gust: function (claim, data) {
+      const v = data && data.current && data.current.wind_gusts_10m;
+      if (typeof v !== 'number') return null;
+      return { outcome: v > claim.W, shown: v };
+    },
+    uv: function (claim, data) {
+      const v = data && data.daily && data.daily.uv_index_max && data.daily.uv_index_max[0];
+      if (typeof v !== 'number') return null;
+      return { outcome: v > claim.K, shown: v };
+    },
+    dayrange: function (claim, data) {
+      const d = data && data.daily;
+      const hi = d && d.temperature_2m_max && d.temperature_2m_max[0], lo = d && d.temperature_2m_min && d.temperature_2m_min[0];
+      if (typeof hi !== 'number' || typeof lo !== 'number') return null;
+      return { outcome: hi - lo > claim.R, shown: hi - lo };
+    },
+    rainsum: function (claim, data) {
+      const v = data && data.daily && data.daily.precipitation_sum && data.daily.precipitation_sum[0];
+      if (typeof v !== 'number') return null;
+      return { outcome: v > claim.N, shown: v };
+    },
+    sunrise: function (claim, data) {
+      const t = data && data.daily && data.daily.sunrise && data.daily.sunrise[0];
+      const m = typeof t === 'string' ? /T(\d{2}):(\d{2})/.exec(t) : null;
+      if (!m) return null;
+      const mins = Number(m[1]) * 60 + Number(m[2]);
+      return { outcome: mins < claim.H * 60, shown: mins };
+    },
+    wave: function (claim, data) {
+      const v = data && data.current && data.current.wave_height;
+      if (typeof v !== 'number') return null;
+      return { outcome: v > claim.M, shown: v };
+    },
+    seatemp: function (claim, data) {
+      const v = data && data.current && data.current.sea_surface_temperature;
+      if (typeof v !== 'number') return null;
+      return { outcome: v > claim.T, shown: v };
+    },
+    windier: function (claim, data) {
+      const a = data && data[0] && data[0].current && data[0].current.wind_speed_10m;
+      const b = data && data[1] && data[1].current && data[1].current.wind_speed_10m;
+      if (typeof a !== 'number' || typeof b !== 'number') return null;
+      return { outcome: a > b, shown: { a: a, b: b } };
+    },
     sunhigh: function (claim, data) {
       if (!data || typeof data.now !== 'number' || !data.a || !data.b) return null;
       const a = L.sunElevation(data.a.lat, data.a.lon, data.now);

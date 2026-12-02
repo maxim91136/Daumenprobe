@@ -28,6 +28,8 @@
     { id: 'losangeles', tz: 'America/Los_Angeles', code: 'LAX', lat: 34.05, lon: -118.24, de: 'Los Angeles', en: 'Los Angeles', eu: false }
   ];
 
+  /* Küstenpunkte für die Meeresmessung (Open-Meteo Marine rechnet nur auf dem Wasser); Punkte kurz vor der Küste */
+  const SEA = { sydney: [-33.95, 151.40], rio: [-23.10, -43.20], kapstadt: [-34.20, 18.35], reykjavik: [64.25, -22.20], losangeles: [33.90, -118.60], tokio: [34.90, 139.90], mumbai: [19.00, 72.70], singapur: [1.20, 103.85], newyork: [40.50, -73.90], dubai: [25.30, 55.00] };
   const I18N = {
     de: {
       title: 'Die Daumenprobe',
@@ -134,6 +136,15 @@
         humidity: 'In {city} liegt die Luftfeuchtigkeit bei {v} %.',
         cloud: 'In {city} sind {v} % des Himmels bewölkt.',
         warmer: 'In {city} sind es {a} °C, in {city2} {b} °C.',
+        feels: 'Gefühlt sind es in {city} gerade {v} °C.',
+        gust: 'Die stärksten Böen in {city} liegen gerade bei {v} km/h.',
+        uv: 'Der UV-Index in {city} erreicht heute {v}.',
+        dayrange: 'Heute liegen in {city} {v} °C zwischen Tiefst- und Höchstwert.',
+        rainsum: 'Für heute sind in {city} {v} mm Niederschlag angegeben.',
+        sunrise: 'Die Sonne geht in {city} heute um {v} Uhr (Ortszeit) auf.',
+        wave: 'Die Wellen vor {city} sind gerade {v} m hoch.',
+        seatemp: 'Das Wasser vor {city} hat gerade {v} °C.',
+        windier: 'Wind: {city} {a} km/h, {city2} {b} km/h.',
         sunhigh: 'In {city} steht die Sonne {a}° hoch, in {city2} {b}°.',
         clock: 'In {city} ist es jetzt {v} Uhr.',
         aurora: 'Der Kp-Index liegt gerade bei {v}.',
@@ -234,6 +245,15 @@
         humidity: 'Die Luftfeuchtigkeit in {city} liegt gerade über {H} %.',
         cloud: 'In {city} ist der Himmel gerade mehr als zur Hälfte bewölkt.',
         warmer: 'Gerade ist es in {city} wärmer als in {city2}.',
+        feels: 'In {city} fühlt es sich gerade wärmer an als {T} °C.',
+        gust: 'In {city} gibt es gerade Windböen von mehr als {W} km/h.',
+        uv: 'In {city} erreicht der UV-Index heute mehr als {K}.',
+        dayrange: 'In {city} liegen Tageshöchst- und Tagestiefstwert heute mehr als {R} °C auseinander.',
+        rainsum: 'In {city} fallen heute mehr als {N} mm Niederschlag.',
+        sunrise: 'In {city} geht die Sonne heute vor {H} Uhr (Ortszeit) auf.',
+        wave: 'Die Wellen vor {city} sind gerade höher als {M} m.',
+        seatemp: 'Das Wasser vor {city} ist gerade wärmer als {T} °C.',
+        windier: 'Gerade weht in {city} mehr Wind als in {city2}.',
         sunhigh: 'Die Sonne steht gerade in {city} höher am Himmel als in {city2}.',
         clock: 'In {city} ist es gerade später als {H} Uhr (Ortszeit).',
         aurora: 'Der Kp-Index (Maß für Polarlicht-Chancen) liegt gerade über {K}.',
@@ -263,6 +283,15 @@
         humidity: 'Stimmt, wenn die relative Luftfeuchtigkeit in {city} jetzt über {H} % liegt (Open-Meteo).',
         cloud: 'Stimmt, wenn der Bewölkungsgrad in {city} jetzt über 50 % liegt (Open-Meteo).',
         warmer: 'Stimmt, wenn die Temperatur jetzt in {city} höher ist als in {city2} (Open-Meteo).',
+        feels: 'Stimmt, wenn die gefühlte Temperatur in {city} jetzt über {T} °C liegt (Open-Meteo).',
+        gust: 'Stimmt, wenn die Windböen in {city} jetzt über {W} km/h liegen (Open-Meteo).',
+        uv: 'Stimmt, wenn der erwartete höchste UV-Index des heutigen Tages in {city} über {K} liegt (Open-Meteo).',
+        dayrange: 'Stimmt, wenn der Unterschied zwischen erwartetem Tageshöchst- und Tagestiefstwert in {city} heute über {R} °C liegt (Open-Meteo).',
+        rainsum: 'Stimmt, wenn für den heutigen Tag in {city} mehr als {N} mm Niederschlag angegeben sind (Open-Meteo).',
+        sunrise: 'Stimmt, wenn die Sonne in {city} heute vor {H}:00 Uhr Ortszeit aufgeht (Open-Meteo).',
+        wave: 'Stimmt, wenn die Wellenhöhe auf dem Meer vor {city} jetzt über {M} m liegt (Open-Meteo Marine, grobes Meeresmodell).',
+        seatemp: 'Stimmt, wenn die Wassertemperatur des Meeres vor {city} jetzt über {T} °C liegt (Open-Meteo Marine, grobes Meeresmodell).',
+        windier: 'Stimmt, wenn der Wind jetzt in {city} stärker ist als in {city2} (Open-Meteo).',
         sunhigh: 'Stimmt, wenn der Winkel der Sonne über dem Horizont jetzt in {city} größer ist als in {city2}. Minuswerte heißen: Die Sonne ist unten. Berechnet aus Ort und Uhrzeit.',
         clock: 'Stimmt, wenn die Uhrzeit vor Ort jetzt nach {H}:00 Uhr liegt. Das Gerät kennt die Zeitzone der Stadt.',
         aurora: 'Stimmt, wenn der Kp-Index der NOAA (0 bis 9, misst die Unruhe im Magnetfeld der Erde) im jüngsten Wert über {K} liegt. Ab 5 gibt es Polarlicht weit im Süden.',
@@ -387,6 +416,15 @@
         humidity: 'In {city} the humidity is {v} %.',
         cloud: 'In {city} {v} % of the sky is covered by clouds.',
         warmer: 'In {city} it is {a} °C, in {city2} {b} °C.',
+        feels: 'It feels like {v} °C in {city} right now.',
+        gust: 'The strongest gusts in {city} are {v} km/h right now.',
+        uv: 'The UV index in {city} reaches {v} today.',
+        dayrange: 'Today there are {v} °C between low and high in {city}.',
+        rainsum: 'Today {city} is listed with {v} mm of precipitation.',
+        sunrise: 'The sun rises in {city} at {v} (local time) today.',
+        wave: 'The waves off {city} are {v} m high right now.',
+        seatemp: 'The water off {city} is {v} °C right now.',
+        windier: 'Wind: {city} {a} km/h, {city2} {b} km/h.',
         sunhigh: 'In {city} the sun is {a}° high, in {city2} {b}°.',
         clock: 'In {city} it is {v} right now.',
         aurora: 'The Kp index is {v} right now.',
@@ -489,6 +527,15 @@
         humidity: 'The humidity in {city} is above {H} % right now.',
         cloud: 'The sky in {city} is more than half covered by clouds right now.',
         warmer: 'Right now it is warmer in {city} than in {city2}.',
+        feels: 'It feels warmer than {T} °C in {city} right now.',
+        gust: 'There are gusts of more than {W} km/h in {city} right now.',
+        uv: 'The UV index in {city} reaches more than {K} today.',
+        dayrange: 'In {city} today the daily high and low are more than {R} °C apart.',
+        rainsum: 'More than {N} mm of precipitation fall in {city} today.',
+        sunrise: 'The sun rises before {H}:00 (local time) in {city} today.',
+        wave: 'The waves off {city} are higher than {M} m right now.',
+        seatemp: 'The water off {city} is warmer than {T} °C right now.',
+        windier: 'It is windier in {city} than in {city2} right now.',
         sunhigh: 'Right now the sun is higher in the sky in {city} than in {city2}.',
         clock: 'In {city} it is later than {H}:00 local time right now.',
         aurora: 'The Kp index (a measure of aurora chances) is above {K} right now.',
@@ -518,6 +565,15 @@
         humidity: 'True if the relative humidity in {city} is above {H} % right now (Open-Meteo).',
         cloud: 'True if cloud cover in {city} is above 50 % right now (Open-Meteo).',
         warmer: 'True if the temperature right now is higher in {city} than in {city2} (Open-Meteo).',
+        feels: 'True if the apparent temperature in {city} is above {T} °C right now (Open-Meteo).',
+        gust: 'True if the gusts in {city} are above {W} km/h right now (Open-Meteo).',
+        uv: 'True if the expected highest UV index of today in {city} is above {K} (Open-Meteo).',
+        dayrange: 'True if the gap between expected daily high and low in {city} is above {R} °C today (Open-Meteo).',
+        rainsum: 'True if more than {N} mm of precipitation are listed for today in {city} (Open-Meteo).',
+        sunrise: 'True if the sun rises before {H}:00 local time in {city} today (Open-Meteo).',
+        wave: 'True if the wave height at sea off {city} is above {M} m right now (Open-Meteo Marine, coarse ocean model).',
+        seatemp: 'True if the sea temperature off {city} is above {T} °C right now (Open-Meteo Marine, coarse ocean model).',
+        windier: 'True if the wind is stronger in {city} than in {city2} right now (Open-Meteo).',
         sunhigh: 'True if the angle of the sun above the horizon is bigger in {city} than in {city2} right now. Negative values mean the sun is down. Calculated from place and time.',
         clock: 'True if the local time in {city} is after {H}:00 right now. Your device knows the time zone of the city.',
         aurora: 'True if the NOAA Kp index (0 to 9, measures how restless Earth\'s magnetic field is) is above {K} in its latest value. From 5 up, aurora reaches far south.',
@@ -554,11 +610,11 @@
   /* Gleiche Zufallsfolge für alle mit demselben Startwort: Tagesfrage und Duell. Nur sofort messbare Themen. */
   const SHARED_POOL = ['temp', 'isday', 'rain', 'wind', 'iss', 'quake', 'quakemax', 'aqi', 'winddir', 'daylen', 'moon', 'pressure', 'humidity', 'cloud', 'warmer', 'sunhigh', 'aurora', 'wiki', 'wikihist', 'wikisport', 'isssun', 'isseast', 'solarwind', 'wikisize'];
   /* Erst die Kategorie, dann das Thema: Wetter, Luft, Erde, Weltraum, Himmel, Zeit wechseln sich ab. */
-  const CAT_OF = { temp: 'w', isday: 'w', rain: 'w', wind: 'w', cloud: 'w', humidity: 'w', pressure: 'w', winddir: 'w', warmer: 'w', tomorrow: 'w', aqi: 'w', quake: 'erde', quakemax: 'erde', iss: 'raum', aurora: 'raum', isssun: 'raum', isseast: 'raum', solarwind: 'raum', wikisize: 'wissen', moon: 'himmel', daylen: 'himmel', sunhigh: 'himmel', clock: 'zeit' };
+  const CAT_OF = { temp: 'w', isday: 'w', rain: 'w', wind: 'w', cloud: 'w', humidity: 'w', pressure: 'w', winddir: 'w', warmer: 'w', tomorrow: 'w', aqi: 'w', quake: 'erde', quakemax: 'erde', iss: 'raum', aurora: 'raum', isssun: 'raum', isseast: 'raum', solarwind: 'raum', wikisize: 'wissen', moon: 'himmel', daylen: 'himmel', sunhigh: 'himmel', clock: 'zeit', feels: 'w', gust: 'w', uv: 'w', dayrange: 'w', rainsum: 'w', sunrise: 'w', windier: 'w', wave: 'meer', seatemp: 'meer' };
   /* one = true: alle Wikipedia-Fragen zählen als ein Thema, sonst kämen sie über drei Kategorien zu oft. Feste Reihen (Tagesfrage, Duell, Prüfung) bleiben beim alten Verfahren, damit sie für alle gleich bleiben. */
   /* Themenfamilien: Fragen derselben Familie dürfen nicht direkt aufeinander folgen (zwei Mondfragen, zwei Sonnenfragen, zwei Temperaturfragen). */
   const FACT_GEO = ['fberg', 'ffluss', 'fland', 'fstadt'];
-  const FAMILY = { temp: 'temperatur', warmer: 'temperatur', tomorrow: 'temperatur', rain: 'niederschlag', cloud: 'niederschlag', humidity: 'niederschlag', wind: 'wind', winddir: 'wind', aqi: 'luft', pressure: 'druck',
+  const FAMILY = { feels: 'temperatur', dayrange: 'temperatur', gust: 'wind', windier: 'wind', rainsum: 'niederschlag', uv: 'uv', sunrise: 'sonne', wave: 'meer', seatemp: 'meer', temp: 'temperatur', warmer: 'temperatur', tomorrow: 'temperatur', rain: 'niederschlag', cloud: 'niederschlag', humidity: 'niederschlag', wind: 'wind', winddir: 'wind', aqi: 'luft', pressure: 'druck',
     isday: 'sonne', sunhigh: 'sonne', daylen: 'sonne', aurora: 'sonne', solarwind: 'sonne', moon: 'mond', iss: 'iss', isseast: 'iss', isssun: 'iss', quake: 'erdbeben', quakemax: 'erdbeben', clock: 'zeit', wikisize: 'sprachen' };
   function familyOf(t) {
     if (WIKI_TPL[t]) return 'wiki-' + WIKI_TPL[t].theme;
@@ -666,6 +722,24 @@
       let b = pick(CITIES);
       while (b.id === a.id) b = pick(CITIES);
       return { tpl: 'warmer', city: a.id, city2: b.id };
+    },
+    feels: function () {
+      const id = pick(CITIES).id;
+      if (HARD) return { tpl: 'feels', city: id, T: Math.round(NORMS[id][new Date().getUTCMonth()]) + pick([-2, -1, 0, 1, 2]) };
+      return { tpl: 'feels', city: id, T: pick([0, 5, 10, 15, 20, 25]) };
+    },
+    gust: function () { return { tpl: 'gust', city: pick(CITIES).id, W: HARD ? pick([25, 30, 35]) : pick([20, 30, 40, 50]) }; },
+    uv: function () { return { tpl: 'uv', city: pick(CITIES).id, K: HARD ? pick([3, 4, 5]) : pick([2, 4, 6, 8]) }; },
+    dayrange: function () { return { tpl: 'dayrange', city: pick(CITIES).id, R: HARD ? pick([5, 6, 7]) : pick([4, 6, 8, 10]) }; },
+    rainsum: function () { return { tpl: 'rainsum', city: pick(CITIES).id, N: HARD ? pick([1, 2, 3]) : pick([1, 3, 5]) }; },
+    sunrise: function () { return { tpl: 'sunrise', city: pick(CITIES).id, H: pick([6, 7, 8, 9]) }; },
+    wave: function () { return { tpl: 'wave', city: pick(Object.keys(SEA)), M: HARD ? pick([0.8, 1, 1.2]) : pick([0.5, 1, 1.5, 2]) }; },
+    seatemp: function () { return { tpl: 'seatemp', city: pick(Object.keys(SEA)), T: HARD ? pick([14, 16, 18]) : pick([10, 15, 20, 25]) }; },
+    windier: function () {
+      const a = pick(CITIES);
+      let b = pick(CITIES);
+      while (b.id === a.id) b = pick(CITIES);
+      return { tpl: 'windier', city: a.id, city2: b.id };
     },
     sunhigh: function () {
       const a = pick(CITIES);
@@ -799,6 +873,9 @@
       de: ['„{X}“ wurde früher geboren als „{Y}“.', 'ein früheres Geburtsjahr'], en: ['“{X}” was born earlier than “{Y}”.', 'an earlier birth year'] }
   ];
   FACT_DEFS.forEach(function (d) { FACTS[d.id] = { prop: d.prop, kind: d.kind, div: d.div, dec: d.dec, cat: d.cat, fam: d.fam, cmp: d.cmp, year: d.kind === 'year', unit: d.unit, list: (d.listOf ? FACTS[d.listOf].list.slice() : d.list.slice()).filter(function (t) { return (d.skip || []).indexOf(t) < 0; }), extra: d.extra || [], isNew: true }; });
+  /* Messfragen: erst im Spiel, wenn der Selbsttest sie bestätigt hat (MEAS_LIVE). */
+  const MEAS_LIVE = [];
+  const MEAS_LEVELS = { feels: 'sml', gust: 'ml', uv: 'ml', dayrange: 'ml', rainsum: 'ml', sunrise: 'ml', wave: 'ml', seatemp: 'ml', windier: 'ml' };
   /* Im Spiel freigeschaltet: die fünf ersten Typen (Selbsttest 01.12.2026). Neue Typen erst nach ihrem eigenen Selbsttest hier eintragen. */
   const FACT_LIVE = ['fberg', 'fbau', 'ffluss', 'fland', 'fstadt', 'fsee', 'finsel', 'fareal', 'fplanet', 'fdist', 'fbruecke', 'ffall', 'funi', 'ffirma', 'fverein', 'fperson'];
   /* Aus dem Selbsttest 01.12.2026: Einträge mit unklarer oder veralteter Messung bleiben draußen (Höhe mit oder ohne Sockel, umstrittene Flusslängen, Stadt oder Großraum, kein Wert). */
@@ -837,6 +914,7 @@
   /* freigeschaltet nach dem Selbsttest vom 01.12.2026 (111 von 113 Werten ok); Tagesfrage, Duell und Prüfung (SHARED_POOL) folgen, damit die Tagesfrage heute für alle gleich bleibt */
   { const easy = ['fberg', 'fland', 'fstadt', 'fplanet', 'finsel', 'fsee'];
     FACT_LIVE.forEach(function (n) { ['m', 'l'].concat(easy.indexOf(n) >= 0 ? ['s'] : []).forEach(function (k) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); }); }
+  MEAS_LIVE.forEach(function (n) { MEAS_LEVELS[n].split('').forEach(function (k) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); });
   const WD_API = 'https://www.wikidata.org/w/api.php?format=json&origin=*';
   /* Titel der deutschen Wikipedia -> Wikidata-Kennung (höchstens 50 Titel je Abruf) */
   function wdIds(titles) {
@@ -905,7 +983,8 @@
   function validClaim(c) {
     if (!c || !MAKERS[c.tpl]) return false;
     if (!NOCITY[c.tpl] && !cityById(c.city)) return false;
-    if ((c.tpl === 'daylen' || c.tpl === 'warmer' || c.tpl === 'sunhigh') && !cityById(c.city2)) return false;
+    if ((c.tpl === 'daylen' || c.tpl === 'warmer' || c.tpl === 'windier' || c.tpl === 'sunhigh') && !cityById(c.city2)) return false;
+    if ((c.tpl === 'wave' || c.tpl === 'seatemp') && !SEA[c.city]) return false;
     if (c.tpl === 'wikisize' && (WIKI_LANGS.indexOf(c.x) < 0 || WIKI_LANGS.indexOf(c.y) < 0 || c.x === c.y)) return false;
     if (c.tpl === 'solarwind' && !(c.S > 0 && c.S < 2000)) return false;
     if (WIKI_TPL[c.tpl] && (!wikiGroupOf(WIKI_TPL[c.tpl].theme, c.x, c.y) || c.x === c.y || (WIKI_TPL[c.tpl].mode === 'x' && [2, 3, 5].indexOf(c.F) < 0))) return false;
@@ -921,7 +1000,7 @@
   function claimVars(claim, lang) {
     const c = claim.city ? cityById(claim.city) : null;
     const c2 = claim.city2 ? cityById(claim.city2) : null;
-    return { city: c ? c[lang] : '', city2: c2 ? c2[lang] : '', T: claim.T, W: claim.W, N: claim.N, A: claim.A, P: claim.P, H: claim.H, K: claim.K, S: claim.S, F: claim.F, P: claim.P, H: claim.H,
+    return { city: c ? c[lang] : '', city2: c2 ? c2[lang] : '', T: claim.T, W: claim.W, N: claim.N, A: claim.A, P: claim.P, H: claim.H, K: claim.K, R: claim.R, S: claim.S, F: claim.F, P: claim.P, H: claim.H,
       X: claim.tpl === 'wikisize' ? WIKILANG[lang][claim.x] : claim.x ? String(claim.x).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined, Y: claim.tpl === 'wikisize' ? WIKILANG[lang][claim.y] : claim.y ? String(claim.y).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined,
       M: claim.M === undefined ? undefined : num(claim.M, lang, 1), D: claim.D ? I18N[lang].dir[claim.D] : undefined };
   }
@@ -934,7 +1013,7 @@
     const t = I18N[lang];
     const vars = claimVars(claim, lang);
     if (claim.tpl === 'tomorrow') { vars.a = num(shown.today, lang); vars.b = num(shown.tomorrow, lang); }
-    else if (claim.tpl === 'daylen' || claim.tpl === 'warmer') { vars.a = num(shown.a, lang); vars.b = num(shown.b, lang); }
+    else if (claim.tpl === 'daylen' || claim.tpl === 'warmer' || claim.tpl === 'windier') { vars.a = num(shown.a, lang); vars.b = num(shown.b, lang); }
     else if (WIKI_TPL[claim.tpl] || claim.tpl === 'wikisize') { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
     else if (FACTS[claim.tpl]) {
       const f = FACTS[claim.tpl], yr = function (y) { return y < 0 ? (lang === 'de' ? (-y) + ' v. Chr.' : (-y) + ' BC') : String(y); };
@@ -943,7 +1022,7 @@
     else if (claim.tpl === 'isssun') vars.v = t.iss_vis[shown] || shown;
     else if (claim.tpl === 'solarwind') vars.v = num(shown, lang, 0);
     else if (claim.tpl === 'sunhigh') { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
-    else if (claim.tpl === 'clock') { vars.v = String(Math.floor(shown / 60)).padStart(2, '0') + ':' + String(shown % 60).padStart(2, '0'); }
+    else if (claim.tpl === 'clock' || claim.tpl === 'sunrise') { vars.v = String(Math.floor(shown / 60)).padStart(2, '0') + ':' + String(shown % 60).padStart(2, '0'); }
     else if (claim.tpl === 'winddir') { vars.v = Math.round(shown); vars.dir = t.dir[['N', 'E', 'S', 'W'].filter(function (k) { return DP.inSector(shown, k); })[0]]; }
     else if (claim.tpl === 'isday') vars.v = shown === 1 ? t.day : t.night;
     else vars.v = num(shown, lang, claim.tpl === 'iss' || claim.tpl === 'isseast' ? 2 : 1);
@@ -1004,9 +1083,13 @@
       const ca = cityById(claim.city);
       return fetchJson('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + ca.lat + '&longitude=' + ca.lon + '&current=european_aqi&timezone=auto');
     }
-    if (claim.tpl === 'warmer') {
+    if (claim.tpl === 'warmer' || claim.tpl === 'windier') {
       const a = cityById(claim.city), b = cityById(claim.city2);
-      return fetchJson('https://api.open-meteo.com/v1/forecast?latitude=' + a.lat + ',' + b.lat + '&longitude=' + a.lon + ',' + b.lon + '&current=temperature_2m&timezone=auto');
+      return fetchJson('https://api.open-meteo.com/v1/forecast?latitude=' + a.lat + ',' + b.lat + '&longitude=' + a.lon + ',' + b.lon + '&current=' + (claim.tpl === 'windier' ? 'wind_speed_10m' : 'temperature_2m') + '&timezone=auto');
+    }
+    if (claim.tpl === 'wave' || claim.tpl === 'seatemp') {
+      const p = SEA[claim.city];
+      return fetchJson('https://marine-api.open-meteo.com/v1/marine?latitude=' + p[0] + '&longitude=' + p[1] + '&current=wave_height,sea_surface_temperature&timezone=auto');
     }
     if (claim.tpl === 'daylen') {
       const a = cityById(claim.city), b = cityById(claim.city2);
@@ -1015,7 +1098,8 @@
     const c = cityById(claim.city);
     let url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon + '&timezone=auto';
     if (claim.tpl === 'tomorrow') url += '&daily=temperature_2m_max&past_days=5&forecast_days=2';
-    else url += '&current=temperature_2m,is_day,precipitation,wind_speed_10m,wind_direction_10m,pressure_msl,relative_humidity_2m,cloud_cover';
+    else if (['uv', 'dayrange', 'rainsum', 'sunrise'].indexOf(claim.tpl) >= 0) url += '&daily=uv_index_max,temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise&forecast_days=1';
+    else url += '&current=temperature_2m,apparent_temperature,is_day,precipitation,wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,relative_humidity_2m,cloud_cover';
     return fetchJson(url);
   }
   function measure(claim) {
@@ -2059,15 +2143,16 @@
   }
   function stRun() {
     if (ui.st && ui.st.running) return;
-    const tpls = Object.keys(MAKERS);
-    ui.st = { running: true, rows: tpls.map(function (n) { return { tpl: n, state: 'wait' }; }), wiki: ui.st ? ui.st.wiki : null, facts: ui.st ? ui.st.facts : null };
+    const tpls = [];
+    Object.keys(MAKERS).forEach(function (n) { if (n === 'wave' || n === 'seatemp') Object.keys(SEA).forEach(function (id) { tpls.push({ tpl: n, city: id }); }); else tpls.push({ tpl: n }); });
+    ui.st = { running: true, rows: tpls.map(function (n) { return { tpl: n.tpl, city: n.city, state: 'wait' }; }), wiki: ui.st ? ui.st.wiki : null, facts: ui.st ? ui.st.facts : null };
     render();
     let i = 0;
     (function next() {
       if (i >= tpls.length) { ui.st.running = false; render(); return; }
       const row = ui.st.rows[i++];
       let c;
-      try { c = stClaim(row.tpl); } catch (e) { row.state = 'fail'; row.info = 'Maker: ' + String(e && e.message); render(); setTimeout(next, 50); return; }
+      try { c = stClaim(row.tpl); if (row.city) c.city = row.city; } catch (e) { row.state = 'fail'; row.info = 'Maker: ' + String(e && e.message); render(); setTimeout(next, 50); return; }
       row.claim = claimText(c, 'de'); row.state = 'run'; render();
       measure(c).then(function (m) { row.state = 'ok'; row.info = measuredText(c, m.shown, 'de'); },
         function (e) { row.state = 'fail'; row.info = String(e && e.message || e); })
@@ -2121,7 +2206,7 @@
   }
   function stReport() {
     const st = ui.st || { rows: [] }, L = ['Daumenprobe Selbsttest ' + new Date().toISOString(), navigator.userAgent];
-    st.rows.forEach(function (r) { L.push((r.state === 'ok' ? 'OK   ' : r.state === 'fail' ? 'FEHL ' : '...  ') + r.tpl + (r.info ? ': ' + r.info : '')); });
+    st.rows.forEach(function (r) { L.push((r.state === 'ok' ? 'OK   ' : r.state === 'fail' ? 'FEHL ' : '...  ') + r.tpl + (r.city ? ' ' + r.city : '') + (r.info ? ': ' + r.info : '')); });
     if (st.wiki) L.push('Wikipedia-Titel: ' + st.wiki.done + '/' + st.wiki.total + ' geprüft, fehlend: ' + (st.wiki.missing.join(', ') || 'keine') + (st.wiki.redirects.length ? ', Weiterleitungen: ' + st.wiki.redirects.join(', ') : '') + ', Begriffsklärungen: ' + (st.wiki.disamb.join(', ') || 'keine') + (st.wiki.error ? ', Fehler: ' + st.wiki.error : ''));
     if (st.facts) {
       L.push('Wissens-Werte: ' + st.facts.done + '/' + st.facts.total + (st.facts.error ? ', Fehler: ' + st.facts.error : '') + (st.factsRunning ? ' – NOCH NICHT FERTIG, bitte warten und erst dann den Bericht kopieren' : ''));

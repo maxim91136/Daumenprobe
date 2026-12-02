@@ -264,3 +264,23 @@ test('Wikidata-Werte: Gewicht, Tempo, Fläche, Jahr und Vergleich in beide Richt
   assert.equal(L.measure.fsee({}, { a: 3, b: 3 }).outcome, false);
   assert.equal(L.measure.fsee({}, { a: 0, b: 3 }), null);
 });
+
+test('Neue Messregeln: gefühlt, Böen, UV, Tagesspanne, Niederschlag, Sonnenaufgang, Meer, Windvergleich', () => {
+  assert.deepEqual(L.measure.feels({ T: 5 }, { current: { apparent_temperature: 6.5 } }), { outcome: true, shown: 6.5 });
+  assert.equal(L.measure.feels({ T: 5 }, { current: {} }), null);
+  assert.equal(L.measure.gust({ W: 40 }, { current: { wind_gusts_10m: 40 } }).outcome, false);
+  assert.equal(L.measure.uv({ K: 4 }, { daily: { uv_index_max: [5.2] } }).outcome, true);
+  assert.equal(L.measure.uv({ K: 4 }, { daily: { uv_index_max: [null] } }), null);
+  assert.deepEqual(L.measure.dayrange({ R: 6 }, { daily: { temperature_2m_max: [10], temperature_2m_min: [3] } }), { outcome: true, shown: 7 });
+  assert.equal(L.measure.dayrange({ R: 6 }, { daily: { temperature_2m_max: [10], temperature_2m_min: [null] } }), null);
+  assert.equal(L.measure.rainsum({ N: 1 }, { daily: { precipitation_sum: [0.4] } }).outcome, false);
+  assert.deepEqual(L.measure.sunrise({ H: 8 }, { daily: { sunrise: ['2026-12-02T07:59'] } }), { outcome: true, shown: 479 });
+  assert.equal(L.measure.sunrise({ H: 8 }, { daily: { sunrise: ['2026-12-02T08:00'] } }).outcome, false);
+  assert.equal(L.measure.sunrise({ H: 8 }, { daily: { sunrise: [null] } }), null);
+  assert.equal(L.measure.wave({ M: 1.5 }, { current: { wave_height: 1.6 } }).outcome, true);
+  assert.equal(L.measure.wave({ M: 1.5 }, { current: { wave_height: null } }), null);
+  assert.equal(L.measure.seatemp({ T: 20 }, { current: { sea_surface_temperature: 19.9 } }).outcome, false);
+  assert.deepEqual(L.measure.windier({}, [{ current: { wind_speed_10m: 12 } }, { current: { wind_speed_10m: 8 } }]), { outcome: true, shown: { a: 12, b: 8 } });
+  assert.equal(L.measure.windier({}, [{ current: { wind_speed_10m: 8 } }, { current: { wind_speed_10m: 8 } }]).outcome, false);
+  assert.equal(L.measure.windier({}, [{ current: { wind_speed_10m: 8 } }]), null);
+});

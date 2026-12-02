@@ -115,3 +115,7 @@ Knopf „Frei spielen, ohne Punkte“ unter dem Start-Knopf bzw. der Tagesbilanz
 ## Almanach (Nebenspiel)
 
 Opern-, Theater- und Konzert-Uraufführungen werden nur genommen, wenn sonst nichts da ist (Tester-Rückmeldung 30.11.2026: drei Opernfragen an einem Tag). Drei Fragen pro Tag, für alle am selben Tag gleich: Ein Ereignis aus Wikipedias „Was geschah am“ (api.wikimedia.org) mit Jahr, das stimmt oder um einige Jahre verschoben ist. Stimmt es oder nicht? Treffer: 4 Sonderpunkte, alle drei richtig: 4 extra (höchstens 16 am Tag). Nie Minuspunkte, zählt nicht zum Tageslimit und nicht zum Rang. Kinderfreundlich gefiltert (Krieg, Tod, Unglücke usw. werden aussortiert). Ohne Netz erscheint eine Meldung. Abzeichen „Zeitreisender“ (das 21.).
+
+## Weitere Messfragen (gesperrt bis zum Selbsttest)
+
+Neun neue Typen: gefühlte Temperatur, Böen, UV-Index, Tagesspanne, Tagesniederschlag, Sonnenaufgang, Windvergleich zweier Städte sowie Wellenhöhe und Wassertemperatur (Open-Meteo Marine, zehn Küstenpunkte). Sie stehen in `MAKERS`, sind aber erst im Spiel, wenn sie in `MEAS_LIVE` (app.js) eingetragen sind. Das passiert erst, nachdem `#selftest` → „Alle Fragetypen messen“ echte Werte gezeigt hat.
