@@ -915,6 +915,8 @@
   { const easy = ['fberg', 'fland', 'fstadt', 'fplanet', 'finsel', 'fsee'];
     FACT_LIVE.forEach(function (n) { ['m', 'l'].concat(easy.indexOf(n) >= 0 ? ['s'] : []).forEach(function (k) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); }); }
   MEAS_LIVE.forEach(function (n) { MEAS_LEVELS[n].split('').forEach(function (k) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); });
+  /* Tagesfrage, Duell und Prüfung: die neuen Typen erst ab dem 03.12.2026 (UTC), damit die heutige Tagesfrage für alle gleich bleibt */
+  if (Date.now() >= Date.UTC(2026, 11, 3)) FACT_LIVE.concat(MEAS_LIVE).forEach(function (n) { if (SHARED_POOL.indexOf(n) < 0) SHARED_POOL.push(n); });
   const WD_API = 'https://www.wikidata.org/w/api.php?format=json&origin=*';
   /* Titel der deutschen Wikipedia -> Wikidata-Kennung (höchstens 50 Titel je Abruf) */
   function wdIds(titles) {
