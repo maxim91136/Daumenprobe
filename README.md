@@ -70,7 +70,13 @@ Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel
 
 - `index.html`, `style.css`: Oberfläche (Systemschrift, keine eigene Schriftdatei)
 - `logic.js`: Punkte, Kalibrierung, Messregeln, Mond, Zusammenführen von Sicherungen (ohne Browser-Abhängigkeit, mit Node testbar)
-- `app.js`: Ablauf, Texte (DE/EN), Messung per fetch, Speicher, Ränge, Abzeichen, Duell, Prüfung
+- Programmteile (klassische Skripte, Ladereihenfolge in `index.html`, alle im Service-Worker-Cache; keine Datei über 500 Zeilen):
+  - `places.js`: Städte, Küstenpunkte, Monatsmittel; `i18n-de.js`, `i18n-en.js`: alle Texte
+  - `fragen.js`: Fragevorlagen, Themenfamilien, Auswahl mit Abwechslung; `wissen.js`: Wikidata-/Wikipedia-Fragen, neue Behauptung ziehen
+  - `messung.js`: Abruf der Live-Daten; `zustand.js`: Spielstand und Ablauf
+  - `ansicht-start.js`, `ansicht-tag.js`, `ansicht-pruefung.js`, `ansicht-almanach.js`: Ansichten (Start, Tagesbilanz, Duell, Prüfung, Almanach)
+  - `selbsttest.js`: `#selftest`; `app.js`: Sichern/Laden, Bedienung, Start
+  - Neue Teile in die Liste in `index.html` und `sw.js` eintragen, Reihenfolge beibehalten
 - `sw.js`, `manifest.webmanifest`, Symbole: PWA
 - Auslieferung: Cloudflare Workers (statische Dateien), automatisch bei Push auf `main`; Adresse: https://daumenprobe.com (auch www), die alte workers.dev-Adresse läuft vorerst parallel
 

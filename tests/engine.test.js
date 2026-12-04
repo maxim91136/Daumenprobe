@@ -1,0 +1,82 @@
+/* Fragenmotor: lädt die Programmteile wie der Browser (gleiche Reihenfolge, gemeinsamer Gültigkeitsbereich), ohne Netz. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.join(__dirname, '..');
+const ORDER = ['logic.js', 'places.js', 'i18n-de.js', 'i18n-en.js', 'fragen.js', 'wissen.js', 'messung.js', 'zustand.js', 'ansicht-start.js', 'ansicht-tag.js', 'ansicht-pruefung.js', 'ansicht-almanach.js'];
+
+function load() {
+  const store = {};
+  const win = {};
+  const ctx = vm.createContext({
+    window: win, console, Math, Date, JSON, Object, Array, String, Number, Promise, Set, Map, RegExp, Error, encodeURIComponent, parseInt, parseFloat,
+    localStorage: { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); }, removeItem: function (k) { delete store[k]; } },
+    navigator: { language: 'de-DE' },
+    fetch: function () { return Promise.reject(new Error('kein Netz im Test')); },
+    setTimeout: setTimeout, clearTimeout: clearTimeout, setInterval: function () { return 0; },
+    document: { getElementById: function () { return null; }, documentElement: {} }
+  });
+  win.window = win;
+  ORDER.forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); });
+  return ctx;
+}
+const ctx = load();
+const E = vm.runInContext('({ MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
+
+test('Jeder Fragetyp liefert eine gültige Behauptung mit vollständigen Texten (de und en)', () => {
+  Object.keys(E.MAKERS).forEach(function (tpl) {
+    for (let i = 0; i < 20; i++) {
+      const c = E.MAKERS[tpl]();
+      assert.equal(c.tpl, tpl);
+      assert.ok(E.validClaim(c), tpl + ' ungültig: ' + JSON.stringify(c));
+      ['de', 'en'].forEach(function (lg) {
+        const t = E.claimText(c, lg), r = E.ruleText(c, lg);
+        assert.ok(t && !/[{}]|undefined|NaN/.test(t), tpl + ' ' + lg + ' Text: ' + t);
+        assert.ok(r && !/[{}]|undefined|NaN/.test(r), tpl + ' ' + lg + ' Regel: ' + r);
+      });
+    }
+  });
+});
+
+test('Jeder Typ in den Spielstufen hat einen Maker, eine Kategorie und eine Familie', () => {
+  ['s', 'm', 'l'].forEach(function (k) {
+    E.POOLS[k].forEach(function (t) {
+      assert.equal(typeof E.MAKERS[t], 'function', t + ' ohne Maker');
+      assert.ok(E.CAT_OF[t] || E.WIKI_TPL[t], t + ' ohne Kategorie');
+      assert.ok(E.familyOf(t), t + ' ohne Familie');
+    });
+  });
+});
+
+test('Abwechslung: nie zwei Fragen derselben Themenfamilie oder Stadt hintereinander', () => {
+  ['s', 'm', 'l'].forEach(function (lv) {
+    E.S.level = lv;
+    let bad = 0;
+    for (let day = 0; day < 300; day++) {
+      E.RECENT_CLAIMS.length = 0;
+      let prev = null;
+      for (let q = 0; q < 10; q++) {
+        const c = E.newClaim();
+        if (prev && (E.familyOf(prev.tpl) === E.familyOf(c.tpl) || (c.city && prev.city === c.city))) bad++;
+        prev = c;
+      }
+    }
+    assert.equal(bad, 0, 'Stufe ' + lv);
+  });
+});
+
+test('Tagesfrage und Duell: gleiches Startwort gibt gleiche Fragen', () => {
+  const a = E.claimsFromSeed('test-2026-12-04', 10), b = E.claimsFromSeed('test-2026-12-04', 10), c = E.claimsFromSeed('anderes-wort', 10);
+  assert.deepEqual(a, b);
+  assert.notDeepEqual(a, c);
+  a.forEach(function (x) { assert.ok(E.SHARED_POOL.indexOf(x.tpl) >= 0); });
+});
+
+test('Texte: de und en haben dieselben Fragetypen', () => {
+  ['claims', 'rules', 'measure_msg'].forEach(function (k) {
+    assert.deepEqual(Object.keys(E.I18N.de[k]).sort(), Object.keys(E.I18N.en[k]).sort(), k);
+  });
+});
