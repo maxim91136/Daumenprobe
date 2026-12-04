@@ -78,6 +78,7 @@ function measure(claim) {
   return getData(claim).then(function (data) {
     const m = DP.measure[claim.tpl](claim, data);
     if (!m) throw new Error('no data');
+    if (!DP.plausible(claim.tpl, m.shown)) throw new Error('implausible');
     return m;
   });
 }

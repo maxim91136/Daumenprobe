@@ -402,6 +402,20 @@
     };
   });
 
+  /* Plausibilitätsgrenzen für Messwerte: eine Quelle, die Unsinn liefert (zum Beispiel 9999 Grad), zählt als Ausfall, nicht als Ergebnis. */
+  const PLAUSIBLE = {
+    temp: [-90, 60], feels: [-100, 70], warmer: [-90, 60], tomorrow: [-90, 60], rain: [0, 1000], wind: [0, 400], gust: [0, 500], windier: [0, 400], winddir: [0, 360],
+    pressure: [850, 1090], humidity: [0, 100], cloud: [0, 100], aqi: [0, 1000], uv: [0, 25], dayrange: [0, 70], rainsum: [0, 1500], sunrise: [0, 1439], wave: [0, 40], seatemp: [-3, 40],
+    daylen: [0, 24], quakemax: [0, 10], aurora: [0, 9], solarwind: [0, 3000], moon: [0, 100], iss: [-90, 90], isseast: [-180, 180]
+  };
+  L.plausible = function (tpl, shown) {
+    const r = PLAUSIBLE[tpl];
+    if (!r) return true;
+    if (typeof shown !== 'number' && !(shown && typeof shown === 'object')) return false;
+    const vals = typeof shown === 'number' ? [shown] : Object.keys(shown).map(function (k) { return shown[k]; });
+    return vals.every(function (v) { return typeof v === 'number' && isFinite(v) && v >= r[0] && v <= r[1]; });
+  };
+
   L.mergeState = function (current, incoming) {
     if (!incoming || typeof incoming !== 'object' || !Array.isArray(incoming.tips)) {
       throw new Error('Ungültige Sicherung');

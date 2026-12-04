@@ -63,7 +63,7 @@ setInterval(function () { const el = document.getElementById('daycd'); if (el) e
 function freeHome() {
   const t = T(), mine = S.tips.filter(function (x) { return x.resolved && x.free; });
   const hits = mine.filter(function (x) { return DP.isHit(x.tip, x.outcome); }).length;
-  return header() + '<section class="freehome"><b class="free-h">' + esc(t.free_title) + '</b><p>' + esc(t.free_sub) + '</p>' +
+  return header() + betaNote() + '<section class="freehome"><b class="free-h">' + esc(t.free_title) + '</b><p>' + esc(t.free_sub) + '</p>' +
     (mine.length ? '<p class="free-score">' + esc(fill(t.free_score, { h: hits, n: mine.length })) + '</p>' : '') +
     (freeLeft() > 0 ? '<button class="btn" data-act="start">' + esc(t.free_next) + '</button><p class="free-left">' + esc(fill(t.free_left, { n: freeLeft() })) + '</p>'
       : '<p class="free-left">' + esc(t.free_empty) + '</p>') +
@@ -76,7 +76,7 @@ function viewHome() {
   const left = dailyLimit() - todayCount();
   const open = S.tips.filter(function (x) { return !x.resolved; });
   const today = DP.dayKey();
-  let h = header();
+  let h = header() + betaNote();
 
   const lastExport = S.lastExport ? Date.now() - S.lastExport : Infinity;
   if (S.tips.length >= 3 && lastExport > 7 * 86400000) h += '<button class="notice" data-act="export-file">' + ico('save') + ' ' + esc(t.remind) + '</button>';
@@ -218,8 +218,8 @@ function viewConf() {
     '<div class="minus"><span>' + esc(t.rules_cols[2]) + '</span><b id="pMiss">' + signed(s.miss) + '</b></div></div>' +
     '<p class="small' + (ui.practice ? ' practice' : '') + '" style="margin-top:10px">' + esc(ui.practice ? t.pr_conf : (lvl() === 'l' ? t.conf_hint_l : t.lv[lvl()] ? t.lv[lvl()].hint : t.conf_hint)) + '</p>' +
     '<div class="spacer"></div>';
-  if (ui.busy) h += '<p class="hint" style="margin-top:12px">' + esc(t.measuring) + '</p>';
-  if (ui.error) h += '<div class="notice" style="margin-top:12px">' + esc(t.err) + '</div><button class="btn" data-act="retry">' + esc(t.retry) + '</button>';
+  if (ui.busy) h += '<p class="hint" id="measuring" style="margin-top:12px">' + esc(t.measuring) + '</p>';
+  if (ui.error) h += '<div class="notice" style="margin-top:12px">' + esc(t.err) + '</div><button class="btn" data-act="retry">' + esc(t.retry) + '</button><p class="small reportrow">' + reportLink('reportlink') + '</p>';
   else h += '<button class="btn" data-act="measure"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.measure) + '</button>';
   if (!ui.busy && ui.backFor !== ui.claim) h += '<button class="btn ghost" data-act="back">← ' + esc(t.back) + '</button>';
   h += cancelBtn() + '</main>';

@@ -127,7 +127,7 @@ function render() {
   }
   const t = T();
   document.getElementById('foot').innerHTML =
-    '<div class="links">' + esc(t.made_by) + ' <a href="https://dreierlabs.com/" rel="noopener"><b>Dreier Labs™</b></a> · <a href="https://dreierlabs.com/impressum.html" rel="noopener">' + esc(t.imprint) + '</a> · ' +
+    '<div class="links">' + esc(t.made_by) + ' <a href="https://dreierlabs.com/" rel="noopener"><b>Dreier Labs™</b></a> · <a href="https://dreierlabs.com/impressum.html" rel="noopener">' + esc(t.imprint) + '</a> · ' + reportLink('footreport') + ' · ' +
     '<details><summary>' + esc(t.privacy) + '</summary><p>' + esc(t.privacy_text) + '</p></details></div>' +
     '<p class="credit">' + esc(t.data_credit) + '</p>';
   window.scrollTo(0, 0);

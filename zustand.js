@@ -72,15 +72,24 @@ function finishTip(rec, m) {
   }
 }
 
+/* Antwortet die Datenquelle nach 4 Sekunden noch nicht, sagt der Hinweis es freundlich (Abbruch nach 10 Sekunden macht fetchJson). */
+function slowHint() {
+  const timer = setTimeout(function () { const el = document.getElementById('measuring'); if (el && ui.busy) el.textContent = T().slow; }, 4000);
+  return timer;
+}
+
 function submitInstant() {
   ui.busy = true; ui.error = false; render();
+  const slowTimer = slowHint();
   measure(ui.claim).then(function (m) {
     const rec = { id: newId(), claim: ui.claim, tip: ui.tip, conf: ui.conf, level: (ui.duel || ui.exam) ? 'l' : S.level, daily: ui.daily || undefined, duel: ui.duel ? ui.duel.seed : undefined, exam: ui.exam ? ui.exam.key : undefined, ts: Date.now(), resolved: false };
     if (S.free) rec.free = true;
     finishTip(rec, m);
     S.tips.push(rec); S.current = null; save(S);
+    clearTimeout(slowTimer);
     ui.result = rec; ui.view = 'result'; ui.busy = false; render();
   }).catch(function () {
+    clearTimeout(slowTimer);
     ui.busy = false; ui.error = true; render();
   });
 }

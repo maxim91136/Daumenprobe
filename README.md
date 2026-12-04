@@ -129,3 +129,9 @@ Neun neue Typen: gefühlte Temperatur, Böen, UV-Index, Tagesspanne, Tagesnieder
 ## Sprachfragen (Wikipedia-Statistik)
 
 Vier Typen vergleichen zwei Sprachausgaben der Wikipedia nach ihrer eigenen Statistik (`siteinfo`): Artikel (`wikisize`), aktive Nutzer (`wikiusers`), Bearbeitungen (`wikiedits`), Seiten (`wikipages`). Wikidata-Sprecherzahlen (P1098) sind bewusst nicht dabei: Dort stehen Muttersprachler, Zweitsprachler und Gesamtzahlen gemischt, ein fairer Vergleich wäre nicht belegbar. Im gemeinsamen Pool (Tagesfrage, Duell, Prüfung) sind die drei neuen Typen ab dem 05.12.2026 (UTC).
+
+## Offene Beta: Melden, Hinweis, Fehlerfälle (Entwurf, Brief #110)
+
+- `melden.js`: Knopf „Problem melden“ (Startseite, Fußzeile, Fehlerfall) öffnet das Mailprogramm mit vorbereiteter Nachricht an `kontakt@daumenprobe.com`: Seite (ohne `#`), Ansicht, Sprache, Gerät/Browser, Fenstergröße, Modus und Stufe, Zahl der gemessenen Tipps, aktuelle Frage, Zeit. Keine Tipps, kein Name, nichts gespeichert, kein Formular.
+- Beta-Hinweis unter der Kopfzeile (DE/EN).
+- Quelle ausgefallen: freundlicher Hinweis mit „Nochmal messen“; Quelle langsam: nach 4 Sekunden Hinweis „antwortet langsam“ (Abbruch nach 10 s); Quelle liefert Unsinn (zum Beispiel 9999 Grad): `DP.plausible` in `logic.js` zählt das als Ausfall, nicht als Ergebnis.

@@ -292,3 +292,16 @@ test('Wikipedia-Statistik je Sprache: aktive Nutzer, Bearbeitungen, Seiten', () 
     assert.equal(L.measure[n]({}, { a: null, b: 5 }), null);
   });
 });
+
+test('Plausibilität: Unsinn von der Datenquelle zählt als Ausfall', () => {
+  assert.equal(L.plausible('temp', 7.5), true);
+  assert.equal(L.plausible('temp', 9999), false);
+  assert.equal(L.plausible('temp', NaN), false);
+  assert.equal(L.plausible('humidity', 130), false);
+  assert.equal(L.plausible('warmer', { a: 20, b: -300 }), false);
+  assert.equal(L.plausible('windier', { a: 5, b: 8 }), true);
+  assert.equal(L.plausible('daylen', { a: 14.2, b: 10.3 }), true);
+  assert.equal(L.plausible('sunrise', 479), true);
+  assert.equal(L.plausible('fberg', { a: 5642, b: 8849 }), true);
+  assert.equal(L.plausible('temp', '7'), false);
+});
