@@ -1067,3 +1067,6 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 .betanote { margin: 0 auto 14px; max-width: 34rem; text-align: center; font-size: .82rem; line-height: 1.4; opacity: .85; }
 .betanote .betalink, .reportlink, footer .footreport { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
 .reportrow { text-align: center; margin: 10px 0 0; }
+
+/* Beispielzeile für Neue unter dem Startknopf */
+.firstex { margin: 10px 4px 14px; font-size: .88rem; line-height: 1.45; opacity: .85; text-align: center; }

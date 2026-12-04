@@ -93,6 +93,7 @@
     import_ok: 'Geladen: {n} Tipps.', import_bad: 'Das hat nicht geklappt. Ist es ein Code von Daumenprobe?',
     remind: 'Zeit für ein Backup. Tippen zum Sichern →',
     lang: 'Sprache',
+    first_example: 'Beispiel: „In Berlin sind es gerade mehr als 5 °C.“ Stimmt das? Du tippst, sagst, wie sicher du bist, und die App misst live nach.',
     beta_note: 'Offene Beta: testen, spielen, Fehler melden. Es kann sich jederzeit etwas ändern.',
     report_btn: 'Problem melden',
     report_subject: 'Daumenprobe: Problem melden',

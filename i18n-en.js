@@ -93,6 +93,7 @@
     import_ok: 'Loaded: {n} tips.', import_bad: 'That did not work. Is it a Daumenprobe code?',
     remind: 'Time for a backup. Tap to save →',
     lang: 'Language',
+    first_example: 'Example: “It is warmer than 5 °C in Berlin right now.” True or not? You tip, say how sure you are, and the app measures live.',
     beta_note: 'Open beta: try it, play it, report bugs. Things may change at any time.',
     report_btn: 'Report a problem',
     report_subject: 'Daumenprobe: report a problem',
