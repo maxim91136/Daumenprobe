@@ -94,6 +94,8 @@ Object.keys(FACTS).forEach(function (n) {
 MEAS_LIVE.forEach(function (n) { MEAS_LEVELS[n].split('').forEach(function (k) { if (POOLS[k].indexOf(n) < 0) POOLS[k].push(n); }); });
 /* Tagesfrage, Duell und Prüfung: die neuen Typen erst ab dem 03.12.2026 (UTC), damit die heutige Tagesfrage für alle gleich bleibt */
 if (Date.now() >= Date.UTC(2026, 11, 3)) FACT_LIVE.concat(MEAS_LIVE).forEach(function (n) { if (SHARED_POOL.indexOf(n) < 0) SHARED_POOL.push(n); });
+/* Sprachfragen (Wikipedia-Statistik) ebenfalls erst ab dem 05.12.2026 (UTC) in den gemeinsamen Pool */
+if (Date.now() >= Date.UTC(2026, 11, 5)) ['wikiusers', 'wikiedits', 'wikipages'].forEach(function (n) { if (SHARED_POOL.indexOf(n) < 0) SHARED_POOL.push(n); });
 const WD_API = 'https://www.wikidata.org/w/api.php?format=json&origin=*';
 /* Titel der deutschen Wikipedia -> Wikidata-Kennung (höchstens 50 Titel je Abruf) */
 function wdIds(titles) {
@@ -128,7 +130,7 @@ const WIKILANG = {
 };
 const WIKI_LANGS = Object.keys(WIKILANG.en);
 function wikiDay() { const d = new Date(Date.now() - 2 * 864e5); return d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0'); }
-const NOCITY = { wikisize: 1, isssun: 1, isseast: 1, solarwind: 1, iss: 1, quake: 1, quakemax: 1, moon: 1, aurora: 1 };
+const NOCITY = { wikisize: 1, wikiusers: 1, wikiedits: 1, wikipages: 1, isssun: 1, isseast: 1, solarwind: 1, iss: 1, quake: 1, quakemax: 1, moon: 1, aurora: 1 };
 Object.keys(WIKI_TPL).forEach(function (n) { NOCITY[n] = 1; });
 Object.keys(FACTS).forEach(function (n) { NOCITY[n] = 1; });
 
@@ -164,7 +166,7 @@ function validClaim(c) {
   if (!NOCITY[c.tpl] && !cityById(c.city)) return false;
   if ((c.tpl === 'daylen' || c.tpl === 'warmer' || c.tpl === 'windier' || c.tpl === 'sunhigh') && !cityById(c.city2)) return false;
   if ((c.tpl === 'wave' || c.tpl === 'seatemp') && !SEA[c.city]) return false;
-  if (c.tpl === 'wikisize' && (WIKI_LANGS.indexOf(c.x) < 0 || WIKI_LANGS.indexOf(c.y) < 0 || c.x === c.y)) return false;
+  if (WIKISTAT[c.tpl] && (WIKI_LANGS.indexOf(c.x) < 0 || WIKI_LANGS.indexOf(c.y) < 0 || c.x === c.y)) return false;
   if (c.tpl === 'solarwind' && !(c.S > 0 && c.S < 2000)) return false;
   if (WIKI_TPL[c.tpl] && (!wikiGroupOf(WIKI_TPL[c.tpl].theme, c.x, c.y) || c.x === c.y || (WIKI_TPL[c.tpl].mode === 'x' && [2, 3, 5].indexOf(c.F) < 0))) return false;
   if (FACTS[c.tpl] && (FACTS[c.tpl].list.indexOf(c.x) < 0 || FACTS[c.tpl].list.indexOf(c.y) < 0 || c.x === c.y)) return false;
@@ -180,7 +182,7 @@ function claimVars(claim, lang) {
   const c = claim.city ? cityById(claim.city) : null;
   const c2 = claim.city2 ? cityById(claim.city2) : null;
   return { city: c ? c[lang] : '', city2: c2 ? c2[lang] : '', T: claim.T, W: claim.W, N: claim.N, A: claim.A, P: claim.P, H: claim.H, K: claim.K, R: claim.R, S: claim.S, F: claim.F, P: claim.P, H: claim.H,
-    X: claim.tpl === 'wikisize' ? WIKILANG[lang][claim.x] : claim.x ? String(claim.x).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined, Y: claim.tpl === 'wikisize' ? WIKILANG[lang][claim.y] : claim.y ? String(claim.y).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined,
+    X: WIKISTAT[claim.tpl] ? WIKILANG[lang][claim.x] : claim.x ? String(claim.x).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined, Y: WIKISTAT[claim.tpl] ? WIKILANG[lang][claim.y] : claim.y ? String(claim.y).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined,
     M: claim.M === undefined ? undefined : num(claim.M, lang, 1), D: claim.D ? I18N[lang].dir[claim.D] : undefined };
 }
 function claimText(claim, lang) { return fill(I18N[lang].claims[claim.tpl], claimVars(claim, lang)); }
@@ -193,7 +195,7 @@ function measuredText(claim, shown, lang) {
   const vars = claimVars(claim, lang);
   if (claim.tpl === 'tomorrow') { vars.a = num(shown.today, lang); vars.b = num(shown.tomorrow, lang); }
   else if (claim.tpl === 'daylen' || claim.tpl === 'warmer' || claim.tpl === 'windier') { vars.a = num(shown.a, lang); vars.b = num(shown.b, lang); }
-  else if (WIKI_TPL[claim.tpl] || claim.tpl === 'wikisize') { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
+  else if (WIKI_TPL[claim.tpl] || WIKISTAT[claim.tpl]) { vars.a = num(shown.a, lang, 0); vars.b = num(shown.b, lang, 0); }
   else if (FACTS[claim.tpl]) {
     const f = FACTS[claim.tpl], yr = function (y) { return y < 0 ? (lang === 'de' ? (-y) + ' v. Chr.' : (-y) + ' BC') : String(y); };
     vars.a = f.year ? yr(shown.a) : num(shown.a, lang, f.dec || 0); vars.b = f.year ? yr(shown.b) : num(shown.b, lang, f.dec || 0);

@@ -14,10 +14,10 @@ function getData(claim) {
   if (claim.tpl === 'iss' || claim.tpl === 'isssun' || claim.tpl === 'isseast') return fetchJson('https://api.wheretheiss.at/v1/satellites/25544');
   if (FACTS[claim.tpl]) return factData(claim);
   if (claim.tpl === 'solarwind') return fetchJson('https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json');
-  if (claim.tpl === 'wikisize') {
+  if (WIKISTAT[claim.tpl]) {
     const arts = function (code) {
       return fetchJson('https://' + code + '.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json&origin=*')
-        .then(function (j) { return j && j.query && j.query.statistics ? j.query.statistics.articles : null; });
+        .then(function (j) { return j && j.query && j.query.statistics && typeof j.query.statistics[WIKISTAT[claim.tpl]] === 'number' ? j.query.statistics[WIKISTAT[claim.tpl]] : null; });
     };
     return Promise.all([arts(claim.x), arts(claim.y)]).then(function (r) { return { a: r[0], b: r[1] }; });
   }

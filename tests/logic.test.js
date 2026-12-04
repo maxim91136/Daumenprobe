@@ -284,3 +284,11 @@ test('Neue Messregeln: gefühlt, Böen, UV, Tagesspanne, Niederschlag, Sonnenauf
   assert.equal(L.measure.windier({}, [{ current: { wind_speed_10m: 8 } }, { current: { wind_speed_10m: 8 } }]).outcome, false);
   assert.equal(L.measure.windier({}, [{ current: { wind_speed_10m: 8 } }]), null);
 });
+
+test('Wikipedia-Statistik je Sprache: aktive Nutzer, Bearbeitungen, Seiten', () => {
+  ['wikisize', 'wikiusers', 'wikiedits', 'wikipages'].forEach(function (n) {
+    assert.deepEqual(L.measure[n]({}, { a: 10, b: 5 }), { outcome: true, shown: { a: 10, b: 5 } });
+    assert.equal(L.measure[n]({}, { a: 5, b: 5 }).outcome, false);
+    assert.equal(L.measure[n]({}, { a: null, b: 5 }), null);
+  });
+});

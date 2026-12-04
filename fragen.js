@@ -21,14 +21,21 @@ function mulberry(a) {
   };
 }
 /* Gleiche Zufallsfolge für alle mit demselben Startwort: Tagesfrage und Duell. Nur sofort messbare Themen. */
+/* Wikipedia-Statistik je Sprachausgabe (siteinfo): Fragetyp -> Zählwert */
+const WIKISTAT = { wikisize: 'articles', wikiusers: 'activeusers', wikiedits: 'edits', wikipages: 'pages' };
+function wikiLangPair(tpl) {
+  const x = pick(WIKI_LANGS); let y = pick(WIKI_LANGS);
+  while (y === x) y = pick(WIKI_LANGS);
+  return { tpl: tpl, x: x, y: y };
+}
 const SHARED_POOL = ['temp', 'isday', 'rain', 'wind', 'iss', 'quake', 'quakemax', 'aqi', 'winddir', 'daylen', 'moon', 'pressure', 'humidity', 'cloud', 'warmer', 'sunhigh', 'aurora', 'wiki', 'wikihist', 'wikisport', 'isssun', 'isseast', 'solarwind', 'wikisize'];
 /* Erst die Kategorie, dann das Thema: Wetter, Luft, Erde, Weltraum, Himmel, Zeit wechseln sich ab. */
-const CAT_OF = { temp: 'w', isday: 'w', rain: 'w', wind: 'w', cloud: 'w', humidity: 'w', pressure: 'w', winddir: 'w', warmer: 'w', tomorrow: 'w', aqi: 'w', quake: 'erde', quakemax: 'erde', iss: 'raum', aurora: 'raum', isssun: 'raum', isseast: 'raum', solarwind: 'raum', wikisize: 'wissen', moon: 'himmel', daylen: 'himmel', sunhigh: 'himmel', clock: 'zeit', feels: 'w', gust: 'w', uv: 'w', dayrange: 'w', rainsum: 'w', sunrise: 'w', windier: 'w', wave: 'meer', seatemp: 'meer' };
+const CAT_OF = { temp: 'w', isday: 'w', rain: 'w', wind: 'w', cloud: 'w', humidity: 'w', pressure: 'w', winddir: 'w', warmer: 'w', tomorrow: 'w', aqi: 'w', quake: 'erde', quakemax: 'erde', iss: 'raum', aurora: 'raum', isssun: 'raum', isseast: 'raum', solarwind: 'raum', wikisize: 'wissen', wikiusers: 'wissen', wikiedits: 'wissen', wikipages: 'wissen', moon: 'himmel', daylen: 'himmel', sunhigh: 'himmel', clock: 'zeit', feels: 'w', gust: 'w', uv: 'w', dayrange: 'w', rainsum: 'w', sunrise: 'w', windier: 'w', wave: 'meer', seatemp: 'meer' };
 /* one = true: alle Wikipedia-Fragen zählen als ein Thema, sonst kämen sie über drei Kategorien zu oft. Feste Reihen (Tagesfrage, Duell, Prüfung) bleiben beim alten Verfahren, damit sie für alle gleich bleiben. */
 /* Themenfamilien: Fragen derselben Familie dürfen nicht direkt aufeinander folgen (zwei Mondfragen, zwei Sonnenfragen, zwei Temperaturfragen). */
 const FACT_GEO = ['fberg', 'ffluss', 'fland', 'fstadt'];
 const FAMILY = { feels: 'temperatur', dayrange: 'temperatur', gust: 'wind', windier: 'wind', rainsum: 'niederschlag', uv: 'uv', sunrise: 'sonne', wave: 'meer', seatemp: 'meer', temp: 'temperatur', warmer: 'temperatur', tomorrow: 'temperatur', rain: 'niederschlag', cloud: 'niederschlag', humidity: 'niederschlag', wind: 'wind', winddir: 'wind', aqi: 'luft', pressure: 'druck',
-  isday: 'sonne', sunhigh: 'sonne', daylen: 'sonne', aurora: 'sonne', solarwind: 'sonne', moon: 'mond', iss: 'iss', isseast: 'iss', isssun: 'iss', quake: 'erdbeben', quakemax: 'erdbeben', clock: 'zeit', wikisize: 'sprachen' };
+  isday: 'sonne', sunhigh: 'sonne', daylen: 'sonne', aurora: 'sonne', solarwind: 'sonne', moon: 'mond', iss: 'iss', isseast: 'iss', isssun: 'iss', quake: 'erdbeben', quakemax: 'erdbeben', clock: 'zeit', wikisize: 'sprachen', wikiusers: 'sprachen', wikiedits: 'sprachen', wikipages: 'sprachen' };
 function familyOf(t) {
   if (WIKI_TPL[t]) return 'wiki-' + WIKI_TPL[t].theme;
   if (FACTS[t]) return FACTS[t].fam || (FACT_GEO.indexOf(t) >= 0 ? 'geo' : t === 'fbau' ? 'bau' : t);
@@ -37,7 +44,7 @@ function familyOf(t) {
 /* last = die Frage davor, recent = die letzten drei. Erst streng (andere Kategorie und andere Familie als die letzte), dann weich (Familie nicht in den letzten drei). */
 function balanced(pool, used, one, last, recent) {
   const cats = {};
-  const wikiLike = function (t) { return one && (WIKI_TPL[t] || t === 'wikisize'); };
+  const wikiLike = function (t) { return one && (WIKI_TPL[t] || WIKISTAT[t]); };
   /* Zufallsmodus (recent gesetzt): jede Themenfamilie zählt gleich, alle Wikipedia-Fragen zusammen als eine. Sonst die feste Kategorie-Reihe (Tagesfrage, Duell, Prüfung). */
   const catOf = recent !== undefined ? function (t) { return wikiLike(t) ? 'wiki' : familyOf(t); } : function (t) { return wikiLike(t) ? 'wiki' : CAT_OF[t]; };
   const bigCat = function (t) { return wikiLike(t) ? 'wiki' : CAT_OF[t]; };
@@ -142,11 +149,10 @@ const MAKERS = {
   isssun: function () { return { tpl: 'isssun' }; },
   isseast: function () { return { tpl: 'isseast' }; },
   solarwind: function () { return { tpl: 'solarwind', S: HARD ? pick([380, 420, 460]) : pick([350, 400, 450]) }; },
-  wikisize: function () {
-    const x = pick(WIKI_LANGS); let y = pick(WIKI_LANGS);
-    while (y === x) y = pick(WIKI_LANGS);
-    return { tpl: 'wikisize', x: x, y: y };
-  },
+  wikisize: function () { return wikiLangPair('wikisize'); },
+  wikiusers: function () { return wikiLangPair('wikiusers'); },
+  wikiedits: function () { return wikiLangPair('wikiedits'); },
+  wikipages: function () { return wikiLangPair('wikipages'); },
   clock: function () { return { tpl: 'clock', city: pick(foreign()).id, H: pick([6, 12, 18, 21]) }; },
   moon: function () { return { tpl: 'moon' }; },
   tomorrow: function () {
@@ -157,8 +163,8 @@ const MAKERS = {
 };
 const POOLS = {
   s: ['temp', 'isday', 'rain', 'wind', 'cloud', 'warmer', 'humidity', 'daylen', 'moon', 'sunhigh', 'clock', 'aurora', 'wiki', 'wikihist', 'wikisport', 'isssun', 'isseast', 'solarwind', 'wikisize'],
-  m: ['temp', 'isday', 'rain', 'wind', 'cloud', 'warmer', 'humidity', 'iss', 'tomorrow', 'quake', 'quakemax', 'aqi', 'winddir', 'daylen', 'moon', 'sunhigh', 'clock', 'aurora', 'wiki', 'wikihist', 'wikisport', 'isssun', 'isseast', 'solarwind', 'wikisize'],
-  l: ['temp', 'isday', 'rain', 'wind', 'cloud', 'warmer', 'humidity', 'pressure', 'iss', 'tomorrow', 'quake', 'quakemax', 'aqi', 'winddir', 'daylen', 'moon', 'sunhigh', 'aurora', 'wiki', 'wikihist', 'wikisport', 'isssun', 'isseast', 'solarwind', 'wikisize']
+  m: ['temp', 'isday', 'rain', 'wind', 'cloud', 'warmer', 'humidity', 'iss', 'tomorrow', 'quake', 'quakemax', 'aqi', 'winddir', 'daylen', 'moon', 'sunhigh', 'clock', 'aurora', 'wiki', 'wikihist', 'wikisport', 'isssun', 'isseast', 'solarwind', 'wikisize', 'wikiusers', 'wikiedits', 'wikipages'],
+  l: ['temp', 'isday', 'rain', 'wind', 'cloud', 'warmer', 'humidity', 'pressure', 'iss', 'tomorrow', 'quake', 'quakemax', 'aqi', 'winddir', 'daylen', 'moon', 'sunhigh', 'aurora', 'wiki', 'wikihist', 'wikisport', 'isssun', 'isseast', 'solarwind', 'wikisize', 'wikiusers', 'wikiedits', 'wikipages']
 };
 /* Wikipedia-Vergleich: feste, kinderfreundliche Liste (deutsche Titel, Unterstrich statt Leerzeichen). Nur diese Titel werden abgefragt. */
 const WIKI_GROUPS = [

@@ -125,3 +125,7 @@ Opern-, Theater- und Konzert-Uraufführungen werden nur genommen, wenn sonst nic
 ## Weitere Messfragen (freigeschaltet, Selbsttest 02.12.2026 bestanden)
 
 Neun neue Typen: gefühlte Temperatur, Böen, UV-Index, Tagesspanne, Tagesniederschlag, Sonnenaufgang, Windvergleich zweier Städte sowie Wellenhöhe und Wassertemperatur (Open-Meteo Marine, zehn Küstenpunkte). Neue Typen kommen erst in `MEAS_LIVE` (app.js), wenn `#selftest` → „Alle Fragetypen messen“ echte Werte gezeigt hat.
+
+## Sprachfragen (Wikipedia-Statistik)
+
+Vier Typen vergleichen zwei Sprachausgaben der Wikipedia nach ihrer eigenen Statistik (`siteinfo`): Artikel (`wikisize`), aktive Nutzer (`wikiusers`), Bearbeitungen (`wikiedits`), Seiten (`wikipages`). Wikidata-Sprecherzahlen (P1098) sind bewusst nicht dabei: Dort stehen Muttersprachler, Zweitsprachler und Gesamtzahlen gemischt, ein fairer Vergleich wäre nicht belegbar. Im gemeinsamen Pool (Tagesfrage, Duell, Prüfung) sind die drei neuen Typen ab dem 05.12.2026 (UTC).
