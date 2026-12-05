@@ -1070,3 +1070,18 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 
 /* Beispielzeile für Neue unter dem Startknopf */
 .firstex { margin: 10px 4px 14px; font-size: .88rem; line-height: 1.45; opacity: .85; text-align: center; }
+
+/* Stufe und Farbwelt oben auf der Startseite */
+.setstrip { margin: 4px 0 14px; }
+.setstrip .levels { margin: 6px 0; gap: 6px; }
+.setstrip .levels span { flex-basis: auto; margin-right: 6px; font-size: .82rem; }
+.setstrip .lvlrow .chip { font-weight: 600; }
+.setstrip .skins { flex-wrap: nowrap; }
+.setstrip .skins span { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip.skin.dot { padding: 7px 9px; }
+.chip.skin.dot i { width: 14px; height: 14px; }
+.chip.skin.dot svg { width: .8rem; height: .8rem; margin-left: 2px; }
+
+/* Stufen-Anzeige in der Frage */
+.lvlpill { font-size: .75rem; font-weight: 700; letter-spacing: .02em; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); color: inherit; white-space: nowrap; }
+.lvlpill.lvl-l { background: rgba(255,255,255,.26); }

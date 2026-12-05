@@ -182,13 +182,17 @@ const SKINS = [['night', 0, '#6a5cff'], ['dawn', 2, '#ff7a1a'], ['aurora', 4, '#
 function rankIndex() { return rankFor(DP.peak(S.tips)).i; }
 function skinOk(id) { const k = SKINS.filter(function (x) { return x[0] === id; })[0]; return !!k && rankIndex() >= k[1]; }
 function activeSkin() { return skinOk(S.skin) ? S.skin : 'night'; }
-function skinRow() {
+/* Stufe und Farbwelt: ganz oben auf der Startseite, damit man sofort sieht, auf welcher Stufe man spielt. Farbwelt nur als Farbpunkte, der Name steht in der Beschriftung. */
+function settingsStrip() {
   const t = T(), ri = rankIndex();
-  return '<div class="levels skins" role="group" aria-label="' + esc(t.skin_title) + '"><span>' + esc(t.skin_title) + '</span>' + SKINS.map(function (k) {
-    const ok = ri >= k[1];
-    return '<button class="chip skin" data-act="skin" data-v="' + k[0] + '" aria-pressed="' + (activeSkin() === k[0]) + '"' + (ok ? '' : ' disabled title="' + esc(fill(t.skin_locked, { r: t.ranks[k[1]] })) + '"') + '>' +
-      '<i style="background:' + k[2] + '"></i>' + (ok ? esc(t.skins[k[0]]) : ico('lock')) + '</button>';
+  const levels = '<div class="levels lvlrow" role="group" aria-label="' + esc(t.lvl_title) + '"><span>' + esc(t.lvl_title) + '</span>' +
+    ['s', 'm', 'l'].map(function (k) { return '<button class="chip" data-act="level" data-v="' + k + '" aria-pressed="' + (lvl() === k) + '">' + esc(t.lvl[k]) + '</button>'; }).join('') + '</div>';
+  const skins = '<div class="levels skins" role="group" aria-label="' + esc(t.skin_title) + '"><span>' + esc(t.skin_title) + ': ' + esc(t.skins[activeSkin()]) + '</span>' + SKINS.map(function (k) {
+    const ok = ri >= k[1], name = t.skins[k[0]];
+    return '<button class="chip skin dot" data-act="skin" data-v="' + k[0] + '" aria-pressed="' + (activeSkin() === k[0]) + '" aria-label="' + esc(name) + '"' + (ok ? ' title="' + esc(name) + '"' : ' disabled title="' + esc(fill(t.skin_locked, { r: t.ranks[k[1]] })) + '"') + '>' +
+      '<i style="background:' + k[2] + '"></i>' + (ok ? '' : ico('lock')) + '</button>';
   }).join('') + '</div>';
+  return '<div class="setstrip">' + levels + skins + '</div>';
 }
 function stampSet(list) {
   const got = {};
@@ -283,7 +287,13 @@ function topbar() {
   const n = Math.min(DAILY_LIMIT, todayCount());
   let d = '<div class="dots" role="img" aria-label="' + n + ' / ' + DAILY_LIMIT + '">';
   for (let i = 0; i < DAILY_LIMIT; i++) d += '<i class="' + (i < n ? 'on' : '') + '"></i>';
-  return '<header class="top">' + d + '</div>' + langs() + '</header>';
+  return '<header class="top">' + d + '</div>' + levelPill() + langs() + '</header>';
+}
+
+/* Zeigt in der Frage, auf welcher Stufe gespielt wird (Duell und Prüfung immer schwer) */
+function levelPill() {
+  const k = (ui.duel || ui.exam) ? 'l' : lvl();
+  return '<span class="lvlpill lvl-' + k + '">' + esc(T().lvl[k]) + '</span>';
 }
 
 function rulesSheet() {
