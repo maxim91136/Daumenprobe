@@ -187,7 +187,7 @@ function settingsStrip() {
   const t = T(), ri = rankIndex();
   const levels = '<div class="levels lvlrow" role="group" aria-label="' + esc(t.lvl_title) + '"><span>' + esc(t.lvl_title) + '</span>' +
     ['s', 'm', 'l'].map(function (k) { return '<button class="chip" data-act="level" data-v="' + k + '" aria-pressed="' + (lvl() === k) + '">' + esc(t.lvl[k]) + '</button>'; }).join('') + '</div>';
-  const skins = '<div class="levels skins" role="group" aria-label="' + esc(t.skin_title) + '"><span>' + esc(t.skin_title) + ': ' + esc(t.skins[activeSkin()]) + '</span>' + SKINS.map(function (k) {
+  const skins = '<div class="levels skins" role="group" aria-label="' + esc(t.skin_title) + '"><span>' + esc(t.skin_title) + '</span>' + SKINS.map(function (k) {
     const ok = ri >= k[1], name = t.skins[k[0]];
     return '<button class="chip skin dot" data-act="skin" data-v="' + k[0] + '" aria-pressed="' + (activeSkin() === k[0]) + '" aria-label="' + esc(name) + '"' + (ok ? ' title="' + esc(name) + '"' : ' disabled title="' + esc(fill(t.skin_locked, { r: t.ranks[k[1]] })) + '"') + '>' +
       '<i style="background:' + k[2] + '"></i>' + (ok ? '' : ico('lock')) + '</button>';

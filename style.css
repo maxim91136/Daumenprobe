@@ -1085,3 +1085,4 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 /* Stufen-Anzeige in der Frage */
 .lvlpill { font-size: .75rem; font-weight: 700; letter-spacing: .02em; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); color: inherit; white-space: nowrap; }
 .lvlpill.lvl-l { background: rgba(255,255,255,.26); }
+.lesson { gap: 10px; }
