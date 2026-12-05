@@ -13,11 +13,11 @@ Die reine Spiellogik (`logic.js`) hat Tests mit Node, ohne Installation: `node -
 - Eine statische Seite, kein Server, kein Konto, keine Tracker. Spielstand nur im Browser (localStorage). Installierbar als App (PWA, Offline-Hülle).
 - Deutsch und Englisch.
 - Für die Allgemeinheit gedacht, auch für Kinder: nichts Kritisches (kein Geld, keine Finanzthemen), keine Altersabfrage. Die drei Schwierigkeitsstufen ändern nur Bedienung und Punkte, schalten aber keine Inhalte frei.
-- 36 Behauptungstypen in 9 Kategorien (Wetter und Luft, Erde, Weltraum, Himmel, Zeit, Wissen, Geschichte, Sport, Geografie), 20 Städte. Rund 29.000 mögliche Formulierungen, den größten Teil machen die Wikipedia-Vergleiche aus; jede Frage wird aus Vorlage, Stadt und Schwelle frisch gebaut (kein fester Katalog):
+- 63 Behauptungstypen in 12 Kategorien (Wetter und Luft, Erde, Weltraum, Himmel, Zeit, Wissen, Geschichte, Sport, Geografie, Technik, Wirtschaft, Meer), 20 Städte und 10 Küstenpunkte. Rund 39.000 mögliche Behauptungen (Stand 05.12.2026, per Stichprobe über alle Fragevorlagen gezählt), den größten Teil machen die Vergleiche aus Wikipedia und Wikidata aus; jede Frage wird aus Vorlage, Stadt und Schwelle frisch gebaut (kein fester Katalog):
   - Wetter, Open-Meteo: Temperatur, Tag/Nacht, Regen, Wind, Windrichtung, Luftdruck, Luftfeuchtigkeit, Bewölkung, „wo ist es wärmer" (Stadtvergleich), Tageslänge (Sonnenaufgang bis Sonnenuntergang, Stadtvergleich)
   - Luftqualität, Open-Meteo (EU-Luftindex)
   - Erdbeben, USGS: Anzahl und Stärke der letzten 24 Stunden
-  - Polarlicht-Index (Kp), NOAA SWPC: liest das alte und das neue JSON-Format, neues Format noch nicht live bestätigt
+  - Polarlicht-Index (Kp), NOAA SWPC: liest das alte und das neue JSON-Format, der Wert kommt live an (Selbsttest 02. und 04.12.2026), welches der beiden Formate NOAA gerade ausliefert, ist nicht geprüft
   - Wikipedia-Vergleich, Wikimedia Pageviews: „Welcher Artikel wurde vorgestern öfter aufgerufen?“ Feste, kinderfreundliche Titelliste (deutsche Wikipedia, nur menschliche Aufrufe), Tag = vorgestern nach UTC. Gegen eine nachgestellte Antwort getestet, die echte Schnittstelle ist noch nicht live bestätigt, die Titel sind nicht gegen die Wikipedia geprüft.
   - Geschichte und Sport laufen über denselben Wikipedia-Aufrufe-Vergleich mit eigenen, kinderfreundlichen Titellisten (keine Kriege, keine Personen der jüngeren Gewaltgeschichte). Sport nutzt keine Ergebnisse oder Lizenzdaten, nur Aufrufzahlen von Sportarten, Turnieren und Vereinen.
   - Wikipedia-Vergleiche gibt es in drei Formen je Thema (Natur, Geschichte, Sport, Geografie mit Ländern und Städten): „öfter aufgerufen“, „mehr als 2-, 3- oder 5-mal so oft aufgerufen“ und „Artikel ist länger“ (Seitenlänge in Bytes, de.wikipedia.org mit origin=*). Ein Titel, der bei der Abfrage nicht existiert (404 oder fehlende Seite), wird im lokalen Speicher als „schlechter Titel“ vermerkt und danach nicht mehr gezogen.
@@ -85,7 +85,7 @@ Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel
 
 ## Noch offen
 
-- Live-Test der Messungen im echten Browser: Erdbeben, Luftqualität, Luftdruck, Feuchtigkeit, Bewölkung, Windrichtung (die Entwicklungsumgebung erreicht die Schnittstellen nicht, bisher mit nachgestellten Antworten getestet; die Tageslänge ist live bestätigt).
+- Live bestätigt (Selbsttest „Alle Fragetypen messen“ im echten Browser, Safari und Chrome auf dem Mac, 02. und 04.12.2026): alle Typen liefern Werte, auch Erdbeben, Luftqualität, Luftdruck, Feuchtigkeit, Bewölkung, Windrichtung, Polarlicht-Index, ISS, Sonnenwind, die neuen Wetter-, Meer- und Sprachtypen, die Wikipedia-Aufrufe und -Längen und alle 16 Wikidata-Schätzfragen. Bekannt ausgefallen: Amazon-Seiten (nicht eingebunden). Bei jeder neuen Quelle den Selbsttest wiederholen.
 - Weitere Spielformen und Themenpakete (Daten und Lizenzen vorher prüfen).
 - Marke: bewusst später, bisher Hobby. Altersgrenze: keine nötig (kein Konto, keine Einwilligung).
 
@@ -93,6 +93,12 @@ Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel
 
 Nur Spielpunkte, nie echtes Geld. Nur messbare Behauptungen mit Datenquelle und Messregel vorab. Alles lokal beim Spieler, kein Konto, keine Tracker. Nichts Kritisches, weil auch Kinder mitspielen können.
 
+
+## Stufe, Farbwelt und Aufstieg (Startseite)
+
+- Stufe (Leicht / Mittel / Schwer) und Farbwelt stehen direkt unter den Startknöpfen, damit man sofort sieht, worauf man spielt; in der Frage zeigt ein kleines Etikett die Stufe (Duell und Prüfung immer Schwer). Neue Spieler starten auf Leicht.
+- Farbwelten (nur Farbpunkte) werden über den Rang freigeschaltet: Nacht von Anfang an, Morgenrot ab Daumen-Lehrling, Polarlicht ab Daumen-Kenner, Gewitter ab Daumen-Profi, Gold ab Orakel. Eine Zeile nennt die nächste.
+- Aufstiegshinweis „Bereit für Mittel?“: nach 5 Tipps auf Leicht mit mindestens 60 % Treffern; von Mittel auf Schwer weiter ab 10 Tipps, 70 % Treffern und Kalibrierung ab 70.
 
 ## Schwierigkeit „Schwer“
 Grenzen liegen nahe am Üblichen (Monatsmittel der Stadt für Temperatur, typische Werte für Wind, Luft, Erdbeben, Druck). Wer das Klima kennt, hat einen Vorteil; volle Punkte. Leicht und Mittel behalten die groben Grenzen. Die Monatsmittel sind gerundete Näherungswerte (siehe NORMS in app.js).
