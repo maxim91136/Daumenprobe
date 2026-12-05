@@ -192,7 +192,9 @@ function settingsStrip() {
     return '<button class="chip skin dot" data-act="skin" data-v="' + k[0] + '" aria-pressed="' + (activeSkin() === k[0]) + '" aria-label="' + esc(name) + '"' + (ok ? ' title="' + esc(name) + '"' : ' disabled title="' + esc(fill(t.skin_locked, { r: t.ranks[k[1]] })) + '"') + '>' +
       '<i style="background:' + k[2] + '"></i>' + (ok ? '' : ico('lock')) + '</button>';
   }).join('') + '</div>';
-  return '<div class="setstrip">' + levels + skins + '</div>';
+  const next = SKINS.filter(function (k) { return ri < k[1]; })[0];
+  const nextLine = next ? '<p class="skinnext"><i style="background:' + next[2] + '"></i>' + esc(fill(t.skin_next, { s: t.skins[next[0]], r: t.ranks[next[1]] })) + '</p>' : '';
+  return '<div class="setstrip">' + levels + skins + nextLine + '</div>';
 }
 function stampSet(list) {
   const got = {};
