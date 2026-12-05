@@ -145,8 +145,8 @@ function levelHint() {
   const rs = S.tips.filter(function (x) { return x.resolved && !x.daily && !x.duel && !x.exam && (x.level || 'l') === cur; }).sort(function (a, b) { return (a.measuredAt || a.ts) - (b.measuredAt || b.ts); }).slice(-10);
   if (rs.length < (i === 0 ? 5 : 10)) return '';
   const st = DP.stats(rs), t = T();
-  if (i < 2 && (i === 0 ? st.hitRate >= 0.6 : st.hitRate >= 0.7 && st.calibration !== null && st.calibration >= 70)) return '<section class="lesson"><b>' + esc(fill(t.lvl_up, { l: t.lvl[order[i + 1]] })) + '</b><button class="chip" data-act="level" data-v="' + order[i + 1] + '">' + esc(fill(t.lvl_try, { l: t.lvl[order[i + 1]] })) + '</button></section>';
-  if (i > 0 && st.hitRate <= 0.4) return '<section class="lesson"><b>' + esc(fill(t.lvl_down, { l: t.lvl[order[i - 1]] })) + '</b><button class="chip" data-act="level" data-v="' + order[i - 1] + '">' + esc(fill(t.lvl_try, { l: t.lvl[order[i - 1]] })) + '</button></section>';
+  if (i < 2 && (i === 0 ? st.hitRate >= 0.6 : st.hitRate >= 0.7 && st.calibration !== null && st.calibration >= 70)) return '<section class="lesson lvlhint"><b>' + esc(fill(t.lvl_up, { l: t.lvl[order[i + 1]] })) + '</b><button class="chip" data-act="level" data-v="' + order[i + 1] + '">' + esc(fill(t.lvl_try, { l: t.lvl[order[i + 1]] })) + '</button></section>';
+  if (i > 0 && st.hitRate <= 0.4) return '<section class="lesson lvlhint"><b>' + esc(fill(t.lvl_down, { l: t.lvl[order[i - 1]] })) + '</b><button class="chip" data-act="level" data-v="' + order[i - 1] + '">' + esc(fill(t.lvl_try, { l: t.lvl[order[i - 1]] })) + '</button></section>';
   return '';
 }
 function lessonCard(st, peak) {
