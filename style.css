@@ -1099,3 +1099,9 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 .lesson.lvlhint { flex-wrap: nowrap; gap: 16px; }
 .lesson.lvlhint > b { flex: 1 1 0; min-width: 0; }
 .lesson.lvlhint .chip { white-space: nowrap; }
+
+/* Herunterziehen zum Aktualisieren (nur Home-Bildschirm-App, siehe frisch.js) */
+.frisch { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 50%; z-index: 60; max-width: calc(100vw - 32px); padding: 8px 16px; border-radius: 999px; background: var(--night); color: #fff; font-size: .85rem; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, calc(var(--pull, 0px) - 40px)); }
+.frisch.on { opacity: 1; }
+.frisch.ready { background: var(--mint); color: var(--night); }
+@media (prefers-reduced-motion: no-preference) { .frisch { transition: opacity .15s; } }
