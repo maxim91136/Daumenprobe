@@ -13,7 +13,7 @@ Die reine Spiellogik (`logic.js`) hat Tests mit Node, ohne Installation: `node -
 - Eine statische Seite, kein Server, kein Konto, keine Tracker. Spielstand nur im Browser (localStorage). Installierbar als App (PWA, Offline-Hülle).
 - Deutsch und Englisch.
 - Für die Allgemeinheit gedacht, auch für Kinder: nichts Kritisches (kein Geld, keine Finanzthemen), keine Altersabfrage. Die drei Schwierigkeitsstufen ändern nur Bedienung und Punkte, schalten aber keine Inhalte frei.
-- 36 Behauptungstypen in 9 Kategorien (Wetter und Luft, Erde, Weltraum, Himmel, Zeit, Wissen, Geschichte, Sport, Geografie), 20 Städte. Rund 29.000 mögliche Formulierungen, den größten Teil machen die Wikipedia-Vergleiche aus., jede Frage wird aus Vorlage, Stadt und Schwelle frisch gebaut (kein fester Katalog):
+- 36 Behauptungstypen in 9 Kategorien (Wetter und Luft, Erde, Weltraum, Himmel, Zeit, Wissen, Geschichte, Sport, Geografie), 20 Städte. Rund 29.000 mögliche Formulierungen, den größten Teil machen die Wikipedia-Vergleiche aus; jede Frage wird aus Vorlage, Stadt und Schwelle frisch gebaut (kein fester Katalog):
   - Wetter, Open-Meteo: Temperatur, Tag/Nacht, Regen, Wind, Windrichtung, Luftdruck, Luftfeuchtigkeit, Bewölkung, „wo ist es wärmer" (Stadtvergleich), Tageslänge (Sonnenaufgang bis Sonnenuntergang, Stadtvergleich)
   - Luftqualität, Open-Meteo (EU-Luftindex)
   - Erdbeben, USGS: Anzahl und Stärke der letzten 24 Stunden
@@ -22,7 +22,6 @@ Die reine Spiellogik (`logic.js`) hat Tests mit Node, ohne Installation: `node -
   - Geschichte und Sport laufen über denselben Wikipedia-Aufrufe-Vergleich mit eigenen, kinderfreundlichen Titellisten (keine Kriege, keine Personen der jüngeren Gewaltgeschichte). Sport nutzt keine Ergebnisse oder Lizenzdaten, nur Aufrufzahlen von Sportarten, Turnieren und Vereinen.
   - Wikipedia-Vergleiche gibt es in drei Formen je Thema (Natur, Geschichte, Sport, Geografie mit Ländern und Städten): „öfter aufgerufen“, „mehr als 2-, 3- oder 5-mal so oft aufgerufen“ und „Artikel ist länger“ (Seitenlänge in Bytes, de.wikipedia.org mit origin=*). Ein Titel, der bei der Abfrage nicht existiert (404 oder fehlende Seite), wird im lokalen Speicher als „schlechter Titel“ vermerkt und danach nicht mehr gezogen.
   - ISS im Sonnenlicht und ISS östlich von Greenwich (wheretheiss.at), Sonnenwind-Geschwindigkeit (NOAA SWPC, 5-Minuten-Werte), Wikipedia-Sprachvergleich „welche Sprache hat mehr Artikel“ (Statistik der jeweiligen Wikipedia, CORS über origin=*). Alle vier gegen nachgestellte Antworten getestet, nicht live bestätigt.
-  - ISS-Position, wheretheiss.at
   - Mond (lokal berechnet)
   - „morgen wärmer als heute" (wird einen Tag später aufgelöst)
 - Abwechslung: Erst wechselt die Kategorie (Wetter, Luft, Erde, Weltraum, Himmel, Zeit), dann das Thema; die Stadt wechselt auch. Himmel und Zeit werden lokal berechnet (Sonnenhöhe, Ortszeit), ohne Schnittstelle.
@@ -57,6 +56,10 @@ Ränge (12 Stufen, an vier Stufen mit Aufstiegsprüfung), 21 Abzeichen (u. a. �
 ## Hilfe
 
 FAQ-Knopf („?“ auf dem Handy, „FAQ“ auf dem Desktop) oben rechts auf der Startseite mit 15 häufigen Fragen (u. a. „Darf ich nachschauen?“) (Deutsch und Englisch).
+
+## Aktualisieren (Home-Bildschirm-App)
+
+`frisch.js` erkennt beim Zurückholen der App eine neue Fassung und lädt sie nach; Herunterziehen aktualisiert von Hand (Test: `tests/frisch.test.js`). Live seit 05.12.2026.
 
 ## Sicherung
 
@@ -130,7 +133,7 @@ Neun neue Typen: gefühlte Temperatur, Böen, UV-Index, Tagesspanne, Tagesnieder
 
 Vier Typen vergleichen zwei Sprachausgaben der Wikipedia nach ihrer eigenen Statistik (`siteinfo`): Artikel (`wikisize`), aktive Nutzer (`wikiusers`), Bearbeitungen (`wikiedits`), Seiten (`wikipages`). Wikidata-Sprecherzahlen (P1098) sind bewusst nicht dabei: Dort stehen Muttersprachler, Zweitsprachler und Gesamtzahlen gemischt, ein fairer Vergleich wäre nicht belegbar. Im gemeinsamen Pool (Tagesfrage, Duell, Prüfung) sind die drei neuen Typen ab dem 05.12.2026 (UTC).
 
-## Offene Beta: Melden, Hinweis, Fehlerfälle (Entwurf, Brief #110)
+## Offene Beta: Melden, Hinweis, Fehlerfälle (live, Brief #110)
 
 - `melden.js`: Knopf „Problem melden“ (Startseite, Fußzeile, Fehlerfall) öffnet das Mailprogramm mit vorbereiteter Nachricht an `kontakt@daumenprobe.com`: Seite (ohne `#`), Ansicht, Sprache, Gerät/Browser, Fenstergröße, Modus und Stufe, Zahl der gemessenen Tipps, aktuelle Frage, Zeit. Keine Tipps, kein Name, nichts gespeichert, kein Formular.
 - Beta-Hinweis unter der Kopfzeile (DE/EN).
