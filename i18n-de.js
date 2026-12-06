@@ -30,7 +30,6 @@
     day_open: 'Morgen werden {n} offene Wetten aufgelöst.', day_open1: 'Morgen wird 1 offene Wette aufgelöst.',
     day_stat: 'Im Schnitt {c} % sicher, {h} % getroffen.', day_l_over: 'Etwas zu sicher heute.', day_l_under: 'Du darfst dir mehr zutrauen.', day_l_good: 'Gut eingeschätzt.',
     day_you: 'Du: {tip}, {c} %', day_tag_over: 'zu sicher', day_tag_bold: 'mutig und richtig', day_tag_shy: 'zu vorsichtig',
-    challenge_title: 'Freund herausfordern', challenge_sub: 'Schick deinen Stand. Schafft er mehr als du?', challenge_go: 'Teilen',
     status_share_btn: 'Meinen Stand teilen', status_share_text: 'Daumenprobe: {r} · {p} Punkte{s} · {h} % Treffer. Schaffst du mehr?',
     day_share_text: 'Daumenprobe {d} {row} {h}/{n} · {p} Punkte',
     left: 'noch {n} heute',

@@ -1108,4 +1108,4 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 
 .chip.sharestatus { margin-top: 0; }
 
-.hero .challenge { margin: 14px 0 6px; }
+.hero .sharestatus { margin: 12px 0 4px 14px; vertical-align: middle; }
