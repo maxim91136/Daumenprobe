@@ -52,9 +52,11 @@ function dayCard() {
 /* Gesamtstand teilen: Rang, Punkte, Serie, Trefferquote (nur Zahlen, kein Name, kein Konto) */
 function shareStatus() {
   const t = T(), st = DP.stats(resolvedTips()), rk = rankFor(DP.peak(S.tips)), sk = streakDays();
-  const text = fill(t.status_share_text, { r: rk.name, p: signed(st.pts + almS().pts), s: sk ? ' · ' + (sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) : '', h: Math.round(st.hitRate * 100) }) + '\n' + location.origin + location.pathname;
-  if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.share_copied); });
+  const text = fill(t.status_share_text, { r: rk.name, p: signed(st.pts + almS().pts), s: sk ? ' · ' + (sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) : '', h: Math.round(st.hitRate * 100) });
+  const url = location.origin + location.pathname;
+  // Text und Link getrennt übergeben: so reicht Chrome am Mac beides sauber an Nachrichten weiter
+  if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () { /* abgebrochen */ }); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + '\n' + url).then(function () { say(t.share_copied); });
 }
 
 function shareDay() {
