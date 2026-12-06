@@ -88,6 +88,7 @@ document.addEventListener('click', function (e) {
   else if (act === 'alm-next') { ui.almRes = null; if (almDone() >= (ui.almItems || []).length) { ui.view = 'home'; } render(); }
   else if (act === 'share-daily') { shareDaily(); }
   else if (act === 'share-day') { shareDay(); }
+  else if (act === 'share-status') { shareStatus(); }
   else if (act === 'share-type') { shareType(); }
   else if (act === 'share-duel') { shareDuel(ui.duelEnd); }
   else if (act === 'duel-new' || act === 'duel-accept') {

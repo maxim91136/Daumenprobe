@@ -49,6 +49,14 @@ function dayCard() {
   }
   return h + '</section>';
 }
+/* Gesamtstand teilen: Rang, Punkte, Serie, Trefferquote (nur Zahlen, kein Name, kein Konto) */
+function shareStatus() {
+  const t = T(), st = DP.stats(resolvedTips()), rk = rankFor(DP.peak(S.tips)), sk = streakDays();
+  const text = fill(t.status_share_text, { r: rk.name, p: signed(st.pts + almS().pts), s: sk ? ' · ' + (sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) : '', h: Math.round(st.hitRate * 100) }) + '\n' + location.origin + location.pathname;
+  if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.share_copied); });
+}
+
 function shareDay() {
   const t = T(), list = todayTips(), done = list.filter(function (x) { return x.resolved; });
   const pts = done.reduce(function (a, x) { return a + (x.pts || 0); }, 0);
@@ -100,7 +108,8 @@ function viewHome() {
     '<p class="lore">' + esc(t.rank_lore[rk.i]) + '</p></div>' +
     '<div class="hero-sub"><span>' + (st.total ? Math.round(st.hitRate * 100) + ' %' : '–') + ' ' + esc(t.stat_hit) + '</span>' +
     '<span>' + esc(t.stat_cal) + ' ' + (st.calibration === null ? '–' : st.calibration + ' %') + '</span></div>' +
-    (function () { const w = weekPts(); return w.n ? '<div class="hero-sub week"><span>' + esc(t.week_now) + ' ' + signed(w.now) + '</span>' + (w.prev ? '<span>' + esc(t.week_prev) + ' ' + signed(w.prev) + '</span>' : '') + '</div>' : ''; })() + '</div>';
+    (function () { const w = weekPts(); return w.n ? '<div class="hero-sub week"><span>' + esc(t.week_now) + ' ' + signed(w.now) + '</span>' + (w.prev ? '<span>' + esc(t.week_prev) + ' ' + signed(w.prev) + '</span>' : '') + '</div>' : ''; })() +
+    (st.total ? '<div class="hero-sub"><button class="chip sharestatus" data-act="share-status">' + esc(t.status_share_btn) + '</button></div>' : '') + '</div>';
   h += lessonCard(st, peak);
   h += typeCard();
   h += '</div><div class="col col-b">';

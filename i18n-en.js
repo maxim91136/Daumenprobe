@@ -30,6 +30,7 @@
     day_open: '{n} open bets resolve tomorrow.', day_open1: '1 open bet resolves tomorrow.',
     day_stat: 'On average {c} % sure, {h} % right.', day_l_over: 'A bit too sure today.', day_l_under: 'You can trust yourself more.', day_l_good: 'Well judged.',
     day_you: 'You: {tip}, {c} %', day_tag_over: 'too sure', day_tag_bold: 'bold and right', day_tag_shy: 'too careful',
+    status_share_btn: 'Share my status', status_share_text: 'Daumenprobe: {r} · {p} points{s} · {h}% hits. Can you beat that?',
     day_share_text: 'Daumenprobe {d} {row} {h}/{n} · {p} points',
     left: '{n} left today',
     stat_hit: 'Hits', stat_pts: 'Points', stat_cal: 'Calibration', week_now: 'This week', week_prev: 'Last week',

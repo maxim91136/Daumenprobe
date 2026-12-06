@@ -1105,3 +1105,5 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 .frisch.on { opacity: 1; }
 .frisch.ready { background: var(--mint); color: var(--night); }
 @media (prefers-reduced-motion: no-preference) { .frisch { transition: opacity .15s; } }
+
+.chip.sharestatus { margin-top: 0; }
