@@ -1107,3 +1107,5 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 @media (prefers-reduced-motion: no-preference) { .frisch { transition: opacity .15s; } }
 
 .chip.sharestatus { margin-top: 0; }
+
+.hero .challenge { margin: 14px 0 6px; }
