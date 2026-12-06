@@ -23,6 +23,27 @@ function importText(text) {
     return { ok: true, n: S.tips.length - before };
   } catch (e) { return { ok: false }; }
 }
+// Text kopieren und sichtbar bestätigen; Rückfall für Browser ohne Clipboard-API
+function copyText(text) {
+  const ok = function () { toast(T().share_copied); };
+  const old = function () {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch (e) { done = false; }
+    ta.remove();
+    if (done) ok(); else window.prompt('', text);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, old); else old();
+}
+
+function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2600);
+}
+
 function say(msg) {
   const el = document.getElementById('bmsg');
   if (el) el.textContent = msg;

@@ -58,7 +58,7 @@ function shareStatus() {
   const touch = navigator.maxTouchPoints > 0;
   // Am Computer kopieren statt Teilen-Menü (Chrome am Mac kodiert den Text dort doppelt)
   if (navigator.share && touch) { navigator.share({ text: text, url: url }).catch(function () { /* abgebrochen */ }); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + '\n' + url).then(function () { say(t.share_copied); });
+  copyText(text + '\n' + url);
 }
 
 function shareDay() {
@@ -68,7 +68,7 @@ function shareDay() {
   const d = new Date();
   const text = fill(t.day_share_text, { d: d.getDate() + '.' + (d.getMonth() + 1) + '.', row: dayRow(list), h: hits, n: done.length, p: signed(pts) }) + '\n' + location.origin + location.pathname;
   if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.share_copied); });
+  copyText(text);
 }
 setInterval(function () { const el = document.getElementById('daycd'); if (el) el.textContent = countdownText(); }, 30000);
 
@@ -274,7 +274,7 @@ function shareDuel(seed) {
   if (!d || !d.done) return;
   const text = fill(t.duel_share_text, { row: rowEmoji(d.row), p: signed(d.pts) }) + '\n' + duelLink(seed);
   if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.share_copied); });
+  copyText(text);
 }
 function viewDuelEnd() {
   const t = T(), seed = ui.duelEnd, d = S.duels[seed];

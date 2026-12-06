@@ -66,7 +66,7 @@ function shareType() {
   const d = t.types[ty.key];
   const text = fill(t.type_share, { e: '', n: d[1], d: d[2] }).replace(/:\s+/, ': ') + '\n' + location.origin + location.pathname;
   if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.share_copied); });
+  copyText(text);
 }
 function dailyRow() {
   let row = '';
@@ -83,7 +83,7 @@ function shareDaily() {
   const text = fill(t.share_head, { n: dailyNumber(key) }) + ' ' + (row.replace(/⬜/g, '').length > 2 ? row : hit ? '🟩' : '🟥') + '\n' + claimText(d.claim, S.lang) + '\n' +
     fill(t.share_pts, { p: signed(d.pts) }) + '\n' + location.origin + location.pathname;
   if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.share_copied); });
+  copyText(text);
 }
 
 function badges(r, hit) {
