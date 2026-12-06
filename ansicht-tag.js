@@ -55,7 +55,9 @@ function shareStatus() {
   const text = fill(t.status_share_text, { r: rk.name, p: signed(st.pts + almS().pts), s: sk ? ' · ' + (sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) : '', h: Math.round(st.hitRate * 100) });
   const url = location.origin + location.pathname;
   // Text und Link getrennt übergeben: so reicht Chrome am Mac beides sauber an Nachrichten weiter
-  if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () { /* abgebrochen */ }); return; }
+  const touch = navigator.maxTouchPoints > 0;
+  // Am Computer kopieren statt Teilen-Menü (Chrome am Mac kodiert den Text dort doppelt)
+  if (navigator.share && touch) { navigator.share({ text: text, url: url }).catch(function () { /* abgebrochen */ }); return; }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + '\n' + url).then(function () { say(t.share_copied); });
 }
 
