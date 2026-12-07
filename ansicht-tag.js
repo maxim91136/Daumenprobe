@@ -53,22 +53,15 @@ function dayCard() {
 function shareStatus() {
   const t = T(), st = DP.stats(resolvedTips()), rk = rankFor(DP.peak(S.tips)), sk = streakDays();
   const text = fill(t.status_share_text, { r: rk.name, p: signed(st.pts + almS().pts), s: sk ? ' · ' + (sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) : '', h: Math.round(st.hitRate * 100) });
-  const url = location.origin + location.pathname;
-  // Text und Link getrennt übergeben: so reicht Chrome am Mac beides sauber an Nachrichten weiter
-  const touch = navigator.maxTouchPoints > 0;
-  // Am Computer kopieren statt Teilen-Menü (Chrome am Mac kodiert den Text dort doppelt)
-  if (navigator.share && touch) { navigator.share({ text: text, url: url }).catch(function () { /* abgebrochen */ }); return; }
-  copyText(text + '\n' + url);
+  shareText(text + '\n\n' + location.origin + location.pathname);
 }
 
 function shareDay() {
   const t = T(), list = todayTips(), done = list.filter(function (x) { return x.resolved; });
   const pts = done.reduce(function (a, x) { return a + (x.pts || 0); }, 0);
   const hits = done.filter(function (x) { return DP.isHit(x.tip, x.outcome); }).length;
-  const d = new Date();
-  const text = fill(t.day_share_text, { d: d.getDate() + '.' + (d.getMonth() + 1) + '.', row: dayRow(list), h: hits, n: done.length, p: signed(pts) }) + '\n' + location.origin + location.pathname;
-  if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  copyText(text);
+  const d = new Date().toLocaleDateString(S.lang === 'en' ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'long' });
+  shareText(fill(t.day_share_text, { d: d, row: dayRow(list), h: hits, n: done.length, p: signed(pts) }) + '\n\n' + location.origin + location.pathname);
 }
 setInterval(function () { const el = document.getElementById('daycd'); if (el) el.textContent = countdownText(); }, 30000);
 
@@ -111,8 +104,8 @@ function viewHome() {
         : S.examDay === utcKey() ? '<small class="warn">' + esc(t.exam_tomorrow) + '</small>' : '<button class="btn pulse" data-act="exam-start">' + esc(t.exam_start) + '</button>')
       : '<small>' + esc(rk.next === null ? t.top_rank : fill(t.to_next, { n: rk.toNext, r: rk.nextName })) + (peak > st.pts && peak > 0 ? ' · ' + esc(fill(t.peak_short, { n: peak })) : '') + '</small>') +
     '<p class="lore">' + esc(t.rank_lore[rk.i]) + '</p></div>' +
-    '<div class="hero-sub"><span>' + (st.total ? Math.round(st.hitRate * 100) + ' %' : '–') + ' ' + esc(t.stat_hit) + '</span>' +
-    '<span>' + esc(t.stat_cal) + ' ' + (st.calibration === null ? '–' : st.calibration + ' %') + '</span></div>' +
+    '<div class="hero-sub"><span>' + (st.total ? pctTxt(Math.round(st.hitRate * 100)) : '–') + ' ' + esc(t.stat_hit) + '</span>' +
+    '<span>' + esc(t.stat_cal) + ' ' + (st.calibration === null ? '–' : pctTxt(st.calibration)) + '</span></div>' +
     (function () { const w = weekPts(); return w.n ? '<div class="hero-sub week"><span>' + esc(t.week_now) + ' ' + signed(w.now) + '</span>' + (w.prev ? '<span>' + esc(t.week_prev) + ' ' + signed(w.prev) + '</span>' : '') + '</div>' : ''; })() +
 '</div>';
   h += lessonCard(st, peak);
@@ -136,7 +129,7 @@ function viewHome() {
     open.forEach(function (o) {
       const ready = today > o.claim.due;
       h += '<div class="row"><div>' + esc(claimText(o.claim, S.lang)) +
-        '<div class="small">' + esc(o.tip ? t.yes : t.no) + ', ' + o.conf + ' %</div></div><div>' +
+        '<div class="small">' + esc(o.tip ? t.yes : t.no) + ', ' + pctTxt(o.conf) + '</div></div><div>' +
         (ready ? '<button class="chip" data-act="resolve" data-id="' + esc(o.id) + '"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.resolve) + '</button>'
           : '<span class="small">' + esc(fill(t.due, { d: DP.addDays(o.claim.due, 1) })) + '</span>') +
         '</div></div>';
@@ -272,9 +265,7 @@ function duelLink(seed) {
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];
   if (!d || !d.done) return;
-  const text = fill(t.duel_share_text, { row: rowEmoji(d.row), p: signed(d.pts) }) + '\n' + duelLink(seed);
-  if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  copyText(text);
+  shareText(fill(t.duel_share_text, { row: rowEmoji(d.row), p: signed(d.pts) }) + '\n' + duelLink(seed));
 }
 function viewDuelEnd() {
   const t = T(), seed = ui.duelEnd, d = S.duels[seed];

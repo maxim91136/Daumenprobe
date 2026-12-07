@@ -23,9 +23,18 @@ function importText(text) {
     return { ok: true, n: S.tips.length - before };
   } catch (e) { return { ok: false }; }
 }
+// Prozentangabe je Sprache: deutsch mit Leerzeichen (50 %), englisch ohne (50%)
+function pctTxt(n) { return n + (S.lang === 'en' ? '%' : ' %'); }
+
+// Text teilen: am Handy das Teilen-Menü, am Computer kopieren (Chrome am Mac kodiert den Text im Teilen-Menü doppelt)
+function shareText(text, msg) {
+  if (navigator.share && navigator.maxTouchPoints > 0) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
+  copyText(text, msg);
+}
+
 // Text kopieren und sichtbar bestätigen; Rückfall für Browser ohne Clipboard-API
-function copyText(text) {
-  const ok = function () { toast(T().share_copied); };
+function copyText(text, msg) {
+  const ok = function () { toast(msg || T().share_copied); };
   const old = function () {
     const ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';

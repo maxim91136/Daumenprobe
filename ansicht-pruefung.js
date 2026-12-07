@@ -64,9 +64,7 @@ function shareType() {
   const t = T(), ty = thumbType();
   if (ty.more) return;
   const d = t.types[ty.key];
-  const text = fill(t.type_share, { e: '', n: d[1], d: d[2] }).replace(/:\s+/, ': ') + '\n' + location.origin + location.pathname;
-  if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  copyText(text);
+  shareText(fill(t.type_share, { e: '', n: d[1], d: d[2] }).replace(/: +/, ': ') + '\n\n' + location.origin + location.pathname);
 }
 function dailyRow() {
   let row = '';
@@ -80,10 +78,8 @@ function shareDaily() {
   const t = T(), key = utcKey(), d = dailyTip(key);
   if (!d || !d.resolved) return;
   const hit = DP.isHit(d.tip, d.outcome), row = dailyRow();
-  const text = fill(t.share_head, { n: dailyNumber(key) }) + ' ' + (row.replace(/⬜/g, '').length > 2 ? row : hit ? '🟩' : '🟥') + '\n' + claimText(d.claim, S.lang) + '\n' +
-    fill(t.share_pts, { p: signed(d.pts) }) + '\n' + location.origin + location.pathname;
-  if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  copyText(text);
+  shareText(fill(t.share_head, { n: dailyNumber(key) }) + '\n' + (row.replace(/⬜/g, '').length > 2 ? row : hit ? '🟩' : '🟥') + '\n\n' + claimText(d.claim, S.lang) + '\n' +
+    fill(t.share_pts, { p: signed(d.pts) }) + '\n\n' + location.origin + location.pathname);
 }
 
 function badges(r, hit) {
@@ -112,15 +108,14 @@ function reportText(x) {
   return [t.rep_head + ': ' + (t['rep_' + x.k] || x.k),
     t.rep_l_q + ': ' + claimText(x.claim, S.lang),
     t.rep_l_m + ': ' + measuredText(x.claim, x.shown, S.lang),
-    r ? t.rep_l_tip + ': ' + (r.tip ? t.yes : t.no) + ', ' + r.conf + ' %' : '',
+    r ? t.rep_l_tip + ': ' + (r.tip ? t.yes : t.no) + ', ' + pctTxt(r.conf) : '',
     '', x.tpl + ' | ' + JSON.stringify(x.claim) + ' | ' + JSON.stringify(x.shown) + ' | ' + new Date(x.ts).toISOString()].filter(function (l, i) { return l || i === 4; }).join('\n');
 }
 function shareReport(id) {
   const t = T(), x = (S.reports || []).filter(function (y) { return y.id === id; })[0];
   if (!x) return;
   const text = reportText(x);
-  if (navigator.share) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(t.rep_copied); });
+  shareText(text, t.rep_copied);
 }
 function reportSend(x) { return '<button class="chip" data-act="report-share" data-v="' + esc(x.id) + '">' + esc(T().rep_send) + '</button>'; }
 function reportDone(x) { return '<p class="report done">' + esc(T().rep_thanks) + ' ' + reportSend(x) + '<small class="rep-hint">' + esc(T().rep_hint) + '</small></p>'; }
