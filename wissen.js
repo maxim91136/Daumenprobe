@@ -79,12 +79,16 @@ FACT_DEFS.forEach(function (d) {
   FACT_TXT.en.measure_msg[d.id] = 'According to Wikidata: “{X}” {a}' + u + ', “{Y}” {b}' + u + '.';
 });
 ['de', 'en'].forEach(function (lg) { ['claims', 'rules', 'measure_msg'].forEach(function (k) { Object.keys(FACTS).forEach(function (n) { I18N[lg][k][n] = FACT_TXT[lg][k][n]; }); }); });
+/* Ungefähre Geburtsjahre, nur für die Mindestlücke beim Bilden der Frage; gewertet wird immer der Live-Wert aus Wikidata */
+const PERSON_YEAR = { Albert_Einstein: 1879, Isaac_Newton: 1643, Leonardo_da_Vinci: 1452, Wolfgang_Amadeus_Mozart: 1756, Ludwig_van_Beethoven: 1770, Johann_Wolfgang_von_Goethe: 1749, Friedrich_Schiller: 1759, Johann_Sebastian_Bach: 1685, Marie_Curie: 1867, Mohandas_Karamchand_Gandhi: 1869, Napoleon_Bonaparte: 1769, Christoph_Kolumbus: 1451, Galileo_Galilei: 1564, Charles_Darwin: 1809, Nikola_Tesla: 1856, Thomas_Alva_Edison: 1847, Sigmund_Freud: 1856, Martin_Luther: 1483, Michelangelo: 1475, Rembrandt_van_Rijn: 1606, Vincent_van_Gogh: 1853, Pablo_Picasso: 1881, Walt_Disney: 1901, Charlie_Chaplin: 1889, Nelson_Mandela: 1918, Anne_Frank: 1929, Stephen_Hawking: 1942, Neil_Armstrong: 1930, Steve_Jobs: 1955, Elvis_Presley: 1935 };
 Object.keys(FACTS).forEach(function (n) {
   CAT_OF[n] = FACTS[n].cat || 'geografie';
   MAKERS[n] = function () {
     const g = FACTS[n].list.filter(function (t) { return !(S.badFacts && S.badFacts[n + ':' + t]); });
     const x = pick(g); let y = pick(g);
     while (y === x) y = pick(g);
+    /* Personen: mindestens 10 Jahre Abstand, damit streitige Geburtsjahre (Kalenderumstellung, unklare Quellen) nie die Wertung kippen */
+    if (n === 'fperson') for (let i = 0; i < 40 && Math.abs(PERSON_YEAR[x] - PERSON_YEAR[y]) < 10; i++) { y = pick(g); while (y === x) y = pick(g); }
     return { tpl: n, x: x, y: y };
   };
 });

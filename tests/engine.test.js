@@ -24,7 +24,7 @@ function load() {
   return ctx;
 }
 const ctx = load();
-const E = vm.runInContext('({ MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
+const E = vm.runInContext('({ PERSON_YEAR, MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
 
 test('Jeder Fragetyp liefert eine gültige Behauptung mit vollständigen Texten (de und en)', () => {
   Object.keys(E.MAKERS).forEach(function (tpl) {
@@ -79,4 +79,14 @@ test('Texte: de und en haben dieselben Fragetypen', () => {
   ['claims', 'rules', 'measure_msg'].forEach(function (k) {
     assert.deepEqual(Object.keys(E.I18N.de[k]).sort(), Object.keys(E.I18N.en[k]).sort(), k);
   });
+});
+
+test('Personenfragen: mindestens 10 Jahre Abstand, jede Person hat ein Jahr', () => {
+  {
+    E.FACTS.fperson.list.forEach(function (p) { assert.ok(E.PERSON_YEAR[p] > 1000, 'Jahr fehlt: ' + p); });
+  }
+  for (let i = 0; i < 3000; i++) {
+    const c = E.MAKERS.fperson();
+    assert.ok(Math.abs(E.PERSON_YEAR[c.x] - E.PERSON_YEAR[c.y]) >= 10, c.x + ' / ' + c.y);
+  }
 });
