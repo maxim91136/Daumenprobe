@@ -1,6 +1,6 @@
 # Daumenprobe
 
-Erst tippen, dann messen. Man bekommt eine Behauptung über die Wirklichkeit, tippt „stimmt" oder „stimmt nicht", sagt, wie sicher man ist, und danach wird live aus offenen Daten gemessen. Punkte gibt es nur als Spielpunkte, nie Geld.
+Erst tippen, dann messen. Du bekommst eine Behauptung über die Wirklichkeit, tippst „stimmt" oder „stimmt nicht", sagst, wie sicher du bist, und danach wird live aus offenen Daten gemessen. Punkte gibt es nur als Spielpunkte, nie Geld.
 
 Status: öffentlich und live unter https://daumenprobe.com, Testphase vor dem offiziellen Start. Der Quellcode in diesem Repo ist öffentlich. Statt des früheren God Mode gibt es für alle das „Freie Spiel“ (siehe unten).
 

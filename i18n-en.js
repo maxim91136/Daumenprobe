@@ -14,7 +14,7 @@
       'You get a claim.',
       'Guess: true (thumb up) or not true (thumb down).',
       'Say how sure you are: 50% is a guess, 100% is totally sure.',
-      'We measure it live. Right earns points, wrong costs points.',
+      'Then it is measured live. Right earns points, wrong costs points.',
       'Mis-tapped? Once per claim you can go back before measuring and answer again.',
       'No looking it up. Your gut counts here, not a search engine.'
     ],
@@ -64,7 +64,7 @@
     mode_auto: 'Auto', mode_light: 'Light', mode_dark: 'Dark', mode_label: 'Appearance',
     faq_btn: 'FAQ', faq_title: 'Frequently asked questions', faq_back: 'Back to the game',
     faq: [
-      ['What is this about?', 'You get a claim about the real world, guess “true” or “not true” and say how sure you are. Then we measure it live from open data.'],
+      ['What is this about?', 'You get a claim about the real world, guess “true” or “not true” and say how sure you are. Then it is measured live from open data.'],
       ['How do points work?', 'The surer you are, the more a hit earns, but the more a mistake costs.\n\nOn Hard a hit earns +5 (a guess) to +10 (totally sure). A mistake costs −5 to −30.\n\nThe full table is under “How it works”.'],
       ['Why does “totally sure” cost so much?', 'If you always say “totally sure” you should lose in the long run. Honest guessing wins. That is the game.'],
       ['I tapped the wrong thing.', 'Once per claim you can go back with “Change answer” before measuring and answer again.'],
