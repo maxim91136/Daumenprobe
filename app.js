@@ -121,6 +121,13 @@ document.addEventListener('click', function (e) {
   else if (act === 'share-status') { shareStatus(); }
   else if (act === 'share-type') { shareType(); }
   else if (act === 'share-duel') { shareDuel(ui.duelEnd); }
+  else if (act === 'duel-paste-open') { ui.pasteOpen = true; render(); const i = document.getElementById('invpaste'); if (i) i.focus(); }
+  else if (act === 'duel-paste-go') {
+    const i = document.getElementById('invpaste'), inv = i ? parseInvite(i.value) : null;
+    if (!inv) { toast(T().duel_paste_bad); return; }
+    ui.invite = inv; ui.pasteOpen = false; render();
+  }
+  else if (act === 'duel-copy-link') { copyText(location.href, T().duel_link_copied); }
   else if (act === 'duel-new' || act === 'duel-accept') {
     if (S.duelActive) { startDuelClaim(); return; }
     if (act === 'duel-accept' && !ui.invite) return;

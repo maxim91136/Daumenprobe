@@ -24,7 +24,7 @@ function load() {
   return ctx;
 }
 const ctx = load();
-const E = vm.runInContext('({ PERSON_YEAR, MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
+const E = vm.runInContext('({ parseInvite, PERSON_YEAR, MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
 
 test('Jeder Fragetyp liefert eine gültige Behauptung mit vollständigen Texten (de und en)', () => {
   Object.keys(E.MAKERS).forEach(function (tpl) {
@@ -89,4 +89,18 @@ test('Personenfragen: mindestens 10 Jahre Abstand, jede Person hat ein Jahr', ()
     const c = E.MAKERS.fperson();
     assert.ok(Math.abs(E.PERSON_YEAR[c.x] - E.PERSON_YEAR[c.y]) >= 10, c.x + ' / ' + c.y);
   }
+});
+
+test('Duell-Einladung wird aus Link, Linkteil und Fremdtext gelesen', () => {
+  const a = E.parseInvite('https://daumenprobe.com/#d=ab12cd&o=hmhhm&p=26');
+  assert.deepEqual(JSON.parse(JSON.stringify(a)), { seed: 'ab12cd', row: 'hmhhm', pts: 26 });
+  assert.equal(E.parseInvite('Daumenprobe-Duell 🟩🟥 https://x.de/#d=ZZ99yy').seed, 'zz99yy');
+  assert.equal(E.parseInvite('#d=ab12cd&o=hmhhm&p=-7').pts, -7);
+  assert.equal(E.parseInvite('kein Link hier'), null);
+  assert.equal(E.parseInvite(''), null);
+});
+
+test('ISS-Fragen (Münzwürfe) sind in keiner Stufe mehr im Spiel, die Maker bleiben für alte Spielstände', () => {
+  ['s', 'm', 'l'].forEach(function (k) { ['iss', 'isssun', 'isseast'].forEach(function (n) { assert.ok(E.POOLS[k].indexOf(n) < 0, n + ' in ' + k); }); });
+  assert.ok(E.MAKERS.iss && E.MAKERS.isssun && E.MAKERS.isseast);
 });

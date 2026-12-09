@@ -195,7 +195,9 @@
       'Man erzählt, dein Daumen ersetze den Wetterdienst.',
       'Der Orden hat dir nichts mehr beizubringen. Außer Demut.'
     ],
-    duel_new: 'Duell mit Freund', duel_sub: 'Gleiche 5 Behauptungen, ein Link, kein Konto. Fair bleiben: nicht nachschauen.', duel_level: 'Duelle laufen immer auf Schwer, damit beide gleich zählen.', duel_once: 'Ein Duell pro Tag.', duel_cont: 'Duell fortsetzen ({i}/5)',
+    duel_new: 'Duell mit Freund', duel_sub: 'Gleiche 5 Behauptungen, ein Link, kein Konto. Fair bleiben: nicht nachschauen.', duel_level: 'Duelle laufen immer auf Schwer, damit beide gleich zählen.',
+    duel_paste: 'Einladung einfügen', duel_paste_ph: 'Link hier einfügen', duel_paste_go: 'Los', duel_paste_bad: 'In dem Text steckt keine Duell-Einladung. Füge den ganzen Link ein.',
+    duel_app_hint: 'Du spielst die Daumenprobe als App auf dem Home-Bildschirm? Dann kopiere den Link und füge ihn dort unter „Duell“ ein, damit die Punkte in deinem Spielstand landen.', duel_copy_link: 'Link kopieren', duel_link_copied: 'Link kopiert. Öffne die App und tippe auf „Einladung einfügen“.', duel_once: 'Ein Duell pro Tag.', duel_cont: 'Duell fortsetzen ({i}/5)',
     duel_invite: 'Duell-Einladung', duel_friend: 'Freund: {row} · {p} Punkte', duel_accept: 'Annehmen', duel_next: 'Weiter ({i}/5)', duel_eval: 'Auswerten',
     duel_title: 'Duell', duel_you: 'Du', duel_them: 'Freund', duel_win: 'Gewonnen!', duel_lose: 'Verloren. Revanche?', duel_draw: 'Unentschieden.',
     duel_share_text: 'Daumenprobe-Duell\n{row} · {p} Punkte\n\nSchaffst du mehr? Gleiche 5 Behauptungen, hier entlang:', duel_waiting: 'Schick den Link. Dein Freund spielt dieselben 5 Behauptungen und sieht dein Ergebnis.', duel_show: 'Duell-Ergebnis',

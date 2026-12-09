@@ -237,9 +237,16 @@ function duelClaims(seed) { return claimsFromSeed('duell:' + seed, 5); }
 function duelRecs(seed) { return S.tips.filter(function (t) { return t.duel === seed; }).sort(function (a, b) { return a.ts - b.ts; }); }
 function duelToday() { return Object.keys(S.duels || {}).some(function (k) { return S.duels[k].day === utcKey(); }); }
 function rowEmoji(row) { return row.split('').map(function (c) { return c === 'h' ? '🟩' : '🟥'; }).join(''); }
-function readInvite() {
-  const m = /[#&]d=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?/i.exec(location.hash || '');
-  ui.invite = m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]) } : null;
+/* Einladung aus einem Link oder Linkteil lesen (…#d=seed&o=hhmhm&p=12); null, wenn keine drin steckt */
+function parseInvite(str) {
+  const m = /[#&]d=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?/i.exec(String(str || ''));
+  return m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]) } : null;
+}
+function readInvite() { ui.invite = parseInvite(location.hash); }
+/* Läuft die Seite als App auf dem Home-Bildschirm (eigener Speicher) oder im Browser? */
+function inAppMode() {
+  if (navigator.standalone === true) return true;
+  try { return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches); } catch (e) { return false; }
 }
 function startDuelClaim() {
   const a = S.duelActive;

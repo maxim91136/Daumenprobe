@@ -41,7 +41,16 @@ function duelCard() {
   }
   else if (last) inner = '<div><b>' + ico('swords') + ' ' + esc(t.duel_title) + '</b><small>' + rowDots(S.duels[last].row) + ' ' + signed(S.duels[last].pts) + '</small></div><button class="chip" data-act="duel-show" data-v="' + esc(last) + '">' + esc(t.duel_show) + '</button>';
   else inner = '<div><b>' + ico('swords') + ' ' + esc(t.duel_new) + '</b><small>' + esc(t.duel_sub) + '</small></div><button class="chip go" data-act="duel-new">' + esc(t.go) + '</button>';
-  return '<section class="daily duel">' + inner + '</section>';
+  /* Links öffnen auf dem iPhone immer im Browser, dessen Speicher von der App getrennt ist: Einladung deshalb auch einfügbar, im Browser mit Hinweis */
+  let extra = '';
+  if (!a && ui.invite && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)) {
+    if (!inAppMode() && navigator.maxTouchPoints > 0) extra = '<div class="duelx"><small>' + esc(t.duel_app_hint) + '</small> <button class="chip" data-act="duel-copy-link">' + esc(t.duel_copy_link) + '</button></div>';
+  } else if (!a && !last) {
+    extra = ui.pasteOpen
+      ? '<div class="duelx pasterow"><input id="invpaste" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(t.duel_paste_ph) + '"><button class="chip go" data-act="duel-paste-go">' + esc(t.duel_paste_go) + '</button></div>'
+      : '<div class="duelx"><button class="chip" data-act="duel-paste-open">' + esc(t.duel_paste) + '</button></div>';
+  }
+  return '<section class="daily duel">' + inner + extra + '</section>';
 }
 /* Daumen-Typ: Wie gut passt die Sicherheit zur Trefferquote? Ab 10 gemessenen Tipps. */
 function thumbType() {

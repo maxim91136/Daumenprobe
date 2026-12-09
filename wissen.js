@@ -100,6 +100,8 @@ MEAS_LIVE.forEach(function (n) { MEAS_LEVELS[n].split('').forEach(function (k) {
 if (Date.now() >= Date.UTC(2026, 11, 3)) FACT_LIVE.concat(MEAS_LIVE).forEach(function (n) { if (SHARED_POOL.indexOf(n) < 0) SHARED_POOL.push(n); });
 /* Sprachfragen (Wikipedia-Statistik) ebenfalls erst ab dem 05.12.2026 (UTC) in den gemeinsamen Pool */
 if (Date.now() >= Date.UTC(2026, 11, 5)) ['wikiusers', 'wikiedits', 'wikipages'].forEach(function (n) { if (SHARED_POOL.indexOf(n) < 0) SHARED_POOL.push(n); });
+/* ISS-Fragen (Breite, Länge, Tag oder Nacht) sind reine Münzwürfe ohne Wissen dahinter: raus aus allen Stufen (oben) und ab dem 10.12.2026 (UTC) auch aus Tagesfrage, Duell und Prüfung, damit die heutige Tagesfrage für alle gleich bleibt */
+if (Date.now() >= Date.UTC(2026, 11, 10)) ['iss', 'isssun', 'isseast'].forEach(function (n) { const i = SHARED_POOL.indexOf(n); if (i >= 0) SHARED_POOL.splice(i, 1); });
 const WD_API = 'https://www.wikidata.org/w/api.php?format=json&origin=*';
 /* Titel der deutschen Wikipedia -> Wikidata-Kennung (höchstens 50 Titel je Abruf) */
 function wdIds(titles) {

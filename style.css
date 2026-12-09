@@ -1122,3 +1122,9 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 .badge.up { background: rgba(8, 14, 28, .78); color: #fff; border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 4px 14px rgba(0, 0, 0, .28); }
 .badge.up .ic { color: #ffd24a; }
 .duel .duellv { display: block; margin-top: 4px; opacity: .85; }
+
+/* Duell-Karte: zweite Zeile für Einfügen und App-Hinweis */
+.daily.duel { flex-wrap: wrap; }
+.duel .duelx { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+.duel .duelx small { flex: 1 1 100%; line-height: 1.4; opacity: .9; }
+.duel .pasterow input { flex: 1 1 0; min-width: 0; padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 1rem; background: var(--seg); color: var(--fg); border: 1px solid var(--glass-line); }

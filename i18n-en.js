@@ -197,7 +197,9 @@
       'They say your thumb replaces the weather service.',
       'The Order has nothing left to teach you. Except humility.'
     ],
-    duel_new: 'Duel a friend', duel_sub: 'Same 5 claims, one link, no account. Play fair: no looking it up.', duel_level: 'Duels are always on Hard, so both players score the same way.', duel_once: 'One duel per day.', duel_cont: 'Continue duel ({i}/5)',
+    duel_new: 'Duel a friend', duel_sub: 'Same 5 claims, one link, no account. Play fair: no looking it up.', duel_level: 'Duels are always on Hard, so both players score the same way.',
+    duel_paste: 'Paste invitation', duel_paste_ph: 'Paste the link here', duel_paste_go: 'Go', duel_paste_bad: 'That text has no duel invitation in it. Paste the whole link.',
+    duel_app_hint: 'Do you play Daumenprobe as an app on your home screen? Then copy the link and paste it there under “Duel”, so the points land in your own progress.', duel_copy_link: 'Copy link', duel_link_copied: 'Link copied. Open the app and tap “Paste invitation”.', duel_once: 'One duel per day.', duel_cont: 'Continue duel ({i}/5)',
     duel_invite: 'Duel invitation', duel_friend: 'Friend: {row} · {p} points', duel_accept: 'Accept', duel_next: 'Next ({i}/5)', duel_eval: 'See result',
     duel_title: 'Duel', duel_you: 'You', duel_them: 'Friend', duel_win: 'You won!', duel_lose: 'You lost. Rematch?', duel_draw: 'A draw.',
     duel_share_text: 'Daumenprobe duel\n{row} · {p} points\n\nCan you beat it? Same 5 claims, right here:', duel_waiting: 'Send the link. Your friend plays the same 5 claims and sees your result.', duel_show: 'Duel result',
