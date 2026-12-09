@@ -1117,3 +1117,8 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 /* Mehrzeilige Texte: Zeilenumbrüche und Absätze aus den Sprachdateien anzeigen */
 .faq details p, footer details p, footer .credit, .story p, .scale + .small { white-space: pre-line; }
 .faq details p { line-height: 1.55; }
+
+/* Rang-Abzeichen: immer dunkle Fläche mit weißer Schrift, in jeder Farbwelt gut lesbar (Kontrast > 7:1) */
+.badge.up { background: rgba(8, 14, 28, .78); color: #fff; border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 4px 14px rgba(0, 0, 0, .28); }
+.badge.up .ic { color: #ffd24a; }
+.duel .duellv { display: block; margin-top: 4px; opacity: .85; }
