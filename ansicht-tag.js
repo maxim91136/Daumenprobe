@@ -224,9 +224,9 @@ function viewConf() {
     '<div class="minus"><span>' + esc(t.rules_cols[2]) + '</span><b id="pMiss">' + signed(s.miss) + '</b></div></div>' +
     '<p class="small' + (ui.practice ? ' practice' : '') + '" style="margin-top:10px">' + esc(ui.practice ? t.pr_conf : (lvl() === 'l' ? t.conf_hint_l : t.lv[lvl()] ? t.lv[lvl()].hint : t.conf_hint)) + '</p>' +
     '<div class="spacer"></div>';
-  if (ui.busy) h += '<p class="hint" id="measuring" style="margin-top:12px">' + esc(t.measuring) + '</p>';
+  if (ui.busy) h += '<p class="hint" id="measuring" style="margin-top:12px">' + esc(mlabel(ui.claim, 'measuring')) + '</p>';
   if (ui.error) h += '<div class="notice" style="margin-top:12px">' + esc(t.err) + '</div><button class="btn" data-act="retry">' + esc(t.retry) + '</button><p class="small reportrow">' + reportLink('reportlink') + '</p>';
-  else h += '<button class="btn" data-act="measure"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.measure) + '</button>';
+  else h += '<button class="btn" data-act="measure"' + (ui.busy ? ' disabled' : '') + '>' + esc(mlabel(ui.claim, 'measure')) + '</button>';
   if (!ui.busy && ui.backFor !== ui.claim) h += '<button class="btn ghost" data-act="back">← ' + esc(t.back) + '</button>';
   h += cancelBtn() + '</main>';
   return h;

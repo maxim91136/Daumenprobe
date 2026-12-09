@@ -10,6 +10,12 @@ function fetchJson(url) {
     return r.json();
   }).finally(function () { clearTimeout(timer); });
 }
+// Feste Wikidata-Werte (Höhen, Gründungsjahre, Geburtsjahre ...) ändern sich nicht: das ist Nachschlagen, nicht Messen
+function isLookup(claim) { return !!(claim && FACTS[claim.tpl]); }
+function mlabel(claim, key) {
+  const t = T();
+  return isLookup(claim) ? t['lookup_' + key] : t[key];
+}
 function getData(claim) {
   if (claim.tpl === 'iss' || claim.tpl === 'isssun' || claim.tpl === 'isseast') return fetchJson('https://api.wheretheiss.at/v1/satellites/25544');
   if (FACTS[claim.tpl]) return factData(claim);

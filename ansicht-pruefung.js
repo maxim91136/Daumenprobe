@@ -167,7 +167,7 @@ function viewResult() {
       '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
       '<p class="big-word">' + esc(hit ? t.hit : t.miss) + '</p>' +
       '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' <span class="freetag">' + esc(t.free_note) + '</span></p>' +
-      '<div class="measure"><b>' + esc(t.measured) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
+      '<div class="measure"><b>' + esc(mlabel(r.claim, 'measured')) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
       '<span class="small"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '</span></div>' +
       reportRow(r) + '<div class="spacer"></div>' +
       (canNext() ? '<button class="btn" data-act="start">' + esc(t.free_next) + '</button>' : '<p class="free-left">' + esc(t.free_empty) + '</p>') +
@@ -180,7 +180,7 @@ function viewResult() {
     '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' ' + esc((r.level === 's' || r.level === 'm') ? fill(t.you_tipped_w, { tip: r.tip ? t.yes : t.no, conf: confWord(r.conf, r.level).toLowerCase() }) : fill(t.you_tipped, { tip: r.tip ? t.yes : t.no, conf: r.conf })) + '</p>' +
     (r.free ? '<span class="badge up">' + ico('gift') + ' ' + esc(t.free_note) + '</span>' : '') +
     badges(r, hit) +
-    '<div class="measure"><b>' + esc(t.measured) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
+    '<div class="measure"><b>' + esc(mlabel(r.claim, 'measured')) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
     '<span class="small"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '</span></div>' +
     (coachFor(r) ? '<p class="coach">' + esc(coachFor(r)) + '</p>' : '') +
     reportRow(r) +

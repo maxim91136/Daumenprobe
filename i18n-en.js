@@ -48,6 +48,7 @@
     pts: '{n} points',
     rule: 'Measuring rule',
     measured: 'Measured',
+    lookup_measure: 'Look it up', lookup_measuring: 'Looking it up …', lookup_measured: 'Looked up',
     next: 'Next', home: 'Home',
     err: 'The measurement did not work right now, probably because the data source is briefly unreachable. Your guess only counts once it has been measured. Please try again in a moment.',
     retry: 'Measure again',

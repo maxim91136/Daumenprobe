@@ -48,6 +48,7 @@
     pts: '{n} Punkte',
     rule: 'Messregel',
     measured: 'Gemessen',
+    lookup_measure: 'Nachschlagen', lookup_measuring: 'Wird nachgeschlagen …', lookup_measured: 'Nachgeschlagen',
     next: 'Weiter', home: 'Zur Startseite',
     err: 'Die Messung hat gerade nicht geklappt, vermutlich ist die Datenquelle kurz nicht erreichbar. Dein Tipp wird erst gezählt, wenn gemessen wurde. Versuch es gleich nochmal.',
     retry: 'Nochmal messen',
