@@ -5,6 +5,7 @@
   X.I18N = X.I18N || {};
   X.I18N.de = {
     title: 'Die Daumenprobe',
+    app_title: 'Als App auf den Startbildschirm', app_text: 'iPhone (Safari): Teilen-Symbol, dann „Zum Home-Bildschirm“.\nAndroid (Chrome): Menü mit den drei Punkten, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.\nWichtig auf dem iPhone: Die App hat einen eigenen Speicher und startet mit leerem Spielstand. Sichere deinen Stand vorher unter „Sichern und laden“.', school: 'Für den Unterricht',
     neu_title: 'Was ist neu',
     neu_feed: 'Feed abonnieren (Atom)',
     tagline: 'Erst tippen, dann messen.',

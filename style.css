@@ -1136,3 +1136,5 @@ footer .neu ul { list-style: none; margin: 0 0 8px; padding: 0; }
 footer .neu li { margin: 0 0 8px; }
 footer .neu time { opacity: .75; font-variant-numeric: tabular-nums; margin-right: 4px; }
 footer .neu p { margin: 0; }
+
+.dayc-app > p { margin: 0 0 12px; white-space: pre-line; }

@@ -13,6 +13,7 @@
 ## Seiten und Dateien
 
 - [Startseite und Spiel](https://daumenprobe.com/): deutsch und englisch, FAQ mit häufigen Fragen oben rechts
+- [Daumenprobe im Unterricht](https://daumenprobe.com/unterricht.html): Ideen für Lehrkräfte (englisch: https://daumenprobe.com/classroom.html)
 - [Was ist neu (Atom-Feed)](https://daumenprobe.com/feed.xml): Änderungen an der Seite, ein Satz je Eintrag
 - [Quellcode und README](https://github.com/maxim91136/Daumenprobe): öffentlich, mit den genauen Regeln und Quellen
 - [Impressum](https://dreierlabs.com/impressum.html)

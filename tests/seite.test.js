@@ -50,3 +50,19 @@ test('llms.txt: Titel, Zusammenfassung, nur öffentliche Adressen', () => {
   assert.match(t, /\n> /);
   (t.match(/https?:\/\/[^\s)]+/g) || []).forEach((u) => assert.match(u, /^https:\/\/(daumenprobe\.com|dreierlabs\.com|github\.com\/maxim91136\/Daumenprobe)/, u));
 });
+
+test('Unterrichtsseiten: beide Sprachen, verlinkt, in der Sitemap, ohne Skripte', () => {
+  ['unterricht.html', 'classroom.html'].forEach((f) => {
+    const h = read(f);
+    assert.ok(!/<script/i.test(h), f);
+    assert.ok(h.includes('href="unterricht.css"'));
+    assert.ok(h.includes('<link rel="canonical" href="https://daumenprobe.com/' + f + '">'));
+    assert.ok(read('sitemap.xml').includes('https://daumenprobe.com/' + f));
+  });
+  assert.ok(read('selbsttest.js').includes('unterricht.html') && read('selbsttest.js').includes('classroom.html'));
+});
+
+test('i18n: App-Hinweis und Unterrichtslink in beiden Sprachen', () => {
+  ['i18n-de.js', 'i18n-en.js'].forEach((f) => ['app_title', 'app_text', 'school'].forEach((k) => assert.ok(read(f).includes(k + ':'), f + ' ' + k)));
+  assert.ok(read('ansicht-tag.js').includes('inAppMode() ? \'\''));
+});

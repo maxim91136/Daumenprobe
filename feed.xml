@@ -3,10 +3,24 @@
   <title>Daumenprobe: Was ist neu</title>
   <subtitle>Änderungen an daumenprobe.com, ein Satz je Eintrag.</subtitle>
   <id>tag:daumenprobe.com,2026:neu</id>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://daumenprobe.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://daumenprobe.com/"/>
   <author><name>Daumenprobe</name></author>
+  <entry>
+    <title>Daumenprobe im Unterricht</title>
+    <id>tag:daumenprobe.com,2026-12-10:2026-12-10-unterricht</id>
+    <link rel="alternate" type="text/html" href="https://daumenprobe.com/"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Neue Seite für Lehrkräfte mit drei Ideen für den Einsatz in der Klasse, ohne Konto und ohne Tracking.</summary>
+  </entry>
+  <entry>
+    <title>Hinweis zur App-Installation</title>
+    <id>tag:daumenprobe.com,2026-12-10:2026-12-10-app-hinweis</id>
+    <link rel="alternate" type="text/html" href="https://daumenprobe.com/"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Nach den zehn Behauptungen des Tages steht eine Anleitung, wie die Daumenprobe als App auf den Startbildschirm kommt.</summary>
+  </entry>
   <entry>
     <title>Duell: Einladung einfügen</title>
     <id>tag:daumenprobe.com,2026-12-09:2026-12-09-duell-einfuegen</id>

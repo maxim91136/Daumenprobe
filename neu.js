@@ -4,6 +4,12 @@
 (function () {
   'use strict';
   const NEU = [
+    { id: '2026-12-10-unterricht', date: '2026-12-10',
+      de: { titel: 'Daumenprobe im Unterricht', satz: 'Neue Seite für Lehrkräfte mit drei Ideen für den Einsatz in der Klasse, ohne Konto und ohne Tracking.' },
+      en: { titel: 'Daumenprobe in the classroom', satz: 'New page for teachers with three ideas for using the game in class, without an account and without tracking.' } },
+    { id: '2026-12-10-app-hinweis', date: '2026-12-10',
+      de: { titel: 'Hinweis zur App-Installation', satz: 'Nach den zehn Behauptungen des Tages steht eine Anleitung, wie die Daumenprobe als App auf den Startbildschirm kommt.' },
+      en: { titel: 'Note on installing the app', satz: 'After the day’s ten claims there is a short guide to adding Daumenprobe to your home screen as an app.' } },
     { id: '2026-12-09-duell-einfuegen', date: '2026-12-09',
       de: { titel: 'Duell: Einladung einfügen', satz: 'Wer die App auf dem Home-Bildschirm nutzt, kann Duell-Einladungen jetzt einfügen; im Browser gibt es „Link kopieren“.' },
       en: { titel: 'Duel: paste an invitation', satz: 'If you use the app from your home screen, you can now paste duel invitations; in the browser there is “Copy link”.' } },
