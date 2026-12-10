@@ -1,6 +1,6 @@
 # KRYPTO.md – Krypto-Inventar Daumenprobe.com
 
-Stand: 10.12.2026. Brief #129 (DL 00). Nichts Geheimes enthalten: keine Schlüssel, keine Konto-IDs.
+Stand: 10.12.2026. Nichts Geheimes enthalten: keine Schlüssel, keine Konto-IDs.
 
 Daumenprobe.com hat **keine eigene Kryptografie**: keine Signaturen, keine Tokens, keine Verschlüsselung, keine Schlüssel oder Secrets im Repo, kein Konto und kein Login der Besucher. Die Seite besteht aus statischen Dateien; was sie sich merkt, bleibt im Browser.
 
@@ -18,4 +18,3 @@ Nicht vorhanden: WebCrypto (`crypto.subtle`), JWT/OIDC, Passwörter, Cookies mit
 
 Gegenprobe: `grep -nE "crypto|subtle|md5|sha-?1|sha-?256|jwt" *.js` am 10.12.2026 ohne Treffer auf Kryptografie.
 
-– DL 13
