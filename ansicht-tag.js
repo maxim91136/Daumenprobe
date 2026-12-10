@@ -32,7 +32,8 @@ function dayCard() {
     '<div class="dayc-row" aria-hidden="true">' + list.map(function (x) { return '<i class="' + (!x.resolved ? 'open' : DP.isHit(x.tip, x.outcome) ? 'hit' : 'miss') + '"></i>'; }).join('') + '</div>' +
     (done.length ? '<p class="dayc-stat">' + esc(fill(t.day_stat, { c: avg, h: rate })) + (lesson ? ' ' + esc(lesson) : '') + '</p>' : '') +
     '<button class="btn" data-act="share-day">' + esc(t.day_share) + '</button>' +
-    '<p class="dayc-next">' + ico('clock') + ' <span id="daycd">' + esc(countdownText()) + '</span>' + (open ? '<br>' + esc(fill(open === 1 ? t.day_open1 : t.day_open, { n: open })) : '') + '</p>';
+    '<p class="dayc-next">' + ico('clock') + ' <span id="daycd">' + esc(countdownText()) + '</span>' + (open ? '<br>' + esc(fill(open === 1 ? t.day_open1 : t.day_open, { n: open })) : '') + '</p>' +
+    (inAppMode() ? '' : '<details class="dayc-rev dayc-app"><summary>' + esc(t.app_title) + '</summary><p class="small">' + esc(t.app_text) + '</p></details>');
   if (list.length) {
     h += '<details class="dayc-rev"><summary>' + esc(t.day_review) + '</summary>';
     list.forEach(function (x) {
