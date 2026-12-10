@@ -16,6 +16,6 @@ Nicht vorhanden: WebCrypto (`crypto.subtle`), JWT/OIDC, Passwörter, Cookies mit
 
 **Zusammenfassung:** 5 Stellen. Nicht quantenfest, aber ohne eigenen Handlungsbedarf, weil nur Transport über Anbieter (TLS): 3. Ohne Sicherheitszweck: 2. Sofort zu beheben: nichts.
 
-Gegenprobe: `grep -nE "crypto|subtle|sha|md5|jwt" *.js` am 10.12.2026 ohne Treffer auf Kryptografie.
+Gegenprobe: `grep -nE "crypto|subtle|md5|sha-?1|sha-?256|jwt" *.js` am 10.12.2026 ohne Treffer auf Kryptografie.
 
 – DL 13
