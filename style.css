@@ -1138,3 +1138,4 @@ footer .neu time { opacity: .75; font-variant-numeric: tabular-nums; margin-righ
 footer .neu p { margin: 0; }
 
 .dayc-app > p { margin: 0 0 12px; white-space: pre-line; }
+.lead-home { font-size: .9rem; line-height: 1.45; color: var(--fg2); margin: 4px 0 10px; max-width: 46ch; }
