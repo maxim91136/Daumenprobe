@@ -1,0 +1,22 @@
+# Daumenprobe
+
+> Daumenprobe (https://daumenprobe.com) ist ein kostenloses Browserspiel: Man bekommt eine Behauptung über die Wirklichkeit, tippt „stimmt“ oder „stimmt nicht“, sagt, wie sicher man ist, und danach wird live aus offenen Daten gemessen. Es gibt nur Spielpunkte, nie Geld. Kein Konto, keine Cookies, kein Tracking; der Spielstand liegt nur im Browser. Deutsch und Englisch. Stand dieser Datei: 10.12.2026.
+
+## Kurz erklärt
+
+- Eine statische Seite ohne Server und ohne Anmeldung, installierbar als App (PWA).
+- Aufbau einer Runde: Behauptung, Tipp, Sicherheit in Stufen (50 bis 100 Prozent), Messung, Punkte. Wer ehrlich einschätzt, steht auf Dauer am besten da.
+- Zehn Behauptungen pro Tag, dazu Tagesfrage, Duell per Link (das Ergebnis steckt im Link und geht an keinen Server) und Aufstiegsprüfung.
+- Die Fragen werden aus Vorlagen frisch gebaut; Themen unter anderem Wetter, Erdbeben, Weltraum, Wikipedia-Aufrufzahlen, Geschichte, Sport, Geografie.
+- Datenquellen laut README: Open-Meteo, USGS, NOAA SWPC, Wikimedia und Wikidata, wheretheiss.at. Ein Teil der Messungen ist noch nicht live bestätigt; das steht im README.
+
+## Seiten und Dateien
+
+- [Startseite und Spiel](https://daumenprobe.com/): deutsch und englisch, FAQ mit häufigen Fragen oben rechts
+- [Was ist neu (Atom-Feed)](https://daumenprobe.com/feed.xml): Änderungen an der Seite, ein Satz je Eintrag
+- [Quellcode und README](https://github.com/maxim91136/Daumenprobe): öffentlich, mit den genauen Regeln und Quellen
+- [Impressum](https://dreierlabs.com/impressum.html)
+
+## Betreiber
+
+Ein Projekt von Dreier Labs (https://dreierlabs.com/).

@@ -5,6 +5,8 @@
   X.I18N = X.I18N || {};
   X.I18N.de = {
     title: 'Die Daumenprobe',
+    neu_title: 'Was ist neu',
+    neu_feed: 'Feed abonnieren (Atom)',
     tagline: 'Erst tippen, dann messen.',
     swipe_hint: 'Wische oder tippe',
     measure: 'Messen',

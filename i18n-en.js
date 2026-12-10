@@ -5,6 +5,8 @@
   X.I18N = X.I18N || {};
   X.I18N.en = {
     title: 'Daumenprobe',
+    neu_title: 'What’s new',
+    neu_feed: 'Subscribe to the feed (Atom)',
     tagline: 'Guess first, then measure.',
     swipe_hint: 'Swipe or tap',
     measure: 'Measure',
