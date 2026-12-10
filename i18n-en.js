@@ -9,6 +9,7 @@
     neu_title: 'What’s new',
     neu_feed: 'Subscribe to the feed (Atom)',
     tagline: 'Guess first, then measure.',
+    lead_home: 'How often is a gut feeling right when it feels certain? Tap, state your confidence, then measure it live. This trains the difference between feeling and hit rate.',
     swipe_hint: 'Swipe or tap',
     measure: 'Measure',
     pts_unit: 'points',

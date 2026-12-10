@@ -82,7 +82,7 @@ function viewHome() {
   const left = dailyLimit() - todayCount();
   const open = S.tips.filter(function (x) { return !x.resolved; });
   const today = DP.dayKey();
-  let h = header() + betaNote();
+  let h = header() + betaNote() + '<p class="lead-home">' + esc(t.lead_home) + '</p>';
 
   const lastExport = S.lastExport ? Date.now() - S.lastExport : Infinity;
   if (S.tips.length >= 3 && lastExport > 7 * 86400000) h += '<button class="notice" data-act="export-file">' + ico('save') + ' ' + esc(t.remind) + '</button>';

@@ -9,6 +9,7 @@
     neu_title: 'Was ist neu',
     neu_feed: 'Feed abonnieren (Atom)',
     tagline: 'Erst tippen, dann messen.',
+    lead_home: 'Wie oft liegt das Bauchgefühl richtig, wenn es sich sicher anfühlt? Tippen, Sicherheit angeben, live nachmessen. Das trainiert den Unterschied zwischen Gefühl und Trefferquote.',
     swipe_hint: 'Wische oder tippe',
     measure: 'Messen',
     pts_unit: 'Punkte',
