@@ -39,7 +39,8 @@ test('index.html: JSON-LD ist gültig, Feed und Vorschaukarte verlinkt, neu.js g
   assert.equal(ld.url, 'https://daumenprobe.com/');
   assert.ok(h.includes('rel="alternate" type="application/atom+xml"'));
   assert.ok(h.includes('<script src="neu.js"></script>'));
-  ['og:image', 'og:image:alt', 'twitter:card', 'twitter:image', 'twitter:title', 'twitter:description'].forEach((k) => assert.ok(h.includes('"' + k + '"'), k));
+  ['og:image', 'og:image:alt'].forEach((k) => assert.ok(h.includes('"' + k + '"'), k));
+  assert.ok(!h.includes('twitter:'), 'kein X-Tag');
   assert.ok(fs.existsSync(path.join(root, 'og.jpg')));
   assert.ok(read('sw.js').includes("'neu.js'"));
 });
