@@ -5,7 +5,7 @@
   X.I18N = X.I18N || {};
   X.I18N.en = {
     title: 'Daumenprobe',
-    app_title: 'Add it as an app', app_text: 'iPhone (Safari): tap the share icon, then “Add to Home Screen”.\nAndroid (Chrome): open the three-dot menu, then “Install app” or “Add to Home screen”.\nImportant on iPhone: the app has its own storage and starts with an empty record. Save your progress first under “Save and load”.', school: 'For the classroom',
+    app_title: 'Add it as an app', app_text: 'iPhone (Safari): tap the share icon, then “Add to Home Screen”.\nAndroid (Chrome): open the three-dot menu, then “Install app” or “Add to Home screen”.\nImportant on iPhone: the app has its own storage and starts with an empty record. Save your progress first under “Save and load”.', school: 'For the classroom', school_card_t: 'For teachers and the classroom', school_card_p: 'Fifteen minutes of Daumenprobe in class: ideas, flow and notes, without an account and without tracking.',
     neu_title: 'What’s new',
     neu_feed: 'Subscribe to the feed (Atom)',
     tagline: 'Guess first, then measure.',
