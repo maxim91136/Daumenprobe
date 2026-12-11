@@ -1139,3 +1139,10 @@ footer .neu p { margin: 0; }
 
 .dayc-app > p { margin: 0 0 12px; white-space: pre-line; }
 .lead-home { font-size: .9rem; line-height: 1.45; color: var(--fg2); margin: 4px 0 10px; max-width: 46ch; }
+
+/* Hinweis für Lehrkräfte auf der Startseite */
+.schoolcard { display: block; margin: 16px 0; padding: 14px 16px; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-line); color: var(--fg); text-decoration: none; }
+.schoolcard b { display: block; font-weight: 650; }
+.schoolcard b::after { content: " →"; }
+.schoolcard span { display: block; margin-top: 4px; color: var(--fg2); font-size: .9rem; }
+.schoolcard:hover, .schoolcard:focus-visible { border-color: var(--ap); }
