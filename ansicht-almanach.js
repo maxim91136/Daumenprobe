@@ -1,3 +1,4 @@
+/* global S, T, esc, fetchJson, fill, hashStr, ico, langs, mulberry, render, save, ui, utcKey */
 /* Daumenprobe – Ansichten: Almanach. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

@@ -1,3 +1,4 @@
+/* global FACTS, S, WIKI_LANGS, hashStr */
 /* Daumenprobe – Fragen: Vorlagen, Themenfamilien, Auswahl mit Abwechslung. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

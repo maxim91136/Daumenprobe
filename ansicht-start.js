@@ -1,3 +1,4 @@
+/* global ALM_N, CITIES, DAILY_LIMIT, DP, S, T, almS, esc, fill, pctTxt, resolvedTips, todayCount, ui */
 /* Daumenprobe – Ansichten: Startseite, Abzeichen, Frage und Ergebnis. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

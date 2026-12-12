@@ -1,3 +1,4 @@
+/* global CITIES, DP, FACTS, MAKERS, S, SEA, T, THEME_HEX, WIKI_ALL, activeSkin, celebrate, claimText, countUp, esc, fetchJson, fill, freeLeft, measure, measuredText, reportLink, submitInstant, themeFor, ui, viewAlm, viewConf, viewDuelEnd, viewExamEnd, viewFaq, viewHome, viewLater, viewResult, viewTip, wdIds, wdValue */
 /* Daumenprobe – Selbsttest (#selftest). Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

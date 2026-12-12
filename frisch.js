@@ -1,3 +1,4 @@
+/* global S */
 /* Daumenprobe: Aktualisieren in der Home-Bildschirm-App.
    1) Beim Zurückholen der App nach mindestens 30 s leise nach einer neuen Fassung sehen.
    2) Im Standalone-Modus: ganz oben nach unten ziehen lädt neu.
