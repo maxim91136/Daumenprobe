@@ -1,3 +1,4 @@
+/* global DP, S, STEPS, T, almAnswer, almDone, almOpen, blank, chooseTip, claimText, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, duelToday, esc, fill, firstRun, freeLeft, freeUsed, isLater, lvl, newClaim, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, save, shareDaily, shareDay, shareDuel, shareReport, shareStatus, shareType, signed, skinOk, sliderPos, stFacts, stReport, stRun, stWiki, stakeFor, startDuelClaim, startExamClaim, steps, submitInstant, submitLater, todayCount, ui, utcKey, validClaim */
 /* Daumenprobe – Daumenprobe: Sichern und Laden, Bedienung (Klicks, Wischen), Start. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

@@ -1,3 +1,4 @@
+/* global DP, FACTS, S, SEA, T, WIKISTAT, WIKI_TPL, cityById, factData, save, wikiDay */
 /* Daumenprobe – Messung: Abruf der Live-Daten und Auswertung. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

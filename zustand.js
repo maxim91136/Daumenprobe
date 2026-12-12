@@ -1,3 +1,4 @@
+/* global DAILY_LIMIT, DP, I18N, STORAGE_ID, measure, render */
 /* Daumenprobe – Spielstand (Speicher) und Spielablauf. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

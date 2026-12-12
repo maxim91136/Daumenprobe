@@ -1,3 +1,4 @@
+/* global BADGE_DEFS, DP, S, T, bIcon, canNext, claimText, claimsFromSeed, comboCount, confWord, creature, dailyNumber, dailyTip, duelRecs, esc, fill, ico, inAppMode, measuredText, mlabel, newBadges, pctTxt, rankFor, render, resolvedTips, rowDots, rowEmoji, ruleText, save, shareText, signed, streakDays, topbar, ui, utcKey */
 /* Daumenprobe – Ansichten: Aufstiegsprüfung, Daumen-Typ, Lernhilfe. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

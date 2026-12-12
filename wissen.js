@@ -1,3 +1,4 @@
+/* global CAT_OF, DP, HARD, I18N, MAKERS, POOLS, S, SEA, SHARED_POOL, WIKISTAT, WIKI_THEMES, WIKI_TPL, balanced, cityById, fetchJson, pick, save, wikiGroupOf */
 /* Daumenprobe – Schätzfragen aus Wikidata, Wikipedia-Vergleiche und Ziehen einer neuen Behauptung. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
