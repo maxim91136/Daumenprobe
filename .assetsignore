@@ -1,3 +1,3 @@
-# Nicht ausliefern: die App-Quellen (Xcode- und Android-Projekt, Werkzeuge) gehören nicht auf daumenprobe.com.
+# Nicht ausliefern (Altlast aus der Zeit, als die App-Quellen hier lagen; schadet nicht).
 app
 node_modules

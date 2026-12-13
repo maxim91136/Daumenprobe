@@ -147,6 +147,10 @@ Vier Typen vergleichen zwei Sprachausgaben der Wikipedia nach ihrer eigenen Stat
 - Die Testphase (Beta) ist seit 13.12.2026 beendet; Beta-Schild und Beta-Hinweis sind entfernt.
 - Quelle ausgefallen: freundlicher Hinweis mit „Nochmal messen“; Quelle langsam: nach 4 Sekunden Hinweis „antwortet langsam“ (Abbruch nach 10 s); Quelle liefert Unsinn (zum Beispiel 9999 Grad): `DP.plausible` in `logic.js` zählt das als Ausfall, nicht als Ergebnis.
 
+## App
+
+Die Daumenprobe gibt es auch als App für iPhone, iPad und Android. Die App-Hülle liegt in einem eigenen, privaten Repo und bindet dieses Repo als Untermodul ein; das Spiel selbst bleibt hier.
+
 ## Lizenz
 
 Programme unter MIT ([`LICENSE`](LICENSE)), Texte unter CC BY 4.0, Bilder und Siegel mit allen Rechten vorbehalten, Daten fremder Quellen nach deren Bedingungen. Einzelheiten in [`LIZENZ.md`](LIZENZ.md).
