@@ -16,3 +16,6 @@ html.ist-app:not([data-schrift="0"]) .top .brand .mark { max-width: 100%; }
 /* Startseite am Handy (Raster): Knöpfe in Zeile 2 rechts, Unterzeile darunter über die volle Breite */
 html.ist-app:not([data-schrift="0"]) .top:has(.brand) .langs { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
 html.ist-app:not([data-schrift="0"]) .top:has(.brand) .tagline { grid-column: 1 / -1; grid-row: 3; }
+/* Große Schrift: Farbwelt-Zeile darf umbrechen, damit „Farbwelt“ nicht abgeschnitten wird */
+html.ist-app:not([data-schrift="0"]) .setstrip .skins { flex-wrap: wrap; row-gap: 6px; }
+html.ist-app:not([data-schrift="0"]) .setstrip .skins span { flex: 1 1 100%; overflow: visible; }
