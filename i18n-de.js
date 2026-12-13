@@ -81,7 +81,7 @@
       ['Was passiert mit meinen Daten?', 'Alles bleibt in deinem Browser. Kein Konto, kein Tracking.\n\nUnter „Sichern und laden“ speicherst du deinen Stand als Datei oder Code und holst ihn später zurück.'],
       ['Eine Frage ist unklar oder die Messung stimmt nicht.', 'Unter dem Ergebnis gibt es „Unklar“, „Langweilig“ und „Messung komisch“.\n\nDanach schickst du die Meldung mit „Meldung senden“ ab, zum Beispiel per WhatsApp. So hilfst du, das Spiel besser zu machen.'],
       ['Kann ich es als App installieren?', 'Ja. Im Browser „Zum Home-Bildschirm“ wählen. Dann startet es wie eine App.'],
-      ['Was heißt Beta?', 'Das Spiel ist noch nicht fertig. Regeln, Punkte und Fragen können sich ändern, und es kann Fehler geben.\n\nKommt dir eine Frage komisch vor, melde sie mit dem Knopf unter dem Ergebnis. Für alles andere gibt es oben „Problem melden“.'],
+      ['Was, wenn etwas nicht stimmt?', 'Kommt dir eine Frage komisch vor, melde sie mit dem Knopf unter dem Ergebnis. Für alles andere gibt es unten „Problem melden“.'],
       ['Dürfen Kinder mitspielen?', 'Ja. Es gibt nur Spielpunkte, nie Geld. Kein Konto, keine Altersabfrage, nichts Heikles.']
     ],
     peak_short: 'Höchststand {n}', free_note: 'Erste Niete des Tages: gratis', coach_over: 'Bei den letzten {n} Tipps mit mindestens 75 % Sicherheit lagst du {k}-mal daneben. Probier 60 bis 70 %: Da kostet ein Irrtum viel weniger.', coach_easy: 'Oder wechsle auf Leicht, dort kostet Daneben nichts.',
@@ -100,7 +100,6 @@
     remind: 'Zeit für ein Backup. Tippen zum Sichern →',
     lang: 'Sprache',
     first_example: 'Beispiel: „In Berlin sind es gerade mehr als 5 °C.“ Stimmt das? Du tippst, sagst, wie sicher du bist, und die App misst live nach.',
-    beta_note: 'Offene Beta: testen, spielen, Fehler melden. Es kann sich jederzeit etwas ändern.',
     report_btn: 'Problem melden',
     report_subject: 'Daumenprobe: Problem melden',
     report_intro: 'Hallo,\n\nich möchte etwas melden. Was ist passiert? (Bitte hier kurz beschreiben)\n\n\n\n– Angaben für die Fehlersuche, gern stehen lassen –',
@@ -108,7 +107,7 @@
     slow: 'Die Datenquelle antwortet gerade langsam. Einen Moment noch …',
     made_by: 'Ein Spiel von', imprint: 'Impressum', privacy: 'Datenschutz',
     privacy_text: 'Daumenprobe speichert Tipps und Punkte nur in deinem Browser (localStorage). Kein Konto, kein Tracking, keine Cookies.\n\nZum Messen ruft dein Browser diese Dienste ab:\nOpen-Meteo.com (Wetter, Luft, Meer)\nearthquake.usgs.gov (Erdbeben)\nservices.swpc.noaa.gov (Polarlicht, Sonnenwind)\nwheretheiss.at (ISS)\nwikimedia.org, wikipedia.org, wikidata.org (Wikipedia-Zahlen, Wissensfragen)\nDiese Dienste sehen dabei deine IP-Adresse. Dein Standort wird nicht abgefragt, die Orte sind fest vorgegeben.\n\n„Problem melden“ öffnet nur dein Mailprogramm mit einer vorbereiteten Nachricht (Seite, Sprache, Gerät, grober Spielstand). Gesendet wird erst, wenn du selbst absendest.\n\nHosting: Cloudflare.',
-    data_credit: 'Beta: Das Spiel ist noch in Entwicklung. Regeln, Punkte und Fragen können sich jederzeit ändern. Nur Spielpunkte, nie Geld.\n\nDaten: Open-Meteo.com (CC BY 4.0) · USGS · NOAA SWPC · wheretheiss.at · Wikimedia · Wikidata (CC0)',
+    data_credit: 'Nur Spielpunkte, nie Geld.\n\nDaten: Open-Meteo.com (CC BY 4.0) · USGS · NOAA SWPC · wheretheiss.at · Wikimedia · Wikidata (CC0)',
     iss_vis: { daylight: 'im Sonnenlicht', visible: 'im Sonnenlicht und vom Boden aus zu sehen', eclipsed: 'im Erdschatten' },
     measure_msg: {
       quake: 'Der USGS meldet {v} Beben ab Stärke 4,5 in den letzten 24 Stunden.',

@@ -81,7 +81,7 @@
       ['What happens to my data?', 'Everything stays in your browser. No account, no tracking.\n\nUnder “Save and load” you store your progress as a file or code and bring it back later.'],
       ['A claim is unclear or the measurement is wrong.', 'Under the result there are “Unclear”, “Boring” and “Odd measurement”.\n\nThen send the report with “Send report”, for example via WhatsApp. That helps make the game better.'],
       ['Can I install it as an app?', 'Yes. Choose “Add to Home Screen” in your browser. Then it starts like an app.'],
-      ['What does Beta mean?', 'The game is not finished yet. Rules, points and claims can change, and there may be bugs.\n\nIf a claim looks odd, report it with the button under the result. For anything else, use “Report a problem” at the top.'],
+      ['What if something is wrong?', 'If a claim looks odd, report it with the button under the result. For anything else, use “Report a problem” at the bottom.'],
       ['Can children play?', 'Yes. There are only play points, never money. No account, no age check, nothing sensitive.']
     ],
     peak_short: 'peak {n}', free_note: 'First miss of the day: free', coach_over: 'In your last {n} guesses with at least 75% sureness you missed {k} times. Try 60 to 70%: a mistake costs far less there.', coach_easy: 'Or switch to Easy, where a miss costs nothing.',
@@ -100,7 +100,6 @@
     remind: 'Time for a backup. Tap to save →',
     lang: 'Language',
     first_example: 'Example: “It is warmer than 5 °C in Berlin right now.” True or not? You guess, say how sure you are, and the app measures live.',
-    beta_note: 'Open beta: try it, play it, report bugs. Things may change at any time.',
     report_btn: 'Report a problem',
     report_subject: 'Daumenprobe: report a problem',
     report_intro: 'Hello,\n\nI would like to report something. What happened? (Please describe briefly here)\n\n\n\n– Details for troubleshooting, feel free to leave them –',
@@ -108,7 +107,7 @@
     slow: 'The data source is slow right now. One moment …',
     made_by: 'A game by', imprint: 'Legal notice', privacy: 'Privacy',
     privacy_text: 'Daumenprobe stores guesses and points only in your browser (localStorage). No account, no tracking, no cookies.\n\nTo measure, your browser calls these services:\nOpen-Meteo.com (weather, air, sea)\nearthquake.usgs.gov (earthquakes)\nservices.swpc.noaa.gov (aurora, solar wind)\nwheretheiss.at (ISS)\nwikimedia.org, wikipedia.org, wikidata.org (Wikipedia numbers, knowledge claims)\nThese services see your IP address. Your location is not requested, the places are fixed.\n\n“Report a problem” only opens your mail app with a prepared message (page, language, device, rough game status). Nothing is sent until you send it yourself.\n\nHosting: Cloudflare.',
-    data_credit: 'Beta: the game is still in development. Rules, points and claims can change at any time. Play points only, never money.\n\nData: Open-Meteo.com (CC BY 4.0) · USGS · NOAA SWPC · wheretheiss.at · Wikimedia · Wikidata (CC0)',
+    data_credit: 'Play points only, never money.\n\nData: Open-Meteo.com (CC BY 4.0) · USGS · NOAA SWPC · wheretheiss.at · Wikimedia · Wikidata (CC0)',
     iss_vis: { daylight: 'in sunlight', visible: 'in sunlight and visible from the ground', eclipsed: 'in Earth’s shadow' },
     measure_msg: {
       quake: 'The USGS reports {v} quakes of magnitude 4.5+ in the last 24 hours.',

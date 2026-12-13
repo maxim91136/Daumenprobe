@@ -284,7 +284,7 @@ function weekPts() {
   S.tips.forEach(function (x) { if (!x.resolved || typeof x.pts !== 'number' || x.exam) return; if (x.ts >= a) { now += x.pts; n++; } else if (x.ts >= p) prev += x.pts; });
   return { now: now, prev: prev, n: n };
 }
-function header() { return '<header class="top"><div><div class="brand">' + THUMB + '<h1 class="mark">' + esc(T().title) + '</h1></div><p class="tagline">' + esc(T().tagline) + ' <span class="beta">Beta</span></p></div>' + langs(true) + '</header>'; }
+function header() { return '<header class="top"><div><div class="brand">' + THUMB + '<h1 class="mark">' + esc(T().title) + '</h1></div><p class="tagline">' + esc(T().tagline) +'</p></div>' + langs(true) + '</header>'; }
 function topbar() {
   if (S.free) return '<header class="top"><span class="freetag">' + esc(T().free_title) + '</span>' + langs() + '</header>';
   const n = Math.min(DAILY_LIMIT, todayCount());

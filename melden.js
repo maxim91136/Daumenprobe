@@ -33,7 +33,3 @@ function reportLink(cls) {
   return '<a class="' + cls + '" href="' + esc(reportHref()) + '">' + esc(T().report_btn) + '</a>';
 }
 
-/* Kurzer, freundlicher Beta-Hinweis unter der Kopfzeile der Startseite */
-function betaNote() {
-  return '<p class="betanote">' + esc(T().beta_note) + ' ' + reportLink('betalink') + '</p>';
-}

@@ -1,0 +1,12 @@
+{
+  "appId": "com.dreierlabs.daumenprobe",
+  "appName": "Daumenprobe",
+  "webDir": "www",
+  "backgroundColor": "#070a1c",
+  "ios": { "contentInset": "never", "limitsNavigationsToAppBoundDomains": false },
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#070a1c", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#6a5cff" }
+  }
+}

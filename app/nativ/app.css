@@ -1,0 +1,21 @@
+/* Nur in der App: Schriftgröße (Aa-Knopf) und die zwei zusätzlichen Knöpfe in der Kopfzeile. Die Schrift der Seite ist in rem gesetzt und wächst mit. */
+html.ist-app[data-schrift="1"] { font-size: 118.75%; }
+html.ist-app[data-schrift="2"] { font-size: 137.5%; }
+html.ist-app .chip.app-schrift span { font-weight: 800; letter-spacing: -.02em; }
+html.ist-app .chip.app-schrift small { font-size: .78em; }
+html.ist-app .chip.app-erinnerung svg { width: 1.1em; height: 1.1em; display: block; }
+html.ist-app .chip[data-app][aria-pressed="true"] { border-color: currentColor; }
+/* Kein Ziehen über den Rand hinaus, kein Markieren beim langen Drücken auf Knöpfe */
+html.ist-app, html.ist-app body { overscroll-behavior: none; }
+html.ist-app button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Große Schrift: Titel bleibt in seiner Größe (er ist schon groß), die Knopfleiste darf umbrechen. */
+html.ist-app:not([data-schrift="0"]) .top { flex-wrap: wrap; row-gap: 8px; }
+html.ist-app:not([data-schrift="0"]) .langs { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+html.ist-app:not([data-schrift="0"]) .top > div > .brand .mark { font-size: clamp(27px, 7vw, 35px); }
+html.ist-app:not([data-schrift="0"]) .top .brand .mark { max-width: 100%; }
+/* Startseite am Handy (Raster): Knöpfe in Zeile 2 rechts, Unterzeile darunter über die volle Breite */
+html.ist-app:not([data-schrift="0"]) .top:has(.brand) .langs { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+html.ist-app:not([data-schrift="0"]) .top:has(.brand) .tagline { grid-column: 1 / -1; grid-row: 3; }
+/* Große Schrift: Farbwelt-Zeile darf umbrechen, damit „Farbwelt“ nicht abgeschnitten wird */
+html.ist-app:not([data-schrift="0"]) .setstrip .skins { flex-wrap: wrap; row-gap: 6px; }
+html.ist-app:not([data-schrift="0"]) .setstrip .skins span { flex: 1 1 100%; overflow: visible; }
