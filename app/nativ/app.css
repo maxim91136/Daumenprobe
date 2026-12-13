@@ -19,3 +19,5 @@ html.ist-app:not([data-schrift="0"]) .top:has(.brand) .tagline { grid-column: 1 
 /* Große Schrift: Farbwelt-Zeile darf umbrechen, damit „Farbwelt“ nicht abgeschnitten wird */
 html.ist-app:not([data-schrift="0"]) .setstrip .skins { flex-wrap: wrap; row-gap: 6px; }
 html.ist-app:not([data-schrift="0"]) .setstrip .skins span { flex: 1 1 100%; overflow: visible; }
+/* Store-Fassung: kein Beta-Abzeichen und kein Beta-Hinweis oben (Apple 2.2: Testfassungen laufen über TestFlight). „Problem melden“ bleibt im Fuß. */
+html.ist-app .tagline .beta, html.ist-app .betanote { display: none; }
