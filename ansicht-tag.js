@@ -1,4 +1,4 @@
-/* global DP, S, T, almCard, almS, badgeShelf, betaNote, claimText, claimsFromSeed, confWord, dailyLimit, dailyNumber, dailyRow, dailyTip, duelCard, esc, examRecs, fill, firstRun, freeLeft, header, ico, langs, lessonCard, levelHint, lvl, measuredText, mlabel, passShelf, pctTxt, rankFor, render, reportLink, resolvedTips, rulesSheet, save, settingsStrip, shareText, signed, steps, streakDays, todayCount, todaySlots, topbar, typeCard, ui, utcKey, weekPts */
+/* global DP, S, T, almCard, almS, badgeShelf, claimText, claimsFromSeed, confWord, dailyLimit, dailyNumber, dailyRow, dailyTip, duelCard, esc, examRecs, fill, firstRun, freeLeft, header, ico, langs, lessonCard, levelHint, lvl, measuredText, mlabel, passShelf, pctTxt, rankFor, render, reportLink, resolvedTips, rulesSheet, save, settingsStrip, shareText, signed, steps, streakDays, todayCount, todaySlots, topbar, typeCard, ui, utcKey, weekPts */
 /* Daumenprobe – Ansichten: Tagesbilanz und Duell. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -70,7 +70,7 @@ setInterval(function () { const el = document.getElementById('daycd'); if (el) e
 function freeHome() {
   const t = T(), mine = S.tips.filter(function (x) { return x.resolved && x.free; });
   const hits = mine.filter(function (x) { return DP.isHit(x.tip, x.outcome); }).length;
-  return header() + betaNote() + '<section class="freehome"><b class="free-h">' + esc(t.free_title) + '</b><p>' + esc(t.free_sub) + '</p>' +
+  return header() + '<section class="freehome"><b class="free-h">' + esc(t.free_title) + '</b><p>' + esc(t.free_sub) + '</p>' +
     (mine.length ? '<p class="free-score">' + esc(fill(t.free_score, { h: hits, n: mine.length })) + '</p>' : '') +
     (freeLeft() > 0 ? '<button class="btn" data-act="start">' + esc(t.free_next) + '</button><p class="free-left">' + esc(fill(t.free_left, { n: freeLeft() })) + '</p>'
       : '<p class="free-left">' + esc(t.free_empty) + '</p>') +
@@ -83,7 +83,7 @@ function viewHome() {
   const left = dailyLimit() - todayCount();
   const open = S.tips.filter(function (x) { return !x.resolved; });
   const today = DP.dayKey();
-  let h = header() + betaNote() + '<p class="lead-home">' + esc(t.lead_home) + '</p>';
+  let h = header() + '<p class="lead-home">' + esc(t.lead_home) + '</p>';
 
   const lastExport = S.lastExport ? Date.now() - S.lastExport : Infinity;
   if (S.tips.length >= 3 && lastExport > 7 * 86400000) h += '<button class="notice" data-act="export-file">' + ico('save') + ' ' + esc(t.remind) + '</button>';

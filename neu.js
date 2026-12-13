@@ -4,6 +4,9 @@
 (function () {
   'use strict';
   const NEU = [
+    { id: '2026-12-13-beta-ende', date: '2026-12-13',
+      de: { titel: 'Beta beendet', satz: 'Die Daumenprobe ist aus der Testphase raus: kein Beta-Schild und kein Beta-Hinweis mehr, „Problem melden“ bleibt im Fuß und unter jedem Ergebnis.' },
+      en: { titel: 'Beta is over', satz: 'Daumenprobe is out of testing: no beta badge or beta note any more; “Report a problem” stays in the footer and under every result.' } },
     { id: '2026-12-10-unterricht', date: '2026-12-10',
       de: { titel: 'Daumenprobe im Unterricht', satz: 'Neue Seite für Lehrkräfte mit drei Ideen für den Einsatz in der Klasse, ohne Konto und ohne Tracking.' },
       en: { titel: 'Daumenprobe in the classroom', satz: 'New page for teachers with three ideas for using the game in class, without an account and without tracking.' } },

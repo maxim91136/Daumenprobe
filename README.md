@@ -2,7 +2,7 @@
 
 Erst tippen, dann messen. Du bekommst eine Behauptung über die Wirklichkeit, tippst „stimmt" oder „stimmt nicht", sagst, wie sicher du bist, und danach wird live aus offenen Daten gemessen. Punkte gibt es nur als Spielpunkte, nie Geld.
 
-Status: öffentlich und live unter https://daumenprobe.com, Testphase vor dem offiziellen Start. Der Quellcode in diesem Repo ist öffentlich. Statt des früheren God Mode gibt es für alle das „Freie Spiel“ (siehe unten).
+Status: öffentlich und live unter https://daumenprobe.com, Testphase seit 13.12.2026 beendet. Der Quellcode in diesem Repo ist öffentlich. Statt des früheren God Mode gibt es für alle das „Freie Spiel“ (siehe unten).
 
 ## Tests
 
@@ -141,10 +141,10 @@ Neun neue Typen: gefühlte Temperatur, Böen, UV-Index, Tagesspanne, Tagesnieder
 
 Vier Typen vergleichen zwei Sprachausgaben der Wikipedia nach ihrer eigenen Statistik (`siteinfo`): Artikel (`wikisize`), aktive Nutzer (`wikiusers`), Bearbeitungen (`wikiedits`), Seiten (`wikipages`). Wikidata-Sprecherzahlen (P1098) sind bewusst nicht dabei: Dort stehen Muttersprachler, Zweitsprachler und Gesamtzahlen gemischt, ein fairer Vergleich wäre nicht belegbar. Im gemeinsamen Pool (Tagesfrage, Duell, Prüfung) sind die drei neuen Typen ab dem 05.12.2026 (UTC).
 
-## Offene Beta: Melden, Hinweis, Fehlerfälle (live)
+## Melden und Fehlerfälle (live)
 
-- `melden.js`: Knopf „Problem melden“ (Startseite, Fußzeile, Fehlerfall) öffnet das Mailprogramm mit vorbereiteter Nachricht an `kontakt@daumenprobe.com`: Seite (ohne `#`), Ansicht, Sprache, Gerät/Browser, Fenstergröße, Modus und Stufe, Zahl der gemessenen Tipps, aktuelle Frage, Zeit. Keine Tipps, kein Name, nichts gespeichert, kein Formular.
-- Beta-Hinweis unter der Kopfzeile (DE/EN).
+- `melden.js`: Knopf „Problem melden“ (Fußzeile, Ergebnis, Fehlerfall) öffnet das Mailprogramm mit vorbereiteter Nachricht an `kontakt@daumenprobe.com`: Seite (ohne `#`), Ansicht, Sprache, Gerät/Browser, Fenstergröße, Modus und Stufe, Zahl der gemessenen Tipps, aktuelle Frage, Zeit. Keine Tipps, kein Name, nichts gespeichert, kein Formular.
+- Die Testphase (Beta) ist seit 13.12.2026 beendet; Beta-Schild und Beta-Hinweis sind entfernt.
 - Quelle ausgefallen: freundlicher Hinweis mit „Nochmal messen“; Quelle langsam: nach 4 Sekunden Hinweis „antwortet langsam“ (Abbruch nach 10 s); Quelle liefert Unsinn (zum Beispiel 9999 Grad): `DP.plausible` in `logic.js` zählt das als Ausfall, nicht als Ergebnis.
 
 ## Lizenz
