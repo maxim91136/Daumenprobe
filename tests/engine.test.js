@@ -6,7 +6,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
-const ORDER = ['logic.js', 'places.js', 'i18n-de.js', 'i18n-en.js', 'fragen.js', 'wissen.js', 'messung.js', 'zustand.js', 'ansicht-start.js', 'ansicht-tag.js', 'ansicht-pruefung.js', 'ansicht-almanach.js'];
+const ORDER = ['logic.js', 'places.js', 'i18n-de.js', 'i18n-en.js', 'fragen.js', 'wissen.js', 'messung.js', 'zustand.js', 'ansicht-start.js', 'ansicht-tag.js', 'ansicht-pruefung.js', 'ansicht-almanach.js', 'ansicht-reiter.js'];
 
 function load() {
   const store = {};
@@ -103,4 +103,18 @@ test('Duell-Einladung wird aus Link, Linkteil und Fremdtext gelesen', () => {
 test('ISS-Fragen (Münzwürfe) sind in keiner Stufe mehr im Spiel, die Maker bleiben für alte Spielstände', () => {
   ['s', 'm', 'l'].forEach(function (k) { ['iss', 'isssun', 'isseast'].forEach(function (n) { assert.ok(E.POOLS[k].indexOf(n) < 0, n + ' in ' + k); }); });
   assert.ok(E.MAKERS.iss && E.MAKERS.isssun && E.MAKERS.isseast);
+});
+
+test('Reiter: Start, Fortschritt und Einstellungen bauen sich ohne Fehler, Startseite bleibt schlank', () => {
+  vm.runInContext("if (typeof pctTxt === 'undefined') globalThis.pctTxt = function (n) { return n + ' %'; };", ctx); /* steht sonst in app.js */
+  const V = vm.runInContext('({ viewHome, viewStats, viewSettings, S })', ctx);
+  ['de', 'en'].forEach(function (l) {
+    V.S.lang = l;
+    const home = V.viewHome(), stats = V.viewStats(), set = V.viewSettings();
+    [home, stats, set].forEach(function (h) { assert.ok(h.includes('class="tabbar"')); });
+    assert.ok(home.includes('data-act="start"'));
+    ['data-act="lang"', 'data-act="level"', 'data-act="skin"', 'id="backup"', 'class="story"'].forEach(function (k) { assert.ok(!home.includes(k), 'nicht auf der Startseite: ' + k); });
+    ['data-act="lang"', 'data-act="mode-set"', 'data-act="level"', 'data-act="skin"', 'id="backup"', 'data-act="faq"'].forEach(function (k) { assert.ok(set.includes(k), 'in den Einstellungen: ' + k); });
+  });
+  V.S.lang = 'de';
 });

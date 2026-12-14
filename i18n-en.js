@@ -8,6 +8,7 @@
     app_title: 'Add it as an app', app_text: 'iPhone (Safari): tap the share icon, then “Add to Home Screen”.\nAndroid (Chrome): open the three-dot menu, then “Install app” or “Add to Home screen”.\nImportant on iPhone: the app has its own storage and starts with an empty record. Save your progress first under “Save and load”.', school: 'For the classroom', school_card_t: 'For teachers and the classroom', school_card_p: 'Fifteen minutes of Daumenprobe in class: ideas, flow and notes, without an account and without tracking.',
     neu_title: 'What’s new',
     neu_feed: 'Subscribe to the feed (Atom)',
+    tab_nav: 'Sections', tab_home: 'Today', tab_stats: 'Progress', tab_set: 'Settings', left_short: '{n} left today', ready_n: 'Resolve bet ({n})', tile_daily: 'Daily', set_lang: 'Language', set_game: 'Game', set_help: 'Help', set_data: 'Data', refresh: 'Refresh',
     tagline: 'Guess first, then measure.',
     lead_home: 'How often is a gut feeling right when it feels certain? Tap, state your confidence, then measure it live. This trains the difference between feeling and hit rate.',
     swipe_hint: 'Swipe or tap',

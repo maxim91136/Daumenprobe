@@ -77,105 +77,45 @@ function freeHome() {
     '<button class="btn ghost" data-act="free">' + esc(t.free_end) + '</button></section>';
 }
 function viewHome() {
-  if (S.free) return freeHome();
+  if (S.free) return freeHome() + tabbar();
   const t = T();
   const st = DP.stats(resolvedTips());
   const left = dailyLimit() - todayCount();
-  const open = S.tips.filter(function (x) { return !x.resolved; });
-  const today = DP.dayKey();
-  let h = header() + '<p class="lead-home">' + esc(t.lead_home) + '</p>';
-
-  const lastExport = S.lastExport ? Date.now() - S.lastExport : Infinity;
-  if (S.tips.length >= 3 && lastExport > 7 * 86400000) h += '<button class="notice" data-act="export-file">' + ico('save') + ' ' + esc(t.remind) + '</button>';
-
   const peak = DP.peak(S.tips);
   const rk = rankFor(peak), sk = streakDays();
-  h += '<div class="cols"><div class="col col-a">';
-  if (left > 0) h += '<button class="btn pulse" data-act="start">' + esc(firstRun() ? t.first_go : t.go) + '</button>';
-  else h += dayCard();
-  if (firstRun() && left > 0) h += '<p class="firstex">' + esc(t.first_example) + '</p>';
-  h += '<button class="btn ghost freebtn" data-act="free">' + esc(t.free_go) + '</button>';
-  h += settingsStrip() + levelHint();
-  h += '<a class="schoolcard" href="' + (S.lang === 'en' ? 'classroom' : 'unterricht') + '"><b>' + esc(t.school_card_t) + '</b><span>' + esc(t.school_card_p) + '</span></a>';
-  if (!S.tips.length) h += '<section class="story">' + '<svg class="art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="dpa1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05071c"/><stop offset=".55" stop-color="#2a1858"/><stop offset=".78" stop-color="#b2416f"/><stop offset="1" stop-color="#1a0d2c"/></linearGradient><linearGradient id="dpa2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a8cff"/><stop offset=".5" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff6a8a"/></linearGradient><radialGradient id="dpa3"><stop offset="0" stop-color="#fff1c9"/><stop offset=".25" stop-color="#ffb35a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a7a" stop-opacity="0"/></radialGradient><clipPath id="dpa4"><rect width="320" height="124"/></clipPath><filter id="dpa5"><feGaussianBlur stdDeviation="1.6"/></filter></defs><rect width="320" height="160" fill="url(#dpa1)"/><circle cx="296" cy="62" r="0.4" fill="#fff" opacity="0.35"/><circle cx="138" cy="64" r="0.9" fill="#fff" opacity="0.33"/><circle cx="158" cy="86" r="0.8" fill="#fff" opacity="0.64"/><circle cx="228" cy="40" r="0.9" fill="#fff" opacity="0.74"/><circle cx="177" cy="6" r="1.1" fill="#fff" opacity="0.48"/><circle cx="312" cy="18" r="0.7" fill="#fff" opacity="0.41"/><circle cx="147" cy="20" r="0.9" fill="#fff" opacity="0.50"/><circle cx="254" cy="14" r="0.5" fill="#fff" opacity="0.50"/><circle cx="142" cy="21" r="1.0" fill="#fff" opacity="0.73"/><circle cx="142" cy="57" r="1.1" fill="#fff" opacity="0.64"/><circle cx="194" cy="33" r="0.5" fill="#fff" opacity="0.39"/><circle cx="118" cy="88" r="0.6" fill="#fff" opacity="0.54"/><circle cx="301" cy="27" r="0.6" fill="#fff" opacity="0.30"/><circle cx="214" cy="72" r="0.7" fill="#fff" opacity="0.58"/><circle cx="64" cy="69" r="1.1" fill="#fff" opacity="0.63"/><circle cx="27" cy="62" r="1.0" fill="#fff" opacity="0.69"/><circle cx="286" cy="54" r="0.7" fill="#fff" opacity="0.50"/><circle cx="246" cy="85" r="0.7" fill="#fff" opacity="0.40"/><circle cx="106" cy="60" r="0.5" fill="#fff" opacity="0.47"/><circle cx="26" cy="17" r="0.4" fill="#fff" opacity="0.38"/><circle cx="51" cy="50" r="0.8" fill="#fff" opacity="0.34"/><circle cx="106" cy="82" r="0.7" fill="#fff" opacity="0.62"/><circle cx="177" cy="81" r="0.7" fill="#fff" opacity="0.36"/><circle cx="249" cy="63" r="0.7" fill="#fff" opacity="0.46"/><circle cx="73" cy="17" r="0.9" fill="#fff" opacity="0.67"/><circle cx="245" cy="24" r="0.8" fill="#fff" opacity="0.40"/><circle cx="270" cy="50" r="0.5" fill="#fff" opacity="0.57"/><circle cx="13" cy="71" r="0.6" fill="#fff" opacity="0.62"/><circle cx="46" cy="37" r="0.8" fill="#fff" opacity="0.75"/><circle cx="182" cy="32" r="0.8" fill="#fff" opacity="0.69"/><circle cx="168" cy="85" r="0.6" fill="#fff" opacity="0.71"/><circle cx="99" cy="34" r="1.0" fill="#fff" opacity="0.67"/><circle cx="116" cy="29" r="0.8" fill="#fff" opacity="0.48"/><circle cx="14" cy="7" r="1.0" fill="#fff" opacity="0.54"/><circle cx="99" cy="81" r="1.1" fill="#fff" opacity="0.52"/><circle cx="178" cy="50" r="0.5" fill="#fff" opacity="0.35"/><circle cx="240" cy="29" r="0.6" fill="#fff" opacity="0.54"/><circle cx="312" cy="4" r="0.7" fill="#fff" opacity="0.63"/><circle cx="43" cy="88" r="0.5" fill="#fff" opacity="0.49"/><circle cx="102" cy="65" r="1.0" fill="#fff" opacity="0.52"/><circle cx="160" cy="124" r="70" fill="url(#dpa3)"/><g clip-path="url(#dpa4)" fill="none" stroke="url(#dpa2)" stroke-width="2.2" stroke-linecap="round"><ellipse cx="160.3" cy="123.8" rx="12.2" ry="15.6" stroke-dasharray="31 6 25 8" stroke-dashoffset="6" opacity="0.95"/><ellipse cx="160.7" cy="123.6" rx="19.4" ry="24.8" stroke-dasharray="58 8 23 11" stroke-dashoffset="71" opacity="0.91"/><ellipse cx="161.1" cy="123.4" rx="26.6" ry="34.0" stroke-dasharray="50 8 31 13" stroke-dashoffset="17" opacity="0.86"/><ellipse cx="161.4" cy="123.2" rx="33.8" ry="43.3" stroke-dasharray="92 12 43 18" stroke-dashoffset="54" opacity="0.82"/><ellipse cx="161.8" cy="123.0" rx="41.0" ry="52.5" stroke-dasharray="130 13 79 20" stroke-dashoffset="117" opacity="0.78"/><ellipse cx="162.1" cy="122.8" rx="48.2" ry="61.7" stroke-dasharray="189 4 112 7" stroke-dashoffset="101" opacity="0.73"/><ellipse cx="162.4" cy="122.6" rx="55.4" ry="70.9" stroke-dasharray="117 5 85 8" stroke-dashoffset="326" opacity="0.69"/><ellipse cx="162.8" cy="122.4" rx="62.6" ry="80.1" stroke-dasharray="137 10 125 15" stroke-dashoffset="168" opacity="0.64"/><ellipse cx="163.2" cy="122.2" rx="69.8" ry="89.3" stroke-dasharray="209 5 82 7" stroke-dashoffset="104" opacity="0.59"/><ellipse cx="163.5" cy="122.0" rx="77.0" ry="98.6" stroke-dasharray="252 8 118 12" stroke-dashoffset="325" opacity="0.55"/><ellipse cx="163.8" cy="121.8" rx="84.2" ry="107.8" stroke-dasharray="235 7 188 10" stroke-dashoffset="425" opacity="0.51"/><ellipse cx="164.2" cy="121.6" rx="91.4" ry="117.0" stroke-dasharray="213 10 168 15" stroke-dashoffset="577" opacity="0.46"/><ellipse cx="164.6" cy="121.4" rx="98.6" ry="126.2" stroke-dasharray="334 7 246 10" stroke-dashoffset="84" opacity="0.42"/><ellipse cx="164.9" cy="121.2" rx="105.8" ry="135.4" stroke-dasharray="287 12 138 17" stroke-dashoffset="373" opacity="0.37"/><ellipse cx="165.2" cy="121.0" rx="113.0" ry="144.6" stroke-dasharray="213 11 247 16" stroke-dashoffset="467" opacity="0.33"/><ellipse cx="165.6" cy="120.8" rx="120.2" ry="153.9" stroke-dasharray="445 7 251 11" stroke-dashoffset="516" opacity="0.28"/></g><g transform="translate(0 248) scale(1 -1)" opacity=".22" filter="url(#dpa5)"><g clip-path="url(#dpa4)" fill="none" stroke="url(#dpa2)" stroke-width="2.2"><ellipse cx="160.3" cy="123.8" rx="12.2" ry="15.6" stroke-dasharray="31 6 25 8" stroke-dashoffset="6" opacity="0.95"/><ellipse cx="160.7" cy="123.6" rx="19.4" ry="24.8" stroke-dasharray="58 8 23 11" stroke-dashoffset="71" opacity="0.91"/><ellipse cx="161.1" cy="123.4" rx="26.6" ry="34.0" stroke-dasharray="50 8 31 13" stroke-dashoffset="17" opacity="0.86"/><ellipse cx="161.4" cy="123.2" rx="33.8" ry="43.3" stroke-dasharray="92 12 43 18" stroke-dashoffset="54" opacity="0.82"/><ellipse cx="161.8" cy="123.0" rx="41.0" ry="52.5" stroke-dasharray="130 13 79 20" stroke-dashoffset="117" opacity="0.78"/><ellipse cx="162.1" cy="122.8" rx="48.2" ry="61.7" stroke-dasharray="189 4 112 7" stroke-dashoffset="101" opacity="0.73"/><ellipse cx="162.4" cy="122.6" rx="55.4" ry="70.9" stroke-dasharray="117 5 85 8" stroke-dashoffset="326" opacity="0.69"/><ellipse cx="162.8" cy="122.4" rx="62.6" ry="80.1" stroke-dasharray="137 10 125 15" stroke-dashoffset="168" opacity="0.64"/><ellipse cx="163.2" cy="122.2" rx="69.8" ry="89.3" stroke-dasharray="209 5 82 7" stroke-dashoffset="104" opacity="0.59"/><ellipse cx="163.5" cy="122.0" rx="77.0" ry="98.6" stroke-dasharray="252 8 118 12" stroke-dashoffset="325" opacity="0.55"/><ellipse cx="163.8" cy="121.8" rx="84.2" ry="107.8" stroke-dasharray="235 7 188 10" stroke-dashoffset="425" opacity="0.51"/><ellipse cx="164.2" cy="121.6" rx="91.4" ry="117.0" stroke-dasharray="213 10 168 15" stroke-dashoffset="577" opacity="0.46"/><ellipse cx="164.6" cy="121.4" rx="98.6" ry="126.2" stroke-dasharray="334 7 246 10" stroke-dashoffset="84" opacity="0.42"/><ellipse cx="164.9" cy="121.2" rx="105.8" ry="135.4" stroke-dasharray="287 12 138 17" stroke-dashoffset="373" opacity="0.37"/><ellipse cx="165.2" cy="121.0" rx="113.0" ry="144.6" stroke-dasharray="213 11 247 16" stroke-dashoffset="467" opacity="0.33"/><ellipse cx="165.6" cy="120.8" rx="120.2" ry="153.9" stroke-dasharray="445 7 251 11" stroke-dashoffset="516" opacity="0.28"/></g></g><rect y="124" width="320" height="36" fill="#0b0720" opacity=".55"/><path d="M0 124H320" stroke="#ffd9b0" stroke-opacity=".7" stroke-width=".8"/></svg>' + '<div class="txt"><h2>' + esc(t.story_title) + '</h2><p>' + esc(t.story) + '</p></div></section>';
-  h += '<div class="hero"><b class="hero-n">' + signed(st.pts + almS().pts) + '</b><span class="hero-l">' + esc(t.stat_pts) + '</span>' +
-    (st.total ? '<button class="chip sharestatus" data-act="share-status">' + esc(t.status_share_btn) + '</button>' : '') +
-    '<div class="rank"><div class="rank-top"><b>' + esc(rk.name) + '</b>' + (sk ? '<span class="flame">' + ico('flame') + ' ' + esc(sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) + '</span>' : '') + '</div>' +
-    '<div class="rank-bar" role="img" aria-label="' + esc(rk.name) + '"><i style="width:' + rk.pct + '%"></i></div>' +
-    (rk.pending ? '<small>' + esc(fill(t.exam_ready, { r: T().ranks[rk.pending] })) + '</small>' +
-      (S.examActive ? '<button class="btn pulse" data-act="exam-start">' + esc(fill(t.exam_cont, { i: examRecs(S.examActive.key).length })) + '</button>'
-        : S.examDay === utcKey() ? '<small class="warn">' + esc(t.exam_tomorrow) + '</small>' : '<button class="btn pulse" data-act="exam-start">' + esc(t.exam_start) + '</button>')
-      : '<small>' + esc(rk.next === null ? t.top_rank : fill(t.to_next, { n: rk.toNext, r: rk.nextName })) + (peak > st.pts && peak > 0 ? ' · ' + esc(fill(t.peak_short, { n: peak })) : '') + '</small>') +
-    '<p class="lore">' + esc(t.rank_lore[rk.i]) + '</p></div>' +
-    '<div class="hero-sub"><span>' + (st.total ? pctTxt(Math.round(st.hitRate * 100)) : '–') + ' ' + esc(t.stat_hit) + '</span>' +
-    '<span>' + esc(t.stat_cal) + ' ' + (st.calibration === null ? '–' : pctTxt(st.calibration)) + '</span></div>' +
-    (function () { const w = weekPts(); return w.n ? '<div class="hero-sub week"><span>' + esc(t.week_now) + ' ' + signed(w.now) + '</span>' + (w.prev ? '<span>' + esc(t.week_prev) + ' ' + signed(w.prev) + '</span>' : '') + '</div>' : ''; })() +
-'</div>';
-  h += lessonCard(st, peak);
-  h += typeCard();
-  h += '</div><div class="col col-b">';
-  const dKey = utcKey(), dDone = dailyTip(dKey);
-  h += '<section class="daily"><div><b>' + esc(t.daily_title) + ' #' + dailyNumber(dKey) + '</b><small>' + esc(t.daily_sub) + '</small></div>' +
-    (dDone && dDone.resolved ? '<div class="daily-res"><span>' + dailyRow() + '</span><button class="chip" data-act="share-daily">' + esc(t.share) + '</button></div>'
-      : dDone ? '<span class="small">…</span>' : '<button class="chip go" data-act="daily">' + esc(t.daily_go) + '</button>') + '</section>';
-  h += duelCard();
-  h += almCard();
-  h += '<div class="slots" role="img" aria-label="' + esc(fill(t.left, { n: left })) + '">' + todaySlots().map(function (k) { return '<i class="' + k + '"></i>'; }).join('') + '</div>';
-  if (left > 0) h += '<p class="hint">' + esc(fill(t.left, { n: left })) + '</p>';
-
-  h += rulesSheet();
-  h += badgeShelf();
-  h += passShelf();
-
-  if (open.length) {
-    h += '<details class=\"dark\"' + '' + '><summary>' + esc(t.open_title) + '</summary>';
-    open.forEach(function (o) {
-      const ready = today > o.claim.due;
-      h += '<div class="row"><div>' + esc(claimText(o.claim, S.lang)) +
-        '<div class="small">' + esc(o.tip ? t.yes : t.no) + ', ' + pctTxt(o.conf) + '</div></div><div>' +
-        (ready ? '<button class="chip" data-act="resolve" data-id="' + esc(o.id) + '"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.resolve) + '</button>'
-          : '<span class="small">' + esc(fill(t.due, { d: DP.addDays(o.claim.due, 1) })) + '</span>') +
-        '</div></div>';
-    });
-    if (ui.msg) h += '<p class="small">' + esc(ui.msg) + '</p>';
-    h += '</details>';
+  const today = DP.dayKey();
+  const ready = S.tips.filter(function (x) { return !x.resolved && today > x.claim.due; }).length;
+  /* Startseite: nur Punktestand, Rang, die zehn Plätze von heute, ein Knopf und drei Kacheln. Alles andere liegt unter Fortschritt und Einstellungen. */
+  let h = '<i class="sp-top"></i><header class="home-top">' + THUMB + '<h1 class="mark">' + esc(t.title) + '</h1></header>';
+  h += '<main class="home">';
+  h += '<section class="hcard">' +
+    '<b class="hero-n">' + signed(st.pts + almS().pts) + '</b>' +
+    '<span class="hrank">' + esc(rk.name) + (sk ? ' <span class="flame">' + ico('flame') + sk + '</span>' : '') + '</span>' +
+    '<div class="rank-bar" role="img" aria-label="' + esc(rk.next === null ? t.top_rank : fill(t.to_next, { n: rk.toNext, r: rk.nextName })) + '"><i style="width:' + rk.pct + '%"></i></div>';
+  if (rk.pending) {
+    h += S.examActive ? '<button class="btn" data-act="exam-start">' + esc(fill(t.exam_cont, { i: examRecs(S.examActive.key).length })) + '</button>'
+      : S.examDay === utcKey() ? '<p class="hsub">' + esc(t.exam_tomorrow) + '</p>' : '<button class="btn" data-act="exam-start">' + esc(t.exam_start) + '</button>';
   }
-
-  if (st.total >= 5) {
-    h += '<details class=\"dark\"' + '' + '><summary>' + esc(t.cal_title) + '</summary><div class="bars">';
-    st.buckets.forEach(function (b) {
-      if (!b.n) return;
-      h += '<div class="bar"><span>' + b.range[0] + '–' + b.range[1] + '</span><div class="track"><div class="fill" style="width:' +
-        Math.round(b.hitRate * 100) + '%"></div><div class="mark-line" style="left:calc(' + Math.round(b.avgConf * 100) + '% - 2px)"></div></div><span>' +
-        Math.round(b.hitRate * 100) + '%</span></div>';
-    });
-    h += '</div><p class="small" style="margin-top:10px">' + esc(t.cal_help) + '</p></details>';
+  if (left > 0) {
+    h += '<div class="hdots" role="img" aria-label="' + esc(fill(t.left, { n: left })) + '">' + todaySlots().map(function (k) { return '<i class="' + k + '"></i>'; }).join('') + '</div>' +
+      '<p class="hsub">' + esc(fill(t.left_short, { n: left })) + '</p>' +
+      '<button class="btn go" data-act="start">' + esc(firstRun() ? t.first_go : t.go) + '</button>';
+  } else {
+    h += '<div class="hdots" aria-hidden="true">' + todaySlots().map(function (k) { return '<i class="' + k + '"></i>'; }).join('') + '</div>' +
+      '<p class="hsub" id="daycd">' + esc(countdownText()) + '</p>' +
+      '<button class="btn go" data-act="tab" data-v="stats">' + esc(t.day_title) + '</button>';
   }
-
-  h += '<details class=\"dark\"' + '' + '><summary>' + esc(t.history) + '</summary>';
-  const recent = resolvedTips().slice(-8).reverse();
-  if (!recent.length) h += '<p class="small">' + esc(t.none) + '</p>';
-  recent.forEach(function (r) {
-    h += '<div class="row"><span>' + esc(claimText(r.claim, S.lang)) + '</span><span class="' + (r.pts >= 0 ? 'pts-pos' : 'pts-neg') + '">' + signed(r.pts) + '</span></div>';
-  });
-  h += '</details>';
-
-  h += '<details id="backup" class=\"dark\"' + '' + '><summary>' + esc(t.backup) + '</summary><p class="small">' + esc(t.backup_help) + '</p>' +
-    '<button class="btn ghost" data-act="export-file">' + esc(t.export_file) + '</button>' +
-    '<button class="btn ghost" data-act="export-code">' + esc(t.export_code) + '</button>' +
-    '<h2 style="margin-top:18px">' + esc(t.import_title) + '</h2>' +
-    '<textarea id="imp" placeholder="' + esc(t.import_ph) + '"></textarea>' +
-    '<button class="btn ghost" data-act="import-text">' + esc(t.import_btn) + '</button>' +
-    '<button class="btn ghost" data-act="import-file">' + esc(t.import_file) + '</button>' +
-    '<input id="impfile" type="file" accept="application/json,.json,.txt" hidden>' +
-    '<p class="small" id="bmsg" style="margin-top:10px"></p></details>';
-  h += '</div></div>';
-  return h;
+  h += '</section>';
+  if (ready) h += '<button class="hpill" data-act="tab" data-v="stats">' + esc(fill(t.ready_n, { n: ready })) + '</button>';
+  if (ui.invite && !S.duelActive && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)) h += duelCard();
+  h += '<div class="tiles">' + dailyTile() + duelTile() + almTile() + '</div>';
+  h += '</main><i class="sp-bot"></i>';
+  return h + tabbar();
 }
 
 function viewFaq() {
   const t = T();
-  let h = '<header class="top"><button class="chip" data-act="faq-close">← ' + esc(t.faq_back) + '</button>' + langs() + '</header>';
+  let h = '<header class="top"><button class="chip back" data-act="faq-close">‹ ' + esc(t.tab_set) + '</button></header>';
   h += '<main class="stage faq"><h2 class="faq-h">' + esc(t.faq_title) + '</h2>';
   t.faq.forEach(function (x) { h += '<details class="sheet dark"><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; });
   return h + '</main>';

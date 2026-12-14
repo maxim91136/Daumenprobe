@@ -65,6 +65,8 @@ document.addEventListener('click', function (e) {
   const act = el.getAttribute('data-act');
   const v = el.getAttribute('data-v');
   if (act === 'lang') { S.lang = v; save(S); render(); }
+  else if (act === 'tab') { if (ui.busy) return; ui.view = v === 'stats' || v === 'settings' ? v : 'home'; ui.msg = ''; render(); }
+  else if (act === 'mode-set') { if (window.dpMode) window.dpMode.set(v); render(); }
   else if (act === 'mode') { const cur = window.dpMode ? window.dpMode.get() : 'auto'; if (window.dpMode) window.dpMode.set(cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto'); }
   else if (act === 'repair') { S.current = null; S.duelActive = null; S.examActive = null; ui.view = 'home'; ui.claim = null; ui.result = null; ui.busy = false; save(S); render(); }
   else if (act === 'report') {

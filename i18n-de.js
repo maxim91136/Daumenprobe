@@ -8,6 +8,7 @@
     app_title: 'Als App auf den Startbildschirm', app_text: 'iPhone (Safari): Teilen-Symbol, dann „Zum Home-Bildschirm“.\nAndroid (Chrome): Menü mit den drei Punkten, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.\nWichtig auf dem iPhone: Die App hat einen eigenen Speicher und startet mit leerem Spielstand. Sichere deinen Stand vorher unter „Sichern und laden“.', school: 'Für den Unterricht', school_card_t: 'Für Lehrkräfte und den Unterricht', school_card_p: 'Eine Viertelstunde Daumenprobe in der Klasse: Ideen, Ablauf und Hinweise, ohne Konto und ohne Tracking.',
     neu_title: 'Was ist neu',
     neu_feed: 'Feed abonnieren (Atom)',
+    tab_nav: 'Bereiche', tab_home: 'Heute', tab_stats: 'Fortschritt', tab_set: 'Einstellungen', left_short: 'noch {n} heute', ready_n: 'Wette auflösen ({n})', tile_daily: 'Tagesfrage', set_lang: 'Sprache', set_game: 'Spiel', set_help: 'Hilfe', set_data: 'Daten', refresh: 'Aktualisieren',
     tagline: 'Erst tippen, dann messen.',
     lead_home: 'Wie oft liegt das Bauchgefühl richtig, wenn es sich sicher anfühlt? Tippen, Sicherheit angeben, live nachmessen. Das trainiert den Unterschied zwischen Gefühl und Trefferquote.',
     swipe_hint: 'Wische oder tippe',
