@@ -57,14 +57,16 @@ test('Unterrichtsseiten: beide Sprachen, verlinkt, in der Sitemap, ohne Skripte'
     const h = read(f);
     assert.ok(!/<script/i.test(h), f);
     assert.ok(h.includes('href="unterricht.css"'));
-    assert.ok(h.includes('<link rel="canonical" href="https://daumenprobe.com/' + f + '">'));
-    assert.ok(read('sitemap.xml').includes('https://daumenprobe.com/' + f));
+    const sauber = f.replace('.html', '');
+    assert.ok(h.includes('<link rel="canonical" href="https://daumenprobe.com/' + sauber + '">'), 'Canonical ohne .html (Cloudflare leitet .html weiter)');
+    assert.ok(read('sitemap.xml').includes('<loc>https://daumenprobe.com/' + sauber + '</loc>'));
+    assert.ok(!/daumenprobe\.com\/[a-z]+\.html/.test(h), f + ': keine .html-Adressen');
   });
-  assert.ok(read('selbsttest.js').includes('unterricht.html') && read('selbsttest.js').includes('classroom.html'));
+  assert.ok(read('selbsttest.js').includes("'unterricht'") && read('selbsttest.js').includes("'classroom'"));
 });
 
 test('i18n: App-Hinweis und Unterrichtslink in beiden Sprachen', () => {
   ['i18n-de.js', 'i18n-en.js'].forEach((f) => ['app_title', 'app_text', 'school', 'school_card_t', 'school_card_p'].forEach((k) => assert.ok(read(f).includes(k + ':'), f + ' ' + k)));
   assert.ok(read('ansicht-tag.js').includes('inAppMode() ? \'\''));
-  assert.ok(read('ansicht-tag.js').includes('schoolcard') && read('index.html').includes('href="unterricht.html"'), 'Unterrichtslink auf der Startseite');
+  assert.ok(read('ansicht-tag.js').includes('schoolcard') && read('index.html').includes('href="unterricht"'), 'Unterrichtslink auf der Startseite');
 });
