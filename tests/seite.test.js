@@ -68,5 +68,5 @@ test('Unterrichtsseiten: beide Sprachen, verlinkt, in der Sitemap, ohne Skripte'
 test('i18n: App-Hinweis und Unterrichtslink in beiden Sprachen', () => {
   ['i18n-de.js', 'i18n-en.js'].forEach((f) => ['app_title', 'app_text', 'school', 'school_card_t', 'school_card_p'].forEach((k) => assert.ok(read(f).includes(k + ':'), f + ' ' + k)));
   assert.ok(read('ansicht-tag.js').includes('inAppMode() ? \'\''));
-  assert.ok(read('ansicht-tag.js').includes('schoolcard') && read('index.html').includes('href="unterricht"'), 'Unterrichtslink auf der Startseite');
+  assert.ok(read('ansicht-reiter.js').includes("'unterricht'") && read('index.html').includes('href="unterricht"'), 'Unterrichtslink in den Einstellungen');
 });

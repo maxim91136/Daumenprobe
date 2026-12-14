@@ -84,7 +84,7 @@ function almCard() {
 }
 function viewAlm() {
   const t = T();
-  let h = '<header class="top"><button class="chip" data-act="home">← ' + esc(t.home) + '</button>' + langs() + '</header><main class="stage">';
+  let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.tab_home) + '</button></header><main class="stage">';
   if (ui.almBusy) return h + '<div class="spacer"></div><p class="said">…</p><div class="spacer"></div></main>';
   if (ui.almErr || !ui.almItems) return h + '<div class="spacer"></div><p class="said">' + esc(t.alm_err) + '</p><button class="btn" data-act="alm">' + esc(t.alm_retry) + '</button><button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
   const items = ui.almItems, r = ui.almRes;

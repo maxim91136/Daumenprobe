@@ -1,4 +1,4 @@
-/* global CITIES, DP, FACTS, MAKERS, S, SEA, T, THEME_HEX, WIKI_ALL, activeSkin, celebrate, claimText, countUp, esc, fetchJson, fill, freeLeft, measure, measuredText, reportLink, submitInstant, themeFor, ui, viewAlm, viewConf, viewDuelEnd, viewExamEnd, viewFaq, viewHome, viewLater, viewResult, viewTip, wdIds, wdValue */
+/* global CITIES, DP, FACTS, MAKERS, S, SEA, T, THEME_HEX, WIKI_ALL, activeSkin, celebrate, claimText, countUp, esc, fetchJson, fill, freeLeft, measure, measuredText, reportLink, submitInstant, themeFor, ui, viewAlm, viewConf, viewDuelEnd, viewExamEnd, viewFaq, viewHome, viewLater, viewResult, viewSettings, viewStats, viewTip, wdIds, wdValue */
 /* Daumenprobe – Selbsttest (#selftest). Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -113,32 +113,22 @@ function viewSelftest() {
 }
 
 /* „Was ist neu“: die letzten Einträge aus neu.js, gleiche Quelle wie feed.xml. Nichts wird nachgeladen. */
-function neuBlock() {
-  const N = window.DPX && window.DPX.NEU, t = T();
-  if (!N || !N.ENTRIES.length) return '';
-  const lang = S.lang === 'en' ? 'en' : 'de';
-  const items = N.ENTRIES.slice(0, N.SHOW).map(function (e) {
-    return '<li><time datetime="' + esc(e.date) + '">' + esc(e.date.split('-').reverse().join('.')) + '</time> <b>' + esc(e[lang].titel) + '</b> ' + esc(e[lang].satz) + '</li>';
-  }).join('');
-  return '<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">' + esc(t.neu_title) + '</h2><ul>' + items + '</ul><p><a href="feed.xml" type="application/atom+xml">' + esc(t.neu_feed) + '</a></p></section>';
-}
-
 function render() {
   const root = document.getElementById('app');
   document.documentElement.lang = S.lang;
-  const views = { faq: viewFaq, home: viewHome, tip: viewTip, conf: viewConf, result: viewResult, later: viewLater, alm: viewAlm, duelend: viewDuelEnd, examend: viewExamEnd, selftest: viewSelftest };
+  const views = { faq: viewFaq, home: viewHome, tip: viewTip, conf: viewConf, result: viewResult, later: viewLater, alm: viewAlm, duelend: viewDuelEnd, examend: viewExamEnd, selftest: viewSelftest, stats: viewStats, settings: viewSettings };
   const theme = themeFor();
   root.classList.toggle('enter', document.body.getAttribute('data-view') !== ui.view);
   document.body.setAttribute('data-theme', theme);
   document.body.setAttribute('data-view', ui.view);
   document.body.setAttribute('data-skin', activeSkin());
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', document.documentElement.getAttribute('data-mode') === 'light' && theme !== 'yes' && theme !== 'no' && theme !== 'hit' && theme !== 'miss' ? '#efeaff' : THEME_HEX[theme]);
+  if (meta) meta.setAttribute('content', document.documentElement.getAttribute('data-mode') === 'light' ? '#efeaff' : THEME_HEX[theme]);
   try { root.innerHTML = (S.free && ui.view !== 'home' ? '<button class="freebar" data-act="home">' + esc(fill(T().free_bar, { n: freeLeft() })) + '</button>' : '') + views[ui.view](); } catch (err) {
     root.innerHTML = '<main class="stage"><p class="big-word" style="font-size:clamp(2rem,10vw,3.4rem)">Hoppla.</p><p class="said">Hier ist etwas schiefgelaufen. Deine Tipps sind sicher. / Something went wrong. Your tips are safe.</p><button class="btn" data-act="repair">OK</button><p class="small" style="opacity:.6">' + esc(String(err && err.message || err).slice(0, 160)) + '</p></main>';
   }
   const t = T();
-  document.getElementById('foot').innerHTML = (ui.view === 'home' ? neuBlock() : '') +
+  document.getElementById('foot').innerHTML =
     '<div class="links">' + esc(t.made_by) + ' <a href="https://dreierlabs.com/" rel="noopener"><b>Dreier Labs™</b></a> · <a href="https://dreierlabs.com/impressum" rel="noopener">' + esc(t.imprint) + '</a> · ' + reportLink('footreport') + ' · <a href="' + (S.lang === 'en' ? 'classroom' : 'unterricht') + '">' + esc(t.school) + '</a> · ' +
     '<details><summary>' + esc(t.privacy) + '</summary><p>' + esc(t.privacy_text) + '</p></details></div>' +
     '<p class="credit">' + esc(t.data_credit) + '</p>';

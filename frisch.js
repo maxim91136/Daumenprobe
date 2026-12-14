@@ -72,13 +72,20 @@
       doc.body.appendChild(bar);
       return bar;
     }
+    // Wie in iOS: ein ruhiger Kreis, der sich beim Ziehen schließt; voll = loslassen. Kein Text, keine Signalfarbe.
+    const RING = 2 * Math.PI * 10;
+    let wasReady = false;
     function paint(dy) {
       const st = pullStage(dy);
-      if (st === 'none') { if (bar) { bar.classList.remove('on'); } return st; }
-      const b = ensureBar(), t = TEXT[lang()];
-      b.textContent = st === 'release' ? t.release : t.pull;
-      b.classList.toggle('ready', st === 'release');
+      if (st === 'none') { if (bar) { bar.classList.remove('on', 'ready'); } wasReady = false; return st; }
+      const b = ensureBar();
+      if (!b.firstChild) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fr-bg" cx="12" cy="12" r="10"/><circle class="fr-arc" cx="12" cy="12" r="10"/></svg>';
+      const p = Math.min(1, (dy - SHOW_AT) / (PULL_AT - SHOW_AT));
+      b.style.setProperty('--arc', (RING * (1 - p)).toFixed(1));
       b.style.setProperty('--pull', Math.min(dy, PULL_AT * 1.5) * 0.5 + 'px');
+      b.classList.toggle('ready', st === 'release');
+      if (st === 'release' && !wasReady) { try { if (nav.vibrate) nav.vibrate(8); } catch (e) { /* egal */ } }
+      wasReady = st === 'release';
       b.classList.add('on');
       return st;
     }
@@ -98,7 +105,7 @@
       if (!active) return;
       active = false;
       if (pullStage(dyNow) === 'release') {
-        if (bar) { bar.textContent = TEXT[lang()].busy; bar.classList.add('ready'); }
+        if (bar) { bar.classList.add('ready', 'busy'); bar.setAttribute('aria-label', TEXT[lang()].busy); }
         win.setTimeout(reloadOnce, 150);
       } else paint(0);
       dyNow = 0;

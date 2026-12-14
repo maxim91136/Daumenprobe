@@ -3,7 +3,7 @@
 'use strict';
 
 /* ---------- Ansichten ---------- */
-const THEME_HEX = { home: '#070a1c', c0: '#070a1c', c1: '#070a1c', c2: '#070a1c', c3: '#070a1c', yes: '#0c7a4a', no: '#a5231d', hit: '#0c7a4a', miss: '#a5231d', wait: '#070a1c' };
+const THEME_HEX = { home: '#070a1c', c0: '#070a1c', c1: '#070a1c', c2: '#070a1c', c3: '#070a1c', yes: '#070a1c', no: '#070a1c', hit: '#070a1c', miss: '#070a1c', wait: '#070a1c' };
 function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
 function claimTheme(claim) { return 'c' + (hashStr(JSON.stringify(claim)) % 4); }
 function themeFor() {
@@ -284,13 +284,13 @@ function weekPts() {
   S.tips.forEach(function (x) { if (!x.resolved || typeof x.pts !== 'number' || x.exam) return; if (x.ts >= a) { now += x.pts; n++; } else if (x.ts >= p) prev += x.pts; });
   return { now: now, prev: prev, n: n };
 }
-function header() { return '<header class="top"><div><div class="brand">' + THUMB + '<h1 class="mark">' + esc(T().title) + '</h1></div><p class="tagline">' + esc(T().tagline) +'</p></div>' + langs(true) + '</header>'; }
+function header() { return '<header class="home-top">' + THUMB + '<h1 class="mark">' + esc(T().title) + '</h1></header>'; }
 function topbar() {
-  if (S.free) return '<header class="top"><span class="freetag">' + esc(T().free_title) + '</span>' + langs() + '</header>';
+  if (S.free) return '<header class="top"><span class="freetag">' + esc(T().free_title) + '</span></header>';
   const n = Math.min(DAILY_LIMIT, todayCount());
   let d = '<div class="dots" role="img" aria-label="' + n + ' / ' + DAILY_LIMIT + '">';
   for (let i = 0; i < DAILY_LIMIT; i++) d += '<i class="' + (i < n ? 'on' : '') + '"></i>';
-  return '<header class="top">' + d + '</div>' + levelPill() + langs() + '</header>';
+  return '<header class="top">' + d + '</div>' + levelPill() + '</header>';
 }
 
 /* Zeigt in der Frage, auf welcher Stufe gespielt wird (Duell und Prüfung immer schwer) */
