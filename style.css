@@ -1359,6 +1359,9 @@ body[data-theme="yes"] .slider::-webkit-slider-thumb, body[data-theme="no"] .sli
 .thumb[data-v="0"] { --tone: #8b7bff; }
 .thumb[data-v="1"] { --tone: var(--gold); }
 .thumb:active { transform: scale(.94); }
+/* Leuchtschein nicht abschneiden: Safari kappt Schatten am Rand des Behälters, solange dessen Einblend-Animation (Unschärfe) eine eigene Ebene hat. Der Behälter reicht darum 24 px nach oben, ohne das Layout zu verschieben. */
+.thumbs { padding-top: 24px; margin-top: -24px; pointer-events: none; }
+.thumbs .thumb { pointer-events: auto; }
 /* Treffer und Plus in Gold, Daneben und Minus in Rosé: passt zur Nachtwelt, kein Ampelgrün */
 body { --green: #ffc35a; --red: #ff8aa6; }
 :where(html[data-mode="light"]) body { --green: #a86400; --red: #c8164a; }
