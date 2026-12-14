@@ -113,16 +113,6 @@ function viewSelftest() {
 }
 
 /* „Was ist neu“: die letzten Einträge aus neu.js, gleiche Quelle wie feed.xml. Nichts wird nachgeladen. */
-function neuBlock() {
-  const N = window.DPX && window.DPX.NEU, t = T();
-  if (!N || !N.ENTRIES.length) return '';
-  const lang = S.lang === 'en' ? 'en' : 'de';
-  const items = N.ENTRIES.slice(0, N.SHOW).map(function (e) {
-    return '<li><time datetime="' + esc(e.date) + '">' + esc(e.date.split('-').reverse().join('.')) + '</time> <b>' + esc(e[lang].titel) + '</b> ' + esc(e[lang].satz) + '</li>';
-  }).join('');
-  return '<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">' + esc(t.neu_title) + '</h2><ul>' + items + '</ul><p><a href="feed.xml" type="application/atom+xml">' + esc(t.neu_feed) + '</a></p></section>';
-}
-
 function render() {
   const root = document.getElementById('app');
   document.documentElement.lang = S.lang;
