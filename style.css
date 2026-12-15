@@ -1,3 +1,5 @@
+/* Doppeltipp vergrößert nicht, Zwei-Finger-Zoom bleibt */
+*{touch-action:manipulation}
 /* Daumenprobe – Design "Horizont" */
 :root {
   --night: #0d0b1f;
