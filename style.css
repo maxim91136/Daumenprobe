@@ -1154,6 +1154,7 @@ footer .neu p { margin: 0; }
    ========================================================================= */
 body {
   --gold: #ffc35a;
+  --gold-text: var(--gold);
   --violet: #8b7bff;
   --violet2: #5b4bff;
   --tab-h: 56px;
@@ -1165,6 +1166,7 @@ body {
 }
 :where(html[data-mode="light"]) body {
   --gold: #c27a00;
+  --gold-text: #996000; /* Schrift in Gold auf Hell: Kontrast 4,9 : 1 (WCAG AA), #c27a00 hatte nur 3,3 : 1 */
   --violet: #6a5cff;
   --violet2: #4a3be0;
   --tab-bg: rgba(248, 246, 255, .78);
@@ -1191,7 +1193,7 @@ main.home { flex: 1; display: flex; flex-direction: column; justify-content: cen
 .hcard { background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow); border-radius: 28px; padding: 34px 21px 21px; text-align: center;
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .hcard .hero-n { display: block; font-size: 4.2rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-stretch: 100%; font-variant-numeric: tabular-nums; }
-.hcard .hrank { display: block; margin-top: 8px; color: var(--gold); font-size: 1.0625rem; font-weight: 600; }
+.hcard .hrank { display: block; margin-top: 8px; color: var(--gold-text); font-size: 1.0625rem; font-weight: 600; }
 .hcard .hrank .flame { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; font-size: .85rem; color: var(--fg2); font-weight: 600; }
 .hcard .hrank .flame .ic { width: 15px; height: 15px; }
 .hcard .rank-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .12); margin: 21px 8px 0; overflow: hidden; }
@@ -1244,7 +1246,7 @@ main.page > details, main.page > section { margin: 0; }
 .statgrid span { display: block; margin-top: 4px; color: var(--fg2); font-size: .8rem; }
 .rankline { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 21px; padding: 16px; box-shadow: var(--shadow); }
 .rankline .rank-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.rankline .rank-top b { color: var(--gold); font-size: 1.0625rem; }
+.rankline .rank-top b { color: var(--gold-text); font-size: 1.0625rem; }
 .rankline .rank-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .12); margin: 13px 0 8px; overflow: hidden; }
 .rankline .rank-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--violet), var(--gold)); }
 .rankline small { color: var(--fg2); font-size: .85rem; }

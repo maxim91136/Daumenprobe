@@ -1,4 +1,4 @@
-/* global DP, S, T, almCard, almS, badgeShelf, claimText, claimsFromSeed, confWord, dailyLimit, dailyNumber, dailyRow, dailyTip, duelCard, esc, examRecs, fill, firstRun, freeLeft, header, ico, langs, lessonCard, levelHint, lvl, measuredText, mlabel, passShelf, pctTxt, rankFor, render, reportLink, resolvedTips, rulesSheet, save, settingsStrip, shareText, signed, steps, streakDays, todayCount, todaySlots, topbar, typeCard, ui, utcKey, weekPts */
+/* global DP, S, T, THUMB, almCard, almS, almTile, badgeShelf, claimText, claimsFromSeed, confWord, dailyLimit, dailyNumber, dailyRow, dailyTile, dailyTip, duelCard, duelTile, esc, examRecs, fill, firstRun, freeLeft, header, ico, langs, lessonCard, levelHint, lvl, measuredText, mlabel, passShelf, pctTxt, rankFor, render, reportLink, resolvedTips, rulesSheet, save, settingsStrip, shareText, signed, steps, streakDays, tabbar, todayCount, todaySlots, topbar, typeCard, ui, utcKey, weekPts */
 /* Daumenprobe – Ansichten: Tagesbilanz und Duell. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
