@@ -1,3 +1,5 @@
+/* Doppeltipp vergrößert nicht, Zwei-Finger-Zoom bleibt */
+*{touch-action:manipulation}
 :root { color-scheme: light dark; --bg: #f4f1ff; --fg: #12122a; --fg2: #4a4a66; --card: #ffffff; --line: #cfcaf0; --ac: #3d3fbf; }
 @media (prefers-color-scheme: dark) { :root { --bg: #070a1c; --fg: #f2f2fa; --fg2: #b4b6d0; --card: #111633; --line: #2c3263; --ac: #ffb866; } }
 * { box-sizing: border-box; }
