@@ -1371,3 +1371,7 @@ body { --green: #ffc35a; --red: #ff8aa6; }
 :where(html[data-mode="light"]) body { --green: #a86400; --red: #c8164a; }
 /* Kurze Bestätigung über der Reiterleiste, nicht darauf */
 body[data-view="home"] #toast, body[data-view="stats"] #toast, body[data-view="settings"] #toast { bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 21px); }
+
+/* Hell-Modus: Die Zeile „Gemessen:“ stand weiß auf weißem Glas (Treffer/Daneben). Dunkle Schrift, wie der Rest der hellen Ergebnisseite. */
+:where(html[data-mode="light"]) body[data-theme="hit"] .measure, :where(html[data-mode="light"]) body[data-theme="miss"] .measure,
+:where(html[data-mode="light"]) body[data-theme="yes"] .measure, :where(html[data-mode="light"]) body[data-theme="no"] .measure { color: var(--fg); }
