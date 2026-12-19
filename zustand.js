@@ -112,3 +112,11 @@ function resolveLater(id) {
     ui.busy = false; ui.msg = T().err; render();
   });
 }
+
+/* Öffentliche Adresse zum Teilen: im Browser die eigene Seite, in der App (capacitor://localhost, file:// …) immer die Domain, damit der Link bei anderen aufgeht */
+const PUBLIC_SITE = 'https://daumenprobe.com/';
+function siteUrl(loc) {
+  loc = loc || location;
+  if (/^https?:$/.test(loc.protocol) && loc.hostname && loc.hostname !== 'localhost' && loc.hostname !== '127.0.0.1') return loc.origin + loc.pathname;
+  return PUBLIC_SITE;
+}

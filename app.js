@@ -130,7 +130,7 @@ document.addEventListener('click', function (e) {
     if (!inv) { toast(T().duel_paste_bad); return; }
     ui.invite = inv; ui.pasteOpen = false; render();
   }
-  else if (act === 'duel-copy-link') { copyText(location.href, T().duel_link_copied); }
+  else if (act === 'duel-copy-link') { copyText(siteUrl() + location.hash, T().duel_link_copied); }
   else if (act === 'duel-new' || act === 'duel-accept') {
     if (S.duelActive) { startDuelClaim(); return; }
     if (act === 'duel-accept' && !ui.invite) return;
