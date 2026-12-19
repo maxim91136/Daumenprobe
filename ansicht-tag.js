@@ -109,8 +109,18 @@ function viewHome() {
   if (ready) h += '<button class="hpill" data-act="tab" data-v="stats">' + esc(fill(t.ready_n, { n: ready })) + '</button>';
   if (ui.invite && !S.duelActive && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)) h += duelCard();
   h += '<div class="tiles">' + dailyTile() + duelTile() + almTile() + '</div>';
+  h += storeNeu();
   h += '</main><i class="sp-bot"></i>';
   return h + tabbar();
+}
+
+/* NEU: die App im App Store (offizielles Apple-Badge, unverändert). Nicht in der App selbst und nicht als Home-Bildschirm-App. */
+function storeNeu() {
+  if (window.Capacitor || inAppMode()) return '';
+  const t = T(), en = S.lang === 'en';
+  return '<p class="store-neu"><span class="neu-marke">' + esc(t.store_neu) + '</span> <span class="store-t">' + esc(t.store_text) + '</span>' +
+    '<a class="store-b" href="https://apps.apple.com/' + (en ? '' : 'de/') + 'app/daumenprobe/id6847203505">' +
+    '<img src="/img/store/app-store-' + (en ? 'en' : 'de') + '.svg" alt="' + esc(t.store_alt) + '" width="120" height="40"></a></p>';
 }
 
 function viewFaq() {

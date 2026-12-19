@@ -4,6 +4,7 @@
   const X = window.DPX = window.DPX || {};
   X.I18N = X.I18N || {};
   X.I18N.en = {
+    store_neu: 'New', store_text: 'The app for iPhone and iPad', store_alt: 'Download on the App Store',
     title: 'Daumenprobe',
     app_title: 'Add it as an app', app_text: 'iPhone (Safari): tap the share icon, then “Add to Home Screen”.\nAndroid (Chrome): open the three-dot menu, then “Install app” or “Add to Home screen”.\nImportant on iPhone: the app has its own storage and starts with an empty record. Save your progress first under “Save and load”.', school: 'For the classroom', school_card_t: 'For teachers and the classroom', school_card_p: 'Fifteen minutes of Daumenprobe in class: ideas, flow and notes, without an account and without tracking.',
     neu_title: 'What’s new',

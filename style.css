@@ -1375,3 +1375,10 @@ body[data-view="home"] #toast, body[data-view="stats"] #toast, body[data-view="s
 /* Hell-Modus: Die Zeile „Gemessen:“ stand weiß auf weißem Glas (Treffer/Daneben). Dunkle Schrift, wie der Rest der hellen Ergebnisseite. */
 :where(html[data-mode="light"]) body[data-theme="hit"] .measure, :where(html[data-mode="light"]) body[data-theme="miss"] .measure,
 :where(html[data-mode="light"]) body[data-theme="yes"] .measure, :where(html[data-mode="light"]) body[data-theme="no"] .measure { color: var(--fg); }
+
+/* NEU: die App im App Store, unter den Kacheln. Badge unverändert (Apple: min. 40 px hoch), Abstände 8 : 13 (goldener Schnitt). */
+.store-neu { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 13px; margin: 0; text-align: center; color: var(--fg2); font-size: .85rem; }
+.store-neu .neu-marke { display: inline-block; padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg, var(--violet), var(--violet2)); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.store-neu .store-b { display: inline-flex; border-radius: 8px; }
+.store-neu .store-b img { display: block; height: 40px; width: auto; }
+html.ist-app .store-neu { display: none; }
