@@ -24,7 +24,7 @@ function load() {
   return ctx;
 }
 const ctx = load();
-const E = vm.runInContext('({ parseInvite, PERSON_YEAR, MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
+const E = vm.runInContext('({ parseInvite, siteUrl, PERSON_YEAR, MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
 
 test('Jeder Fragetyp liefert eine gültige Behauptung mit vollständigen Texten (de und en)', () => {
   Object.keys(E.MAKERS).forEach(function (tpl) {
@@ -117,4 +117,12 @@ test('Reiter: Start, Fortschritt und Einstellungen bauen sich ohne Fehler, Start
     ['data-act="lang"', 'data-act="mode-set"', 'data-act="level"', 'data-act="skin"', 'id="backup"', 'data-act="faq"'].forEach(function (k) { assert.ok(set.includes(k), 'in den Einstellungen: ' + k); });
   });
   V.S.lang = 'de';
+});
+
+test('Teilen-Adresse ist in der App immer die öffentliche Domain', () => {
+  const app = { protocol: 'capacitor:', hostname: 'localhost', origin: 'capacitor://localhost', pathname: '/' };
+  assert.equal(E.siteUrl(app), 'https://daumenprobe.com/');
+  assert.equal(E.siteUrl({ protocol: 'file:', hostname: '', origin: 'null', pathname: '/x/index.html' }), 'https://daumenprobe.com/');
+  assert.equal(E.siteUrl({ protocol: 'http:', hostname: 'localhost', origin: 'http://localhost:8080', pathname: '/' }), 'https://daumenprobe.com/');
+  assert.equal(E.siteUrl({ protocol: 'https:', hostname: 'daumenprobe.com', origin: 'https://daumenprobe.com', pathname: '/' }), 'https://daumenprobe.com/');
 });

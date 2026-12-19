@@ -55,7 +55,7 @@ function dayCard() {
 function shareStatus() {
   const t = T(), st = DP.stats(resolvedTips()), rk = rankFor(DP.peak(S.tips)), sk = streakDays();
   const text = fill(t.status_share_text, { r: rk.name, p: signed(st.pts + almS().pts), s: sk ? ' · ' + (sk === 1 ? t.streak_1 : fill(t.streak_n, { n: sk })) : '', h: Math.round(st.hitRate * 100) });
-  shareText(text + '\n\n' + location.origin + location.pathname);
+  shareText(text + '\n\n' + siteUrl());
 }
 
 function shareDay() {
@@ -63,7 +63,7 @@ function shareDay() {
   const pts = done.reduce(function (a, x) { return a + (x.pts || 0); }, 0);
   const hits = done.filter(function (x) { return DP.isHit(x.tip, x.outcome); }).length;
   const d = new Date().toLocaleDateString(S.lang === 'en' ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'long' });
-  shareText(fill(t.day_share_text, { d: d, row: dayRow(list), h: hits, n: done.length, p: signed(pts) }) + '\n\n' + location.origin + location.pathname);
+  shareText(fill(t.day_share_text, { d: d, row: dayRow(list), h: hits, n: done.length, p: signed(pts) }) + '\n\n' + siteUrl());
 }
 setInterval(function () { const el = document.getElementById('daycd'); if (el) el.textContent = countdownText(); }, 30000);
 
@@ -220,7 +220,7 @@ function finishDuel(seed) {
 }
 function duelLink(seed) {
   const d = S.duels[seed];
-  return location.origin + location.pathname + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts;
+  return siteUrl() + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts;
 }
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];

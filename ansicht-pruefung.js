@@ -74,7 +74,7 @@ function shareType() {
   const t = T(), ty = thumbType();
   if (ty.more) return;
   const d = t.types[ty.key];
-  shareText(fill(t.type_share, { e: '', n: d[1], d: d[2] }).replace(/: +/, ': ') + '\n\n' + location.origin + location.pathname);
+  shareText(fill(t.type_share, { e: '', n: d[1], d: d[2] }).replace(/: +/, ': ') + '\n\n' + siteUrl());
 }
 function dailyRow() {
   let row = '';
@@ -89,7 +89,7 @@ function shareDaily() {
   if (!d || !d.resolved) return;
   const hit = DP.isHit(d.tip, d.outcome), row = dailyRow();
   shareText(fill(t.share_head, { n: dailyNumber(key) }) + '\n' + (row.replace(/⬜/g, '').length > 2 ? row : hit ? '🟩' : '🟥') + '\n\n' + claimText(d.claim, S.lang) + '\n' +
-    fill(t.share_pts, { p: signed(d.pts) }) + '\n\n' + location.origin + location.pathname);
+    fill(t.share_pts, { p: signed(d.pts) }) + '\n\n' + siteUrl());
 }
 
 function badges(r, hit) {
