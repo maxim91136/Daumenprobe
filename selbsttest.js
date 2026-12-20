@@ -1,4 +1,4 @@
-/* global CITIES, DP, FACTS, MAKERS, S, SEA, T, THEME_HEX, WIKI_ALL, activeSkin, celebrate, claimText, countUp, esc, fetchJson, fill, freeLeft, measure, measuredText, reportLink, submitInstant, themeFor, ui, viewAlm, viewConf, viewDuelEnd, viewExamEnd, viewFaq, viewHome, viewLater, viewResult, viewSettings, viewStats, viewTip, wdIds, wdValue */
+/* global CITIES, DP, FACTS, MAKERS, S, SEA, T, THEME_HEX, WIKI_ALL, activeSkin, celebrate, claimText, countUp, esc, fetchJson, fill, freeLeft, measure, measuredText, reportLink, submitInstant, themeFor, ui, viewAlm, viewConf, viewDuelEnd, viewDuelPick, viewInvite, viewExamEnd, viewFaq, viewHome, viewLater, viewResult, viewSettings, viewStats, viewTip, wdIds, wdValue */
 /* Daumenprobe – Selbsttest (#selftest). Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -116,7 +116,7 @@ function viewSelftest() {
 function render() {
   const root = document.getElementById('app');
   document.documentElement.lang = S.lang;
-  const views = { faq: viewFaq, home: viewHome, tip: viewTip, conf: viewConf, result: viewResult, later: viewLater, alm: viewAlm, duelend: viewDuelEnd, examend: viewExamEnd, selftest: viewSelftest, stats: viewStats, settings: viewSettings };
+  const views = { faq: viewFaq, home: viewHome, tip: viewTip, conf: viewConf, result: viewResult, later: viewLater, alm: viewAlm, duelend: viewDuelEnd, duelpick: viewDuelPick, invite: viewInvite, examend: viewExamEnd, selftest: viewSelftest, stats: viewStats, settings: viewSettings };
   const theme = themeFor();
   root.classList.toggle('enter', document.body.getAttribute('data-view') !== ui.view);
   document.body.setAttribute('data-theme', theme);

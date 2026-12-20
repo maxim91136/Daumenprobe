@@ -16,7 +16,12 @@ function themeFor() {
   return 'home';
 }
 const STEPS = { s: [50, 75, 100], m: [50, 60, 70, 80, 90, 100], l: [50, 60, 70, 80, 90, 100] };
-function lvl() { return STEPS[S.level] ? S.level : 'l'; }
+/* Stufe des Spiels: im Duell die vom Einladenden gewählte (gilt für beide), in der Prüfung immer Schwer, sonst die eigene */
+function lvl() {
+  if (ui.duel) { const d = S.duels && S.duels[ui.duel.seed]; return d && STEPS[d.level] ? d.level : 'l'; }
+  if (ui.exam) return 'l';
+  return STEPS[S.level] ? S.level : 'l';
+}
 function steps() { return STEPS[lvl()]; }
 function confWord(c, level) {
   const L2 = level || lvl();
@@ -296,7 +301,7 @@ function topbar() {
 
 /* Zeigt in der Frage, auf welcher Stufe gespielt wird (Duell und Prüfung immer schwer) */
 function levelPill() {
-  const k = (ui.duel || ui.exam) ? 'l' : lvl();
+  const k = ui.view === 'duelend' && S.duels[ui.duelEnd] ? (S.duels[ui.duelEnd].level || 'l') : lvl();
   return '<span class="lvlpill lvl-' + k + '">' + esc(T().lvl[k]) + '</span>';
 }
 

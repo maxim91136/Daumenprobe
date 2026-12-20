@@ -203,12 +203,12 @@
       'The Order has nothing left to teach you. Except humility.'
     ],
     timer_label: 'Time for this claim: 20 seconds', timer_sr: '{n} seconds left', in_secs: 'in {s} s', gut_secs: 'Gut feeling: {s} s', timeout_word: 'Time is up', timeout_said: 'No tip: 0 points, counts as a miss.', timeout_conf: 'Time is up: your tip counts with the confidence that was set.',
-    duel_new: 'Duel a friend', duel_sub: 'Same 5 claims, one link, no account. 20 seconds per claim, gut feeling counts.', duel_level: 'Duels are always on Hard, so both players score the same way.',
+    duel_new: 'Duel a friend', duel_sub: 'Same 5 claims, one link, no account. 20 seconds per claim, gut feeling counts.', duel_level: 'Level {l}, chosen by whoever invites you. Applies to both.', duel_pick: 'Which level?', duel_later: 'Later', duel_pick_sub: 'The level applies to you and your friend, however you usually play.', duel_pick_k: { s: 'Hits earn half points, a miss costs nothing.', m: 'Hits earn three quarters, a miss costs 60 %.', l: 'Full points, misses really cost.' },
     duel_paste: 'Paste invitation', duel_paste_ph: 'Paste the link here', duel_paste_go: 'Go', duel_paste_bad: 'That text has no duel invitation in it. Paste the whole link.',
-    duel_app_hint: 'Do you play Daumenprobe as an app on your home screen? Then copy the link and paste it there under “Duel”, so the points land in your own progress.', duel_copy_link: 'Copy link', duel_link_copied: 'Link copied. Open the app and tap “Paste invitation”.', duel_once: 'One duel per day.', duel_cont: 'Continue duel ({i}/5)',
+    duel_app_hint: 'Do you play Daumenprobe as an app on your home screen? Then copy the link and paste it there under “Duel”, so the points land in your own progress.', duel_copy_link: 'Copy link', duel_link_copied: 'Link copied. Open the app and tap “Paste invitation”.', duel_once: 'One duel per day and level. Pick another level or come back tomorrow.', duel_cont: 'Continue duel ({i}/5)',
     duel_invite: 'Duel invitation', duel_friend: 'Friend: {row} · {p} points', duel_accept: 'Accept', duel_next: 'Next ({i}/5)', duel_eval: 'See result',
     duel_title: 'Duel', duel_you: 'You', duel_them: 'Friend', duel_win: 'You won!', duel_lose: 'You lost. Rematch?', duel_draw: 'A draw.',
-    duel_share_text: 'Daumenprobe duel\n{row} · {p} points{s}\n\nCan you beat it? Same 5 claims, right here:', duel_waiting: 'Send the link. Your friend plays the same 5 claims and sees your result.', duel_show: 'Duel result',
+    duel_share_text: 'Daumenprobe duel · {l}\n{row} · {p} points{s}\n\nCan you beat it? Same 5 claims, right here:', duel_waiting: 'Send the link. Your friend plays the same 5 claims and sees your result.', duel_show: 'Duel result',
     types: {
       coin: ['', 'The Coin Flipper', 'You almost always play it safe at 50%. Boldness pays more when you sense something.'],
       wolf: ['', 'The Daredevil', 'You are surer than your hits justify. A few percent less, and fewer ouches.'],

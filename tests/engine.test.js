@@ -93,7 +93,7 @@ test('Personenfragen: mindestens 10 Jahre Abstand, jede Person hat ein Jahr', ()
 
 test('Duell-Einladung wird aus Link, Linkteil und Fremdtext gelesen', () => {
   const a = E.parseInvite('https://daumenprobe.com/#d=ab12cd&o=hmhhm&p=26');
-  assert.deepEqual(JSON.parse(JSON.stringify(a)), { seed: 'ab12cd', row: 'hmhhm', pts: 26, secs: null });
+  assert.deepEqual(JSON.parse(JSON.stringify(a)), { seed: 'ab12cd', row: 'hmhhm', pts: 26, secs: null, lv: 'l' });
   assert.equal(E.parseInvite('Daumenprobe-Duell 🟩🟥 https://x.de/#d=ZZ99yy').seed, 'zz99yy');
   assert.equal(E.parseInvite('#d=ab12cd&o=hmhhm&p=-7').pts, -7);
   assert.equal(E.parseInvite('kein Link hier'), null);
@@ -128,7 +128,7 @@ test('Teilen-Adresse ist in der App immer die öffentliche Domain', () => {
 });
 
 test('Duell-Link: Zeit (&t=) wird gelesen, alte Links ohne Zeit gehen weiter', () => {
-  assert.deepEqual(JSON.parse(JSON.stringify(E.parseInvite('#d=abc123&o=hhmhm&p=12&t=41'))), { seed: 'abc123', row: 'hhmhm', pts: 12, secs: 41 });
+  assert.deepEqual(JSON.parse(JSON.stringify(E.parseInvite('#d=abc123&o=hhmhm&p=12&t=41'))), { seed: 'abc123', row: 'hhmhm', pts: 12, secs: 41, lv: 'l' });
   const alt = E.parseInvite('#d=abc123&o=hhmhm&p=12');
   assert.equal(alt.secs, null); assert.equal(alt.pts, 12);
 });
@@ -149,4 +149,12 @@ test('Duell-Teilentext: Zeit steht hinter den Punkten (DE und EN)', () => {
     const s = vm.runInContext('fill', ctx)(t.duel_share_text, { row: 'X', p: '-4', s: ' · ' + vm.runInContext('fill', ctx)(t.in_secs, { s: 48 }) });
     assert.match(s, /-4 (Punkte|points) · in 48 s\n/);
   });
+});
+
+test('Duell-Stufe: steckt im Link (&l=), gilt für beide und ersetzt die eigene Einstellung', () => {
+  assert.equal(E.parseInvite('#d=abc123&o=hhmhm&p=12&t=41&l=s').lv, 's');
+  assert.equal(E.parseInvite('#d=abc123&o=hhmhm&p=12').lv, 'l');
+  const r = vm.runInContext('(function(){ S.level = "s"; S.duels.zz = { day: utcKey(), level: "m" }; ui.duel = { seed: "zz", i: 0 }; const a = lvl(), n = steps().length; ui.duel = null; const b = lvl(); S.duels.zz.done = true; return { a: a, n: n, b: b, free: duelFree(), m: duelToday("m"), s: duelToday("s") }; })()', ctx);
+  assert.equal(r.a, 'm'); assert.equal(r.n, 6); assert.equal(r.b, 's');
+  assert.equal(r.m, true); assert.equal(r.s, false); assert.equal(r.free, true);
 });

@@ -1398,3 +1398,6 @@ html.ist-app .store-neu { display: none; }
 .gut .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .vs small { display: block; opacity: .75; font-size: .85rem; }
+.btn.pick { text-align: center; }
+.btn.pick small { display: block; font-weight: 500; font-size: .8rem; opacity: .85; margin-top: 2px; }
+.duelpick .btn { margin-bottom: 10px; }

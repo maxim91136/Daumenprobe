@@ -1,4 +1,4 @@
-/* global ALM_N, CITIES, DP, S, T, almDone, almS, badgeShelf, claimText, dailyTip, dayCard, dailyLimit, duelToday, esc, fill, ico, inAppMode, langs, levelHint, lessonCard, lvl, neuBlock, passShelf, pctTxt, rankFor, resolvedTips, rulesSheet, signed, skinOk, SKINS, rankIndex, activeSkin, streakDays, todayCount, typeCard, ui, utcKey, weekPts */
+/* global ALM_N, CITIES, DP, S, T, almDone, almS, badgeShelf, claimText, dailyTip, dayCard, dailyLimit, duelFree, duelToday, esc, fill, ico, inAppMode, langs, levelHint, lessonCard, lvl, neuBlock, passShelf, pctTxt, rankFor, resolvedTips, rulesSheet, signed, skinOk, SKINS, rankIndex, activeSkin, streakDays, todayCount, typeCard, ui, utcKey, weekPts */
 /* Daumenprobe – Reiter: Leiste unten (Heute, Fortschritt, Einstellungen), die drei Kacheln der Startseite und die Seiten Fortschritt und Einstellungen.
    Klassisches Skript, teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
@@ -52,7 +52,7 @@ function duelTile() {
   const t = T();
   if (S.duelActive) return tile('duel-continue', '', ico('swords'), t.duel_title, 'new');
   const last = Object.keys(S.duels || {}).filter(function (k) { return S.duels[k].done && S.duels[k].day === utcKey(); })[0];
-  if (last) return tile('duel-show', last, '', t.duel_title, 'done');
+  if (last && !duelFree()) return tile('duel-show', last, '', t.duel_title, 'done');
   return tile('duel-new', '', ico('swords'), t.duel_title, '');
 }
 function almTile() {
