@@ -93,7 +93,7 @@ test('Personenfragen: mindestens 10 Jahre Abstand, jede Person hat ein Jahr', ()
 
 test('Duell-Einladung wird aus Link, Linkteil und Fremdtext gelesen', () => {
   const a = E.parseInvite('https://daumenprobe.com/#d=ab12cd&o=hmhhm&p=26');
-  assert.deepEqual(JSON.parse(JSON.stringify(a)), { seed: 'ab12cd', row: 'hmhhm', pts: 26 });
+  assert.deepEqual(JSON.parse(JSON.stringify(a)), { seed: 'ab12cd', row: 'hmhhm', pts: 26, secs: null });
   assert.equal(E.parseInvite('Daumenprobe-Duell 🟩🟥 https://x.de/#d=ZZ99yy').seed, 'zz99yy');
   assert.equal(E.parseInvite('#d=ab12cd&o=hmhhm&p=-7').pts, -7);
   assert.equal(E.parseInvite('kein Link hier'), null);
@@ -125,4 +125,20 @@ test('Teilen-Adresse ist in der App immer die öffentliche Domain', () => {
   assert.equal(E.siteUrl({ protocol: 'file:', hostname: '', origin: 'null', pathname: '/x/index.html' }), 'https://daumenprobe.com/');
   assert.equal(E.siteUrl({ protocol: 'http:', hostname: 'localhost', origin: 'http://localhost:8080', pathname: '/' }), 'https://daumenprobe.com/');
   assert.equal(E.siteUrl({ protocol: 'https:', hostname: 'daumenprobe.com', origin: 'https://daumenprobe.com', pathname: '/' }), 'https://daumenprobe.com/');
+});
+
+test('Duell-Link: Zeit (&t=) wird gelesen, alte Links ohne Zeit gehen weiter', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(E.parseInvite('#d=abc123&o=hhmhm&p=12&t=41'))), { seed: 'abc123', row: 'hhmhm', pts: 12, secs: 41 });
+  const alt = E.parseInvite('#d=abc123&o=hhmhm&p=12');
+  assert.equal(alt.secs, null); assert.equal(alt.pts, 12);
+});
+
+test('Zeit abgelaufen ohne Tipp: 0 Punkte, zählt als daneben, fließt nicht in die Auswertung', () => {
+  const r = vm.runInContext('(function(){ const rec = { id: "t1", claim: newClaim(), tip: true, conf: 50, level: "l", duel: "x", noTip: true, secs: 20, resolved: false }; finishTip(rec, { outcome: true, shown: null }); S.tips.push(rec); return { rec: rec, n: resolvedTips().length, hit: DP.isHit(rec.tip, rec.outcome) }; })()', ctx);
+  assert.equal(r.rec.pts, 0); assert.equal(r.hit, false); assert.equal(r.n, 0);
+});
+
+test('Zeit abgelaufen mit Tipp: Punkte wie üblich', () => {
+  const rec = vm.runInContext('(function(){ const rec = { id: "t2", claim: newClaim(), tip: true, conf: 50, level: "l", timedOut: true, resolved: false }; finishTip(rec, { outcome: true, shown: null }); return rec; })()', ctx);
+  assert.equal(rec.pts, 5);
 });

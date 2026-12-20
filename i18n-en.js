@@ -202,7 +202,8 @@
       'They say your thumb replaces the weather service.',
       'The Order has nothing left to teach you. Except humility.'
     ],
-    duel_new: 'Duel a friend', duel_sub: 'Same 5 claims, one link, no account. Play fair: no looking it up.', duel_level: 'Duels are always on Hard, so both players score the same way.',
+    timer_label: 'Time for this claim: 20 seconds', timer_sr: '{n} seconds left', in_secs: 'in {s} s', gut_secs: 'Gut feeling: {s} s', timeout_word: 'Time is up', timeout_said: 'No tip: 0 points, counts as a miss.', timeout_conf: 'Time is up: your tip counts with the confidence that was set.',
+    duel_new: 'Duel a friend', duel_sub: 'Same 5 claims, one link, no account. 20 seconds per claim, gut feeling counts.', duel_level: 'Duels are always on Hard, so both players score the same way.',
     duel_paste: 'Paste invitation', duel_paste_ph: 'Paste the link here', duel_paste_go: 'Go', duel_paste_bad: 'That text has no duel invitation in it. Paste the whole link.',
     duel_app_hint: 'Do you play Daumenprobe as an app on your home screen? Then copy the link and paste it there under “Duel”, so the points land in your own progress.', duel_copy_link: 'Copy link', duel_link_copied: 'Link copied. Open the app and tap “Paste invitation”.', duel_once: 'One duel per day.', duel_cont: 'Continue duel ({i}/5)',
     duel_invite: 'Duel invitation', duel_friend: 'Friend: {row} · {p} points', duel_accept: 'Accept', duel_next: 'Next ({i}/5)', duel_eval: 'See result',

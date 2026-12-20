@@ -1382,3 +1382,19 @@ body[data-view="home"] #toast, body[data-view="stats"] #toast, body[data-view="s
 .store-neu .store-b { display: inline-flex; border-radius: 8px; }
 .store-neu .store-b img { display: block; height: 40px; width: auto; }
 html.ist-app .store-neu { display: none; }
+
+/* Zeit: hart (Duell, Tagesfrage) und weich (stille Sanduhr im freien Spiel) */
+.timer { display: flex; align-items: center; gap: 8px; width: min(100%, 320px); margin: 0 auto 10px; font-variant-numeric: tabular-nums; }
+.timer b { font-size: 1.05rem; min-width: 1.6em; text-align: right; }
+.timer small { opacity: .75; }
+.timer .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; opacity: .8; }
+.timer.soft { justify-content: center; opacity: .7; }
+.timer.hard { position: relative; height: 34px; border-radius: 999px; padding: 0 14px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; justify-content: flex-end; }
+.timer.hard #tmrbar { position: absolute; inset: 0 auto 0 0; width: var(--left, 100%); background: var(--accent, #6a5cff); opacity: .35; border-radius: 999px; }
+.timer.hard b, .timer.hard small { position: relative; }
+.timer.hard.low #tmrbar { opacity: .6; }
+.timer.hard.low b { color: var(--gold, currentColor); }
+.gut { font-size: .95rem; opacity: .8; display: flex; gap: 6px; align-items: center; justify-content: center; margin: 4px 0 10px; }
+.gut .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vs small { display: block; opacity: .75; font-size: .85rem; }

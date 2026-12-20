@@ -89,7 +89,7 @@ function shareDaily() {
   if (!d || !d.resolved) return;
   const hit = DP.isHit(d.tip, d.outcome), row = dailyRow();
   shareText(fill(t.share_head, { n: dailyNumber(key) }) + '\n' + (row.replace(/⬜/g, '').length > 2 ? row : hit ? '🟩' : '🟥') + '\n\n' + claimText(d.claim, S.lang) + '\n' +
-    fill(t.share_pts, { p: signed(d.pts) }) + '\n\n' + siteUrl());
+    fill(t.share_pts, { p: signed(d.pts) }) + (d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '') + '\n\n' + siteUrl());
 }
 
 function badges(r, hit) {
@@ -185,9 +185,11 @@ function viewResult() {
   }
   return topbar() + '<main class="stage">' +
     '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
-    '<p class="big-word">' + esc(hit ? t.hit : t.miss) + '</p>' +
+    '<p class="big-word">' + esc(r.noTip ? t.timeout_word : hit ? t.hit : t.miss) + '</p>' +
     '<div class="points"><span id="pn" data-v="' + r.pts + '">' + signed(r.pts) + '</span><small>' + esc(t.pts_unit) + '</small></div>' +
-    '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' ' + esc((r.level === 's' || r.level === 'm') ? fill(t.you_tipped_w, { tip: r.tip ? t.yes : t.no, conf: confWord(r.conf, r.level).toLowerCase() }) : fill(t.you_tipped, { tip: r.tip ? t.yes : t.no, conf: r.conf })) + '</p>' +
+    '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' ' + esc(r.noTip ? t.timeout_said : (r.level === 's' || r.level === 'm') ? fill(t.you_tipped_w, { tip: r.tip ? t.yes : t.no, conf: confWord(r.conf, r.level).toLowerCase() }) : fill(t.you_tipped, { tip: r.tip ? t.yes : t.no, conf: r.conf })) + '</p>' +
+    (r.timedOut && !r.noTip ? '<p class="small">' + esc(t.timeout_conf) + '</p>' : '') +
+    (!r.timedOut && r.secs != null && !r.practice ? '<p class="gut">' + ico('timer') + ' ' + esc(fill(t.gut_secs, { s: r.secs })) + '</p>' : '') +
     (r.free ? '<span class="badge up">' + ico('gift') + ' ' + esc(t.free_note) + '</span>' : '') +
     badges(r, hit) +
     '<div class="measure"><b>' + esc(mlabel(r.claim, 'measured')) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
