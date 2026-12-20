@@ -214,7 +214,7 @@
       falcon: ['', 'Der Falke', 'Du bist mutig und liegst dabei richtig. Selten und stark.'],
       fox: ['', 'Der Fuchs', 'Du schätzt dich fast genau richtig ein. Das ist die Kunst.']
     },
-    type_title: 'Dein Daumen-Typ', type_more: 'Noch {n} gemessene Tipps, dann steht dein Typ fest.', type_open: '{k} warten noch auf ihre Messung.', type_more1: 'Noch 1 gemessener Tipp, dann steht dein Typ fest.', type_stats: 'Ø Sicherheit {c}\u00a0% · Trefferquote {h}\u00a0%', type_share: 'Mein Daumen-Typ bei der Daumenprobe:\n\n{n}\n{d}\n\nWelcher Typ bist du?',
+    type_title: 'Dein Daumen-Typ', type_more: 'Noch {n} gemessene Tipps, dann steht dein Typ fest.', type_open: '{k} warten noch auf ihre Messung.', type_more1: 'Noch 1 gemessener Tipp, dann steht dein Typ fest.', type_stats: 'Ø Sicherheit {c}\u00a0% · Trefferquote {h}\u00a0%', type_share: 'Mein Daumen-Typ bei der Daumenprobe:\n\n👍 {n}\n{d}\n\nWelcher Typ bist du?',
     exam_title: 'Aufstiegsprüfung', exam_ready: 'Prüfung für {r}: 3 schwere Behauptungen, mindestens 2 Treffer.', exam_start: 'Prüfung starten', exam_cont: 'Prüfung fortsetzen ({i}/3)',
     exam_tomorrow: 'Nicht bestanden. Neuer Versuch morgen.', exam_next: 'Weiter ({i}/3)', exam_eval: 'Auswerten', exam_pass: 'Bestanden!', exam_fail: 'Nicht bestanden.', exam_newrank: 'Neuer Rang: {r}', exam_again: 'Du brauchtest 2 Treffer. Morgen gibt es einen neuen Versuch.',
     pass_title: 'Weltreise-Pass', pass_help: 'Triff einmal in jeder Stadt, dann bekommst du den Stempel.',

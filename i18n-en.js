@@ -216,7 +216,7 @@
       falcon: ['', 'The Falcon', 'You are bold and right at the same time. Rare and strong.'],
       fox: ['', 'The Fox', 'You judge yourself almost exactly right. That is the art.']
     },
-    type_title: 'Your thumb type', type_more: '{n} more measured guesses, then your type is set.', type_open: '{k} still waiting to be measured.', type_more1: '1 more measured guess, then your type is set.', type_stats: 'Avg. confidence {c}\u00a0% · hit rate {h}\u00a0%', type_share: 'My Daumenprobe thumb type:\n\n{n}\n{d}\n\nWhich type are you?',
+    type_title: 'Your thumb type', type_more: '{n} more measured guesses, then your type is set.', type_open: '{k} still waiting to be measured.', type_more1: '1 more measured guess, then your type is set.', type_stats: 'Avg. confidence {c}\u00a0% · hit rate {h}\u00a0%', type_share: 'My Daumenprobe thumb type:\n\n👍 {n}\n{d}\n\nWhich type are you?',
     exam_title: 'Rank exam', exam_ready: 'Exam for {r}: 3 hard claims, at least 2 hits.', exam_start: 'Start exam', exam_cont: 'Continue exam ({i}/3)',
     exam_tomorrow: 'Not passed. Try again tomorrow.', exam_next: 'Next ({i}/3)', exam_eval: 'See result', exam_pass: 'Passed!', exam_fail: 'Not passed.', exam_newrank: 'New rank: {r}', exam_again: 'You needed 2 hits. A new attempt opens tomorrow.',
     pass_title: 'World pass', pass_help: 'Hit once in every city to earn its stamp.',
