@@ -158,3 +158,19 @@ test('Duell-Stufe: steckt im Link (&l=), gilt für beide und ersetzt die eigene 
   assert.equal(r.a, 'm'); assert.equal(r.n, 6); assert.equal(r.b, 's');
   assert.equal(r.m, true); assert.equal(r.s, false); assert.equal(r.free, true);
 });
+
+test('Teilen-Texte: Absätze, Leerzeile vor dem Link, keine Platzhalter übrig (DE und EN)', () => {
+  const fillF = vm.runInContext('fill', ctx);
+  ['de', 'en'].forEach((lg) => {
+    const t = E.I18N[lg];
+    const texte = [
+      fillF(t.type_share, { n: 'Der Zauderer', d: 'Du triffst öfter, als du dir zutraust.' }),
+      fillF(t.status_share_text, { r: 'Neuling', p: '+5', s: '', h: 50 }),
+      fillF(t.day_share_text, { d: '20. Dezember', row: '🟩🟥', h: 1, n: 2, p: '+3' }),
+      fillF(t.duel_share_text, { l: t.lvl.s, row: '🟩🟥', p: '+3', s: ' · ' + fillF(t.in_secs, { s: 9 }) }),
+      fillF(t.share_head, { n: 7 }) + '\n\n🟩\n\nBehauptung\n' + fillF(t.share_pts, { p: '+5' }) + '\n\n' + t.share_cta
+    ];
+    texte.forEach((x) => { assert.ok(!/[{}]|undefined/.test(x), lg + ': ' + x); assert.ok(/\n\n/.test(x), lg + ' ohne Absatz: ' + x); assert.ok(!/\n\n\n/.test(x)); });
+    assert.match(texte[0], /^[^\n]+:\n\n[^\n]+\n[^\n]+\n\n[^\n]+\?$/);
+  });
+});
