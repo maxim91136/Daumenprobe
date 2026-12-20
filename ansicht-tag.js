@@ -250,9 +250,13 @@ function viewDuelPick() {
     '<main class="stage duelpick"><p class="small-claim">' + esc(t.duel_title) + '</p>' +
     '<p class="big-word" style="font-size:clamp(2.2rem,11vw,3.6rem)">' + esc(t.duel_pick) + '</p>' +
     '<p class="said">' + esc(t.duel_pick_sub) + '</p>';
-  ['s', 'm', 'l'].forEach(function (k) {
-    h += '<button class="btn pick' + (k === S.level ? ' go' : '') + '" data-act="duel-go" data-v="' + k + '"><b>' + esc(t.lvl[k]) + '</b><small>' + esc(t.duel_pick_k[k]) + '</small></button>';
+  h += '<div class="picks">';
+  ['s', 'm', 'l'].forEach(function (k, i) {
+    h += '<button class="pickcard lv-' + k + '" data-act="duel-go" data-v="' + k + '"><span class="pk-main"><b>' + esc(t.lvl[k]) + '</b>' +
+      '<span class="pk-line">' + esc(t.duel_pick_hit[k]) + '</span><span class="pk-line">' + esc(t.duel_pick_miss[k]) + '</span></span>' +
+      '<span class="pk-meter" aria-hidden="true"><i class="' + (i >= 0 ? 'on' : '') + '"></i><i class="' + (i >= 1 ? 'on' : '') + '"></i><i class="' + (i >= 2 ? 'on' : '') + '"></i></span></button>';
   });
+  h += '</div>';
   if (ui.msg) h += '<p class="hint">' + esc(ui.msg) + '</p>';
   return h + '<div class="spacer"></div></main>';
 }
