@@ -133,6 +133,7 @@ function render() {
     '<details><summary>' + esc(t.privacy) + '</summary><p>' + esc(t.privacy_text) + '</p></details></div>' +
     '<p class="credit">' + esc(t.data_credit) + '</p>';
   window.scrollTo(0, 0);
+  timerArm();
   if (ui.view === 'result') { countUp(); celebrate(DP.isHit(ui.result.tip, ui.result.outcome)); }
 }
 

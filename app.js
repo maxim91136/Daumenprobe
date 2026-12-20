@@ -137,7 +137,7 @@ document.addEventListener('click', function (e) {
     const seed = act === 'duel-new' ? Math.random().toString(36).slice(2, 8) : ui.invite.seed;
     if (S.duels[seed] && S.duels[seed].done) { ui.duelEnd = seed; ui.view = 'duelend'; render(); return; }
     if (duelToday()) { ui.msg = T().duel_once; render(); return; }
-    const opp = act === 'duel-accept' && ui.invite.row && ui.invite.pts !== null ? { row: ui.invite.row, pts: ui.invite.pts } : null;
+    const opp = act === 'duel-accept' && ui.invite.row && ui.invite.pts !== null ? { row: ui.invite.row, pts: ui.invite.pts, secs: ui.invite.secs } : null;
     S.duels[seed] = { day: utcKey(), opp: opp }; S.duelActive = { seed: seed };
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* egal */ }
     ui.invite = null; save(S); startDuelClaim();
@@ -272,6 +272,7 @@ document.addEventListener('keydown', function (e) {
   else if (e.key === 'ArrowLeft') chooseTip(false);
 });
 
+document.addEventListener('visibilitychange', function () { if (!document.hidden && timerIv) timerTick(); });
 readInvite();
 window.addEventListener('hashchange', function () { readInvite(); if (location.hash === '#selftest' && ui.view === 'home') ui.view = 'selftest'; if (ui.view === 'home' || ui.view === 'selftest') render(); });
 if (S.current && validClaim(S.current.claim) && DP.dayKey(new Date(S.current.ts)) === DP.dayKey()) {

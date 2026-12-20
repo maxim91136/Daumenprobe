@@ -144,7 +144,7 @@ function cancelBtn() {
 }
 function viewTip() {
   const t = T();
-  return topbar() + '<main class="stage"><div class="deck"><div class="swipe" id="swipe">' +
+  return topbar() + '<main class="stage">' + timerHtml() + '<div class="deck"><div class="swipe" id="swipe">' +
     '<div class="tint yes"></div><div class="tint no"></div>' +
     '<span class="stamp yes">' + esc(t.yes) + '!</span><span class="stamp no">' + esc(t.no) + '!</span>' +
     '<p class="claim-big" lang="' + S.lang + '">' + esc(claimText(ui.claim, S.lang)) + '</p>' + (ui.practice ? '<span class="finger" aria-hidden="true">' + ico('point', 'big') + '</span>' : '') + '</div></div>' +
@@ -165,7 +165,7 @@ function viewConf() {
   const t = T();
   const c = 50;
   const s = stakeFor(c);
-  let h = topbar() + '<main class="stage conf">' +
+  let h = topbar() + '<main class="stage conf">' + timerHtml() +
     '<p class="small-claim">' + esc(claimText(ui.claim, S.lang)) + '</p>' +
     '<p class="verdict">' + esc(ui.tip ? t.yes : t.no) + '.</p>' +
     '<p class="ask">' + esc(t.confTitle) + '</p>' +
@@ -192,8 +192,8 @@ function duelToday() { return Object.keys(S.duels || {}).some(function (k) { ret
 function rowEmoji(row) { return row.split('').map(function (c) { return c === 'h' ? '🟩' : '🟥'; }).join(''); }
 /* Einladung aus einem Link oder Linkteil lesen (…#d=seed&o=hhmhm&p=12); null, wenn keine drin steckt */
 function parseInvite(str) {
-  const m = /[#&]d=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?/i.exec(String(str || ''));
-  return m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]) } : null;
+  const m = /[#&]d=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?(?:&t=(\d{1,3}))?/i.exec(String(str || ''));
+  return m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]), secs: m[4] === undefined ? null : Number(m[4]) } : null;
 }
 function readInvite() { ui.invite = parseInvite(location.hash); }
 /* Läuft die Seite als App auf dem Home-Bildschirm (eigener Speicher) oder im Browser? */
@@ -214,18 +214,19 @@ function finishDuel(seed) {
   const d = S.duels[seed] || (S.duels[seed] = { day: utcKey() });
   d.row = recs.map(function (r) { return DP.isHit(r.tip, r.outcome) ? 'h' : 'm'; }).join('');
   d.pts = recs.reduce(function (a, r) { return a + (r.pts || 0); }, 0);
+  d.secs = recs.reduce(function (a, r) { return a + (r.secs || 0); }, 0);
   d.done = true;
   S.duelActive = null; save(S);
   ui.duel = null; ui.duelEnd = seed; ui.view = 'duelend'; render();
 }
 function duelLink(seed) {
   const d = S.duels[seed];
-  return siteUrl() + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts;
+  return siteUrl() + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts + (d.secs ? '&t=' + d.secs : '');
 }
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];
   if (!d || !d.done) return;
-  shareText(fill(t.duel_share_text, { row: rowEmoji(d.row), p: signed(d.pts) }) + '\n' + duelLink(seed));
+  shareText(fill(t.duel_share_text, { row: rowEmoji(d.row), p: signed(d.pts) + (d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '') }) + '\n' + duelLink(seed));
 }
 function viewDuelEnd() {
   const t = T(), seed = ui.duelEnd, d = S.duels[seed];
@@ -233,8 +234,8 @@ function viewDuelEnd() {
   if (d.opp) verdict = d.pts > d.opp.pts ? t.duel_win : d.pts < d.opp.pts ? t.duel_lose : t.duel_draw;
   let h = topbar() + '<main class="stage"><p class="small-claim">' + esc(t.duel_title) + '</p>' +
     '<p class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(verdict || t.duel_you) + '</p>' +
-    '<div class="vs"><div><small>' + esc(t.duel_you) + '</small><b>' + rowEmoji(d.row) + '</b><span>' + signed(d.pts) + '</span></div>' +
-    (d.opp ? '<div><small>' + esc(t.duel_them) + '</small><b>' + rowEmoji(d.opp.row) + '</b><span>' + signed(d.opp.pts) + '</span></div>' : '') + '</div>';
+    '<div class="vs"><div><small>' + esc(t.duel_you) + '</small><b>' + rowEmoji(d.row) + '</b><span>' + signed(d.pts) + '</span>' + (d.secs ? '<small>' + esc(fill(t.in_secs, { s: d.secs })) + '</small>' : '') + '</div>' +
+    (d.opp ? '<div><small>' + esc(t.duel_them) + '</small><b>' + rowEmoji(d.opp.row) + '</b><span>' + signed(d.opp.pts) + '</span>' + (d.opp.secs ? '<small>' + esc(fill(t.in_secs, { s: d.opp.secs })) + '</small>' : '') + '</div>' : '') + '</div>';
   if (!d.opp) h += '<p class="said">' + esc(t.duel_waiting) + '</p>';
   h += '<div class="spacer"></div><button class="btn" data-act="share-duel">' + esc(t.share) + '</button>' +
     '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
