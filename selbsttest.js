@@ -117,14 +117,17 @@ function viewSelftest() {
 const FIT_VIEWS = { tip: 1, conf: 1, result: 1, later: 1, duelend: 1, duelpick: 1, invite: 1 };
 function fitScreen() {
   const root = document.getElementById('app');
-  root.classList.remove('tight', 'tighter');
+  root.classList.remove('tight', 'tighter', 'tightest');
   if (!FIT_VIEWS[ui.view]) return;
   const over = function () { return document.documentElement.scrollHeight > window.innerHeight + 1; };
   if (!over()) return;
   root.classList.add('tight');
   if (!over()) return;
   root.classList.add('tighter');
+  if (!over()) return;
+  root.classList.add('tightest');
 }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (document.getElementById('app')) fitScreen(); });
 if (typeof window.addEventListener === 'function') window.addEventListener('resize', function () { if (typeof fitScreen === 'function' && document.getElementById('app')) fitScreen(); });
 
 function render() {

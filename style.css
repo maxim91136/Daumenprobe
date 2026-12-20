@@ -1451,3 +1451,28 @@ input, textarea, select { font-size: 16px; }
 .pk-meter i { display: block; width: 8px; border-radius: 3px; background: rgba(128, 128, 150, .28); }
 .pk-meter i:nth-child(1) { height: 10px; } .pk-meter i:nth-child(2) { height: 19px; } .pk-meter i:nth-child(3) { height: 28px; }
 .pk-meter i.on { background: var(--acc); }
+
+/* Notfall-Stufe: viel Inhalt (Abzeichen, Serie, lange Messregel) auf kleinem Bildschirm; Rand schrumpft, lange Texte werden gekürzt */
+#app.tight { padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px)); padding-bottom: 8px; }
+#app.tightest { padding-top: max(6px, calc(env(safe-area-inset-top, 0px) + 2px)); padding-bottom: 6px; }
+#app.tightest .big-word { font-size: 1.9rem !important; margin: 0 0 2px; }
+#app.tightest .points { font-size: 2.2rem; }
+#app.tightest .pct { font-size: 3rem; margin-top: 2px; }
+#app.tightest .verdict { font-size: 1.5rem; margin: 2px 0; }
+#app.tightest .small-claim, #app.tightest .said { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: .9rem; }
+#app.tightest .said { -webkit-line-clamp: 2; }
+#app.tightest .measure { padding: 6px 10px; font-size: .8rem; line-height: 1.25; }
+#app.tightest .measure .small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; }
+#app.tightest .badges { gap: 5px; margin: 0 0 4px; }
+#app.tightest .badge { padding: 3px 10px; font-size: .75rem; }
+#app.tightest .badge.up { padding: 3px 10px 3px 6px; }
+#app.tightest .lore-line { display: none; }
+#app.tightest .report, #app.tightest .coach { display: none; }
+#app.tightest .slider { margin: 8px 0 10px; }
+#app.tightest .stake div { padding: 5px 12px; }
+#app.tightest .btn { min-height: 42px; margin-top: 5px; font-size: 1rem; }
+#app.tightest .btn.ghost { padding: 6px 16px; }
+#app.tightest .btn.ghost small, #app.tightest .btn small { display: none; }
+#app.tightest .top { margin-bottom: 0; }
+#app.tightest .deck { padding: 0 0 4px; }
+#app.tightest .swipe { min-height: 22dvh; }
