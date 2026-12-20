@@ -1129,7 +1129,7 @@ body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff;
 .daily.duel { flex-wrap: wrap; }
 .duel .duelx { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
 .duel .duelx small { flex: 1 1 100%; line-height: 1.4; opacity: .9; }
-.duel .pasterow input { flex: 1 1 0; min-width: 0; padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 1rem; background: var(--seg); color: var(--fg); border: 1px solid var(--glass-line); }
+.pasterow input { flex: 1 1 0; min-width: 0; padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 1rem; background: var(--seg); color: var(--fg); border: 1px solid var(--glass-line); }
 
 /* Was ist neu (Startseite, Fuß) */
 footer .neu { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(128,128,128,.4); background: rgba(128,128,128,.1); }
@@ -1401,3 +1401,6 @@ html.ist-app .store-neu { display: none; }
 .btn.pick { text-align: center; }
 .btn.pick small { display: block; font-weight: 500; font-size: .8rem; opacity: .85; margin-top: 2px; }
 .duelpick .btn { margin-bottom: 10px; }
+
+/* iOS zoomt in Eingabefelder unter 16 px und bleibt gezoomt: nie kleiner */
+input, textarea, select { font-size: 16px; }
