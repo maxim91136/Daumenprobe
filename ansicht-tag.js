@@ -228,7 +228,7 @@ function duelLink(seed) {
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];
   if (!d || !d.done) return;
-  shareText(fill(t.duel_share_text, { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n' + duelLink(seed));
+  shareText(fill(t.duel_share_text, { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n\n' + duelLink(seed));
 }
 /* Offene Einladung aus einem Duell-Link: führt direkt hierher, nie erst in die Tagesfrage */
 function inviteOpen() { return !!(ui.invite && !S.duelActive && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)); }
