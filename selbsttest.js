@@ -113,6 +113,20 @@ function viewSelftest() {
 }
 
 /* „Was ist neu“: die letzten Einträge aus neu.js, gleiche Quelle wie feed.xml. Nichts wird nachgeladen. */
+/* Jede Seite muss auf einen Bildschirm passen, ohne Scrollen: zu hoch, dann erst straffen, dann stark straffen */
+const FIT_VIEWS = { tip: 1, conf: 1, result: 1, later: 1, duelend: 1, duelpick: 1, invite: 1 };
+function fitScreen() {
+  const root = document.getElementById('app');
+  root.classList.remove('tight', 'tighter');
+  if (!FIT_VIEWS[ui.view]) return;
+  const over = function () { return document.documentElement.scrollHeight > window.innerHeight + 1; };
+  if (!over()) return;
+  root.classList.add('tight');
+  if (!over()) return;
+  root.classList.add('tighter');
+}
+if (typeof window.addEventListener === 'function') window.addEventListener('resize', function () { if (typeof fitScreen === 'function' && document.getElementById('app')) fitScreen(); });
+
 function render() {
   const root = document.getElementById('app');
   document.documentElement.lang = S.lang;
@@ -133,6 +147,7 @@ function render() {
     '<details><summary>' + esc(t.privacy) + '</summary><p>' + esc(t.privacy_text) + '</p></details></div>' +
     '<p class="credit">' + esc(t.data_credit) + '</p>';
   window.scrollTo(0, 0);
+  fitScreen();
   timerArm();
   if (ui.view === 'result') { countUp(); celebrate(DP.isHit(ui.result.tip, ui.result.outcome)); }
 }
