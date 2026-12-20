@@ -226,7 +226,7 @@ function duelLink(seed) {
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];
   if (!d || !d.done) return;
-  shareText(fill(t.duel_share_text, { row: rowEmoji(d.row), p: signed(d.pts) + (d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '') }) + '\n' + duelLink(seed));
+  shareText(fill(t.duel_share_text, { row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n' + duelLink(seed));
 }
 function viewDuelEnd() {
   const t = T(), seed = ui.duelEnd, d = S.duels[seed];

@@ -208,7 +208,7 @@
     duel_app_hint: 'Do you play Daumenprobe as an app on your home screen? Then copy the link and paste it there under “Duel”, so the points land in your own progress.', duel_copy_link: 'Copy link', duel_link_copied: 'Link copied. Open the app and tap “Paste invitation”.', duel_once: 'One duel per day.', duel_cont: 'Continue duel ({i}/5)',
     duel_invite: 'Duel invitation', duel_friend: 'Friend: {row} · {p} points', duel_accept: 'Accept', duel_next: 'Next ({i}/5)', duel_eval: 'See result',
     duel_title: 'Duel', duel_you: 'You', duel_them: 'Friend', duel_win: 'You won!', duel_lose: 'You lost. Rematch?', duel_draw: 'A draw.',
-    duel_share_text: 'Daumenprobe duel\n{row} · {p} points\n\nCan you beat it? Same 5 claims, right here:', duel_waiting: 'Send the link. Your friend plays the same 5 claims and sees your result.', duel_show: 'Duel result',
+    duel_share_text: 'Daumenprobe duel\n{row} · {p} points{s}\n\nCan you beat it? Same 5 claims, right here:', duel_waiting: 'Send the link. Your friend plays the same 5 claims and sees your result.', duel_show: 'Duel result',
     types: {
       coin: ['', 'The Coin Flipper', 'You almost always play it safe at 50%. Boldness pays more when you sense something.'],
       wolf: ['', 'The Daredevil', 'You are surer than your hits justify. A few percent less, and fewer ouches.'],

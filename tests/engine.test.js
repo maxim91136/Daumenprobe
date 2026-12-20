@@ -142,3 +142,11 @@ test('Zeit abgelaufen mit Tipp: Punkte wie üblich', () => {
   const rec = vm.runInContext('(function(){ const rec = { id: "t2", claim: newClaim(), tip: true, conf: 50, level: "l", timedOut: true, resolved: false }; finishTip(rec, { outcome: true, shown: null }); return rec; })()', ctx);
   assert.equal(rec.pts, 5);
 });
+
+test('Duell-Teilentext: Zeit steht hinter den Punkten (DE und EN)', () => {
+  ['de', 'en'].forEach((lg) => {
+    const t = E.I18N[lg];
+    const s = vm.runInContext('fill', ctx)(t.duel_share_text, { row: 'X', p: '-4', s: ' · ' + vm.runInContext('fill', ctx)(t.in_secs, { s: 48 }) });
+    assert.match(s, /-4 (Punkte|points) · in 48 s\n/);
+  });
+});

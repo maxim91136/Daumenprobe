@@ -206,7 +206,7 @@
     duel_app_hint: 'Du spielst die Daumenprobe als App auf dem Home-Bildschirm? Dann kopiere den Link und füge ihn dort unter „Duell“ ein, damit die Punkte in deinem Spielstand landen.', duel_copy_link: 'Link kopieren', duel_link_copied: 'Link kopiert. Öffne die App und tippe auf „Einladung einfügen“.', duel_once: 'Ein Duell pro Tag.', duel_cont: 'Duell fortsetzen ({i}/5)',
     duel_invite: 'Duell-Einladung', duel_friend: 'Freund: {row} · {p} Punkte', duel_accept: 'Annehmen', duel_next: 'Weiter ({i}/5)', duel_eval: 'Auswerten',
     duel_title: 'Duell', duel_you: 'Du', duel_them: 'Freund', duel_win: 'Gewonnen!', duel_lose: 'Verloren. Revanche?', duel_draw: 'Unentschieden.',
-    duel_share_text: 'Daumenprobe-Duell\n{row} · {p} Punkte\n\nSchaffst du mehr? Gleiche 5 Behauptungen, hier entlang:', duel_waiting: 'Schick den Link. Dein Freund spielt dieselben 5 Behauptungen und sieht dein Ergebnis.', duel_show: 'Duell-Ergebnis',
+    duel_share_text: 'Daumenprobe-Duell\n{row} · {p} Punkte{s}\n\nSchaffst du mehr? Gleiche 5 Behauptungen, hier entlang:', duel_waiting: 'Schick den Link. Dein Freund spielt dieselben 5 Behauptungen und sieht dein Ergebnis.', duel_show: 'Duell-Ergebnis',
     types: {
       coin: ['', 'Der Münzwerfer', 'Du tippst fast immer auf Nummer sicher bei 50 %. Mut bringt mehr Punkte, wenn du etwas ahnst.'],
       wolf: ['', 'Der Draufgänger', 'Du bist sicherer, als es die Treffer hergeben. Etwas weniger Prozent, und es gibt weniger Autsch.'],
