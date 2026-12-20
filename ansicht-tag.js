@@ -188,12 +188,14 @@ function viewConf() {
 /* ---------- Duell: gleiche fünf Behauptungen per Link, Ergebnis des Freundes steckt im Link (nach dem #, geht nie an einen Server) ---------- */
 function duelClaims(seed) { return claimsFromSeed('duell:' + seed, 5); }
 function duelRecs(seed) { return S.tips.filter(function (t) { return t.duel === seed; }).sort(function (a, b) { return a.ts - b.ts; }); }
-function duelToday() { return Object.keys(S.duels || {}).some(function (k) { return S.duels[k].day === utcKey(); }); }
+/* Ein Duell pro Tag und Stufe */
+function duelToday(level) { return Object.keys(S.duels || {}).some(function (k) { return S.duels[k].day === utcKey() && (!level || (S.duels[k].level || 'l') === level); }); }
+function duelFree() { return ['s', 'm', 'l'].some(function (l) { return !duelToday(l); }); }
 function rowEmoji(row) { return row.split('').map(function (c) { return c === 'h' ? '🟩' : '🟥'; }).join(''); }
 /* Einladung aus einem Link oder Linkteil lesen (…#d=seed&o=hhmhm&p=12); null, wenn keine drin steckt */
 function parseInvite(str) {
-  const m = /[#&]d=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?(?:&t=(\d{1,3}))?/i.exec(String(str || ''));
-  return m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]), secs: m[4] === undefined ? null : Number(m[4]) } : null;
+  const m = /[#&]d=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?(?:&t=(\d{1,3}))?(?:&l=([sml]))?/i.exec(String(str || ''));
+  return m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]), secs: m[4] === undefined ? null : Number(m[4]), lv: m[5] ? m[5].toLowerCase() : 'l' } : null;
 }
 function readInvite() { ui.invite = parseInvite(location.hash); }
 /* Läuft die Seite als App auf dem Home-Bildschirm (eigener Speicher) oder im Browser? */
@@ -221,19 +223,45 @@ function finishDuel(seed) {
 }
 function duelLink(seed) {
   const d = S.duels[seed];
-  return siteUrl() + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts + (d.secs ? '&t=' + d.secs : '');
+  return siteUrl() + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts + (d.secs ? '&t=' + d.secs : '') + '&l=' + (d.level || 'l');
 }
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];
   if (!d || !d.done) return;
-  shareText(fill(t.duel_share_text, { row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n' + duelLink(seed));
+  shareText(fill(t.duel_share_text, { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n' + duelLink(seed));
+}
+/* Offene Einladung aus einem Duell-Link: führt direkt hierher, nie erst in die Tagesfrage */
+function inviteOpen() { return !!(ui.invite && !S.duelActive && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)); }
+function viewInvite() {
+  const t = T(), iv = ui.invite;
+  if (!iv) return viewHome();
+  const lv = iv.lv || 'l';
+  let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.home) + '</button></header>' +
+    '<main class="stage duelpick"><p class="small-claim">' + esc(t.duel_invite) + '</p>' +
+    '<p class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(t.duel_title) + '</p>';
+  if (iv.row) h += '<div class="vs"><div><small>' + esc(t.duel_them) + '</small><b>' + rowEmoji(iv.row) + '</b><span>' + signed(iv.pts || 0) + '</span>' + (iv.secs ? '<small>' + esc(fill(t.in_secs, { s: iv.secs })) + '</small>' : '') + '</div></div>';
+  h += '<p class="said">' + esc(fill(t.duel_level, { l: t.lvl[lv] })) + '<br>' + esc(t.duel_sub) + '</p>';
+  if (ui.msg) h += '<p class="hint">' + esc(ui.msg) + '</p>';
+  return h + '<div class="spacer"></div><button class="btn go" data-act="duel-accept">' + esc(t.duel_accept) + '</button><button class="btn ghost" data-act="home">' + esc(t.duel_later) + '</button></main>';
+}
+function viewDuelPick() {
+  const t = T();
+  let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.home) + '</button></header>' +
+    '<main class="stage duelpick"><p class="small-claim">' + esc(t.duel_title) + '</p>' +
+    '<p class="big-word" style="font-size:clamp(2.2rem,11vw,3.6rem)">' + esc(t.duel_pick) + '</p>' +
+    '<p class="said">' + esc(t.duel_pick_sub) + '</p>';
+  ['s', 'm', 'l'].forEach(function (k) {
+    h += '<button class="btn pick' + (k === S.level ? ' go' : '') + '" data-act="duel-go" data-v="' + k + '"><b>' + esc(t.lvl[k]) + '</b><small>' + esc(t.duel_pick_k[k]) + '</small></button>';
+  });
+  if (ui.msg) h += '<p class="hint">' + esc(ui.msg) + '</p>';
+  return h + '<div class="spacer"></div></main>';
 }
 function viewDuelEnd() {
   const t = T(), seed = ui.duelEnd, d = S.duels[seed];
   let verdict = '';
   if (d.opp) verdict = d.pts > d.opp.pts ? t.duel_win : d.pts < d.opp.pts ? t.duel_lose : t.duel_draw;
-  let h = topbar() + '<main class="stage"><p class="small-claim">' + esc(t.duel_title) + '</p>' +
-    '<p class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(verdict || t.duel_you) + '</p>' +
+  let h = topbar() + '<main class="stage"><p class="small-claim">' + esc(t.duel_title) + ' · ' + esc(t.lvl[d.level || 'l']) + '</p>' +
+    '<p class="big-word" style="font-size:clamp(2.2rem,10.5vw,4rem);overflow-wrap:anywhere">' + esc(verdict || t.duel_you) + '</p>' +
     '<div class="vs"><div><small>' + esc(t.duel_you) + '</small><b>' + rowEmoji(d.row) + '</b><span>' + signed(d.pts) + '</span>' + (d.secs ? '<small>' + esc(fill(t.in_secs, { s: d.secs })) + '</small>' : '') + '</div>' +
     (d.opp ? '<div><small>' + esc(t.duel_them) + '</small><b>' + rowEmoji(d.opp.row) + '</b><span>' + signed(d.opp.pts) + '</span>' + (d.opp.secs ? '<small>' + esc(fill(t.in_secs, { s: d.opp.secs })) + '</small>' : '') + '</div>' : '') + '</div>';
   if (!d.opp) h += '<p class="said">' + esc(t.duel_waiting) + '</p>';
