@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7B2XW298Y6.com.dreierlabs.daumenprobe"],
+        "components": [
+          { "/": "/", "comment": "Duell-Einladung: https://daumenprobe.com/#d=… (Fragment wird nicht verglichen)" }
+        ]
+      }
+    ]
+  }
+}
