@@ -3,7 +3,7 @@
 'use strict';
 
 /* In der App-Hülle kann das Teilen-Menü nur Text; dort bleibt es bei „Tag teilen“. */
-function canPicture() { return location.protocol === 'https:' && !!document.createElement('canvas').getContext; }
+function canPicture() { return location.protocol === 'https:' && location.hostname !== 'localhost' && !!document.createElement('canvas').getContext; }
 
 function dayPicture() {
   const t = T(), list = todayTips(), done = list.filter(function (x) { return x.resolved; }), n = done.length || 1;
