@@ -7,6 +7,7 @@
 | Programme und Skripte (`*.js`, `tests/`, `.github/`, `sw.js`, `bau-feed.js`) | MIT, siehe [`LICENSE`](LICENSE) |
 | Texte und Spielregeln (README, Regeln, Punkteregel, Spieltexte, `llms.txt`, Unterrichtsseiten) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de): frei nutzbar mit Namensnennung „Daumenprobe.com von Steve Dreier (Dreier Labs), CC BY 4.0“ |
 | Daten aus fremden Quellen (Open-Meteo, USGS, NOAA SWPC, Wikimedia, Wikidata, wheretheiss.at) | Bedingungen der jeweiligen Quelle, die Namensnennung steht in der App |
+| Umriss der Kontinente in der Weltkarte (`LAND` in `places.js`) | aus [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), gemeinfrei |
 | Bilder, Icons und Vorschaubild (`og.*`, `icon-*`, `favicon*`, `apple-touch-icon.png`), Dreier-360-Siegel (`dl360.svg`) | alle Rechte vorbehalten |
 
 Die Namen „Daumenprobe“, „Dreier Labs“ und „Dreier-360-Siegel“ sind von keiner Lizenz hier erfasst; CC BY 4.0 räumt keine Markenrechte ein.

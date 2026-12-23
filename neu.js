@@ -4,6 +4,9 @@
 (function () {
   'use strict';
   const NEU = [
+    { id: '2026-12-23-bilder', date: '2026-12-23',
+      de: { titel: 'Messungen als Bild', satz: 'Jedes Ergebnis zeigt jetzt, wie nah die Behauptung an der Wirklichkeit lag. Dazu gibt es eine Sicherheitskurve, eine Weltkarte mit Tageslicht und das Tagesergebnis als Bild.' },
+      en: { titel: 'Measurements as pictures', satz: 'Every result now shows how close the claim was to reality. There is also a confidence curve, a world map with daylight and your day as a picture.' } },
     { id: '2026-12-23-feinschliff', date: '2026-12-23',
       de: { titel: 'Bessere Fragen, vollständige Sicherung', satz: 'Temperaturfragen liegen näher am Üblichen, der Mond wird genauer berechnet, und die Sicherung enthält jetzt den ganzen Spielstand mit Prüfungen, Duellen und Almanach.' },
       en: { titel: 'Better claims, complete backup', satz: 'Temperature claims sit closer to what is usual, the moon is calculated more precisely, and the backup now holds the whole game with exams, duels and almanac.' } },

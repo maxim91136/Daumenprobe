@@ -1,4 +1,4 @@
-/* global ALM_N, almS, CITIES, DAILY_LIMIT, DP, esc, pctTxt, resolvedTips, S, T, todayCount, ui */
+/* global ALM_N, almS, CITIES, DAILY_LIMIT, DP, esc, pctTxt, resolvedTips, S, T, todayCount, ui, weltkarte */
 /* Daumenprobe – Ansichten: Startseite, Abzeichen, Frage und Ergebnis. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -196,12 +196,12 @@ function stampSet(list) {
 }
 function passShelf() {
   const t = T(), got = stampSet(S.tips);
-  let h = '<details class="dark shelf"' + (got.length ? ' open' : '') + '><summary>' + esc(t.pass_title) + ' <span class="count">' + got.length + ' / ' + CITIES.length + '</span></summary><div class="grid stamps">';
+  let h = '<section class="karte"><h2>' + esc(t.pass_title) + ' <span class="count">' + got.length + ' / ' + CITIES.length + '</span></h2>' + weltkarte(Date.now()) + '<p class="small">' + esc(t.welt_text) + '</p><details class="regel"><summary>' + esc(t.welt_stempel) + '</summary><div class="grid stamps">';
   CITIES.forEach(function (c) {
     const on = got.indexOf(c.id) >= 0;
     h += '<div class="bdg' + (on ? ' on' : '') + '">' + '<span class="bf" aria-hidden="true">' + seal('c-' + c.id, SEAL_FAMS[hashStr(c.id) % SEAL_FAMS.length], on, on ? '<text x="48" y="53" text-anchor="middle" font-size="14" font-weight="800" letter-spacing=".5" fill="#fff">' + c.code + '</text>' : LOCK_SVG) + '</span><b>' + esc(c[S.lang]) + '</b></div>';
   });
-  return h + '</div><p class="small" style="margin-top:10px">' + esc(t.pass_help) + '</p></details>';
+  return h + '</div><p class="small" style="margin-top:10px">' + esc(t.pass_help) + '</p></details></section>';
 }
 function badgeCtx(list) {
   const rs = list.filter(function (r) { return r.resolved; }).sort(function (a, b) { return a.ts - b.ts; });
@@ -237,7 +237,7 @@ function earnedBadges(list) {
 function badgeShelf() {
   const t = T();
   const have = earnedBadges(S.tips);
-  let h = '<details class="dark shelf"' + (have.length ? ' open' : '') + '><summary>' + esc(t.badges_title) + ' <span class="count">' + have.length + ' / ' + BADGE_DEFS.length + '</span></summary><div class="grid">';
+  let h = '<details class="dark shelf"><summary>' + esc(t.badges_title) + ' <span class="count">' + have.length + ' / ' + BADGE_DEFS.length + '</span></summary><div class="grid">';
   BADGE_DEFS.forEach(function (b) {
     const on = have.indexOf(b[0]) >= 0, txt = t.badges[b[0]];
     h += '<div class="bdg' + (on ? ' on' : '') + '" title="' + esc(txt[1]) + '">' + bIcon(b[0], on) + '<b>' + esc(txt[0]) + '</b><small>' + esc(txt[1]) + '</small></div>';

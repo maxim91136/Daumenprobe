@@ -1,4 +1,4 @@
-/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, duelToday, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteOpen, isLater, lvl, newClaim, openClaim, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
+/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, duelToday, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteOpen, isLater, lvl, newClaim, openClaim, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, sharePicture, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
 /* Daumenprobe – Daumenprobe: Sichern und Laden, Bedienung (Klicks, Wischen), Start. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -99,6 +99,7 @@ document.addEventListener('click', function (e) {
   else if (act === 'alm-next') { ui.almRes = null; if (almDone() >= (ui.almItems || []).length) { ui.view = 'home'; } render(); }
   else if (act === 'share-daily') { shareDaily(); }
   else if (act === 'share-day') { shareDay(); }
+  else if (act === 'share-pic') { sharePicture(); }
   else if (act === 'share-status') { shareStatus(); }
   else if (act === 'share-type') { shareType(); }
   else if (act === 'share-duel') { shareDuel(ui.duelEnd); }

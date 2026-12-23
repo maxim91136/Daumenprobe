@@ -71,6 +71,14 @@ Sichern und Laden per Datei oder Code. Browser können Daten löschen (Safari na
 
 Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel als fester Hintergrund (atmet langsam, Farbwelten tauschen die Himmelsfarben), Glas-Karten mit Lichtkante, Leuchtziffern für Punkte und Sicherheit, Isobaren-Ringe (der Daumenabdruck) als Muster auf Startseite und Tipp-Karte, federnde Bewegung beim Wechsel der Ansicht. Hell und dunkel: Schalter in den Einstellungen (Auto, Hell, Dunkel; Auto folgt dem Gerät und ist die Voreinstellung). Die Wahl liegt getrennt vom Spielstand im Browser (`daumenprobe.mode`) und wird von `mode.js` vor dem ersten Zeichnen gesetzt, damit nichts aufblitzt. Ergebnis in Gold (Treffer) oder Rosé (Daneben). Abzeichen und Weltreise-Pass als Fingerabdruck-Siegel (Ringe in der Familienfarbe, Symbol bzw. Stadtkürzel im Siegel). Daumen-Typen als Sternbilder am Nachthimmel (Wolf, Schildkröte, Falke, Fuchs, Münze). Geschichte beim ersten Start: Seefahrer messen den Himmel mit dem Daumen („Orden der Daumen“). Desktop breit, Handy eine Spalte. Schrift: Systemschrift (SF Pro auf Apple-Geräten). Bewegung nur als Antwort auf Eingaben und mit `prefers-reduced-motion` abschaltbar. `style.css` ist eine einzige Schicht ohne überschriebene Altregeln. Keine Live-Weichzeichner (backdrop-filter) und kein bewegter Hintergrund, damit das Scrollen auf dem Handy flüssig bleibt; die Seite ist horizontal fest.
 
+## Bilder
+
+Eine Farbregel: Violett ist die Behauptung, Gold ist die Wirklichkeit. Alles entsteht im Browser aus den Messwerten, ohne Bibliothek.
+
+- Ergebnis: Messlatte mit Grenze und Messwert, Balken für Mengen, Linie für Temperaturen, Sonnenhöhen und Jahre, Windrose, Mondscheibe. Tag oder Nacht bekommt kein Bild. Messregel und „Gut zu wissen“ stehen zum Aufklappen darunter; jeder Fakt hat eine Quelle.
+- Fortschritt: Sicherheitskurve (wie sicher, wie oft richtig; hohle Punkte stehen für weniger als fünf Tipps) und Weltkarte mit den Städten und dem Tageslicht von jetzt.
+- „Als Bild teilen“ zeichnet das Tagesergebnis auf dem Gerät. In der App-Hülle fehlt der Knopf, dort teilt das Menü nur Text.
+
 ## Dateien
 
 - `index.html`, `style.css`: Oberfläche (Systemschrift, keine eigene Schriftdatei)
@@ -80,6 +88,7 @@ Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel
   - `fragen.js`: Fragevorlagen, Themenfamilien, Auswahl mit Abwechslung; `wissen.js`: Wikidata-/Wikipedia-Fragen, neue Behauptung ziehen
   - `messung.js`: Abruf der Live-Daten; `zustand.js`: Spielstand und Ablauf
   - `ansicht-start.js`, `ansicht-tag.js`, `ansicht-pruefung.js`, `ansicht-almanach.js`, `ansicht-reiter.js`: Ansichten (Start, Tagesbilanz, Duell, Prüfung, Almanach, Fortschritt, Einstellungen)
+  - `bild.js`: Bilder zu Messung und Fortschritt; `bild-teilen.js`: Tagesergebnis als Bild
   - `selbsttest.js`: `#selftest`; `sichern.js`: Sichern und Laden; `app.js`: Bedienung, Start
   - Neue Teile in die Liste in `index.html` und `sw.js` eintragen, Reihenfolge beibehalten
 - `sw.js`, `manifest.webmanifest`, Symbole: PWA
