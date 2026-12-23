@@ -76,11 +76,16 @@ function getData(claim) {
   }
   const c = cityById(claim.city);
   let url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon + '&timezone=auto';
-  if (claim.tpl === 'tomorrow') url += '&daily=temperature_2m_max&past_days=5&forecast_days=2';
+  if (claim.tpl === 'tomorrow') url += '&daily=temperature_2m_max&past_days=' + betDays(claim) + '&forecast_days=2';
   else if (['uv', 'dayrange', 'rainsum', 'sunrise'].indexOf(claim.tpl) >= 0) url += '&daily=uv_index_max,temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise&forecast_days=1';
   else url += '&current=temperature_2m,apparent_temperature,is_day,precipitation,wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,relative_humidity_2m,cloud_cover';
   return fetchJson(url);
 }
+/* So viele Tage zurück reicht der Abruf für eine alte Wette (ein Tag Reserve für andere Zeitzonen); mehr als 92 gibt Open-Meteo nicht her. */
+const BET_MAX = 92;
+function betAge(claim) { return Math.round((new Date(DP.dayKey() + 'T12:00') - new Date(claim.created + 'T12:00')) / 86400000); }
+function betDays(claim) { return Math.min(BET_MAX, Math.max(5, betAge(claim) + 1)); }
+function betTooOld(claim) { return betAge(claim) >= BET_MAX; }
 function measure(claim) {
   return getData(claim).then(function (data) {
     const m = DP.measure[claim.tpl](claim, data);

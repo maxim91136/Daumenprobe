@@ -76,12 +76,6 @@ function almAnswer(yes) {
   ui.almRes = { ok: ok, pts: pts, bonus: bonus, item: it };
   render();
 }
-function almCard() {
-  const t = T(), n = almDone(), a = almS();
-  const inner = '<div><b>' + esc(t.alm_title) + '</b><small>' + (n >= ALM_N ? esc(fill(t.alm_today, { n: almToday().reduce(function (x, r) { return x + r.pts; }, 0), r: almToday().filter(function (r) { return r.ok; }).length, m: ALM_N })) : a.pts ? esc(a.pts + ' ' + t.alm_pts + ' · ' + t.alm_sub2) : esc(t.alm_sub)) + '</small></div>' +
-    (n >= ALM_N ? '<span class="small">' + esc(t.alm_back) + '</span>' : '<button class="chip go" data-act="alm">' + esc(n ? t.alm_cont : t.alm_go) + '</button>');
-  return '<section class="daily alm">' + inner + '</section>';
-}
 function viewAlm() {
   const t = T();
   let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.tab_home) + '</button></header><main class="stage">';

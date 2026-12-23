@@ -1,4 +1,4 @@
-/* global CAT_OF, DP, HARD, I18N, MAKERS, POOLS, S, SEA, SHARED_POOL, WIKISTAT, WIKI_THEMES, WIKI_TPL, balanced, cityById, fetchJson, pick, save, wikiGroupOf */
+/* global CAT_OF, DP, HARD:writable, I18N, MAKERS, POOLS, RNG, S, SEA, SHARED_POOL, WIKISTAT, WIKI_THEMES, WIKI_TPL, balanced, cityById, fetchJson, pick, save, wikiGroupOf */
 /* Daumenprobe – Schätzfragen aus Wikidata, Wikipedia-Vergleiche und Ziehen einer neuen Behauptung. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -85,7 +85,7 @@ const PERSON_YEAR = { Albert_Einstein: 1879, Isaac_Newton: 1643, Leonardo_da_Vin
 Object.keys(FACTS).forEach(function (n) {
   CAT_OF[n] = FACTS[n].cat || 'geografie';
   MAKERS[n] = function () {
-    const g = FACTS[n].list.filter(function (t) { return !(S.badFacts && S.badFacts[n + ':' + t]); });
+    const g = RNG !== null ? FACTS[n].list : FACTS[n].list.filter(function (t) { return !(S.badFacts && S.badFacts[n + ':' + t]); }); /* gemeinsame Fragen bleiben für alle gleich */
     const x = pick(g); let y = pick(g);
     while (y === x) y = pick(g);
     /* Personen: mindestens 10 Jahre Abstand, damit streitige Geburtsjahre (Kalenderumstellung, unklare Quellen) nie die Wertung kippen */
@@ -188,14 +188,14 @@ function fill(str, vars) {
 function claimVars(claim, lang) {
   const c = claim.city ? cityById(claim.city) : null;
   const c2 = claim.city2 ? cityById(claim.city2) : null;
-  return { city: c ? c[lang] : '', city2: c2 ? c2[lang] : '', T: claim.T, W: claim.W, N: claim.N, A: claim.A, P: claim.P, H: claim.H, K: claim.K, R: claim.R, S: claim.S, F: claim.F, P: claim.P, H: claim.H,
+  return { city: c ? c[lang] : '', city2: c2 ? c2[lang] : '', T: claim.T === undefined ? undefined : num(claim.T, lang, 0), W: claim.W, N: claim.N, A: claim.A, P: claim.P, H: claim.H, K: claim.K, R: claim.R, S: claim.S, F: claim.F,
     X: WIKISTAT[claim.tpl] ? WIKILANG[lang][claim.x] : claim.x ? String(claim.x).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined, Y: WIKISTAT[claim.tpl] ? WIKILANG[lang][claim.y] : claim.y ? String(claim.y).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined,
     M: claim.M === undefined ? undefined : num(claim.M, lang, 1), D: claim.D ? I18N[lang].dir[claim.D] : undefined };
 }
 function claimText(claim, lang) { return fill(I18N[lang].claims[claim.tpl], claimVars(claim, lang)); }
 function ruleText(claim, lang) { return fill(I18N[lang].rules[claim.tpl], claimVars(claim, lang)); }
 function num(v, lang, d) {
-  return Number(v).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: d === undefined ? 1 : d });
+  return Number(v).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: d === undefined ? 1 : d }).replace(/^-/, '−');
 }
 function measuredText(claim, shown, lang) {
   const t = I18N[lang];

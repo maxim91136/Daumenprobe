@@ -10,8 +10,7 @@ function startExamClaim() {
   if (!a) return;
   const i = examRecs(a.key).length;
   if (i >= 3) { finishExam(); return; }
-  ui.exam = { key: a.key, i: i }; ui.daily = null; ui.duel = null; ui.claim = examClaims(a.key)[i];
-  ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.view = 'tip'; render();
+  openClaim(examClaims(a.key)[i], { exam: { key: a.key, i: i } }); render();
 }
 function finishExam() {
   const a = S.examActive;
@@ -26,33 +25,12 @@ function viewExamEnd() {
   const t = T(), r = S.examResult;
   let h = topbar() + '<main class="stage"><p class="small-claim">' + esc(t.exam_title) + '</p>' +
     '<p class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(r.passed ? t.exam_pass : t.exam_fail) + '</p>' +
-    '<div class="vs"><div><small>' + r.hits + ' / 3</small><b>' + rowEmoji(r.row) + '</b></div></div>' +
+    '<div class="vs"><div><small>' + r.hits + ' / 3</small><b>' + rowDots(r.row) + '</b></div></div>' +
     '<p class="said">' + esc(r.passed ? fill(t.exam_newrank, { r: t.ranks[r.g] }) + '. ' + t.rank_lore[r.g] : t.exam_again) + '</p>' +
     '<div class="spacer"></div><button class="btn" data-act="home">' + esc(t.home) + '</button></main>';
   return h;
 }
 
-function duelCard() {
-  const t = T();
-  let inner, a = S.duelActive;
-  const last = Object.keys(S.duels || {}).filter(function (k) { return S.duels[k].done && S.duels[k].day === utcKey(); })[0];
-  if (a) inner = '<div><b>' + ico('swords') + ' ' + esc(t.duel_title) + '</b><small>' + esc(t.duel_sub) + '</small></div><button class="chip go" data-act="duel-continue">' + esc(fill(t.duel_cont, { i: duelRecs(a.seed).length })) + '</button>';
-  else if (ui.invite && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)) {
-    inner = '<div><b>' + ico('swords') + ' ' + esc(t.duel_invite) + '</b><small>' + (ui.invite.row ? esc(fill(t.duel_friend, { row: rowEmoji(ui.invite.row), p: signed(ui.invite.pts || 0) })) : esc(t.duel_sub)) + '</small><small class="duellv">' + esc(fill(t.duel_level, { l: t.lvl[ui.invite.lv || 'l'] })) + '</small></div><button class="chip go" data-act="duel-accept">' + esc(t.duel_accept) + '</button>';
-  }
-  else if (last) inner = '<div><b>' + ico('swords') + ' ' + esc(t.duel_title) + '</b><small>' + rowDots(S.duels[last].row) + ' ' + signed(S.duels[last].pts) + '</small></div><button class="chip" data-act="duel-show" data-v="' + esc(last) + '">' + esc(t.duel_show) + '</button>';
-  else inner = '<div><b>' + ico('swords') + ' ' + esc(t.duel_new) + '</b><small>' + esc(t.duel_sub) + '</small></div><button class="chip go" data-act="duel-new">' + esc(t.go) + '</button>';
-  /* Links öffnen auf dem iPhone immer im Browser, dessen Speicher von der App getrennt ist: Einladung deshalb auch einfügbar, im Browser mit Hinweis */
-  let extra = '';
-  if (!a && ui.invite && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)) {
-    if (!inAppMode() && navigator.maxTouchPoints > 0) extra = '<div class="duelx"><small>' + esc(t.duel_app_hint) + '</small> <button class="chip" data-act="duel-copy-link">' + esc(t.duel_copy_link) + '</button></div>';
-  } else if (!a && !last) {
-    extra = ui.pasteOpen
-      ? '<div class="duelx pasterow"><input id="invpaste" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(t.duel_paste_ph) + '"><button class="chip go" data-act="duel-paste-go">' + esc(t.duel_paste_go) + '</button></div>'
-      : '<div class="duelx"><button class="chip" data-act="duel-paste-open">' + esc(t.duel_paste) + '</button></div>';
-  }
-  return '<section class="daily duel">' + inner + extra + '</section>';
-}
 /* Daumen-Typ: Wie gut passt die Sicherheit zur Trefferquote? Ab 10 gemessenen Tipps. */
 function thumbType() {
   const rs = resolvedTips();
@@ -172,11 +150,11 @@ function viewResult() {
       '<button class="btn" data-act="start">' + esc(t.pr_next) + '</button>' +
       '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
   }
-  if (r.free) {
+  if (S.free) {
     return topbar() + '<main class="stage">' +
       '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
       '<p class="big-word">' + esc(hit ? t.hit : t.miss) + '</p>' +
-      '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' <span class="freetag">' + esc(t.free_note) + '</span></p>' +
+      '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' <span class="freetag">' + esc(t.free_tag) + '</span></p>' +
       '<div class="measure"><b>' + esc(mlabel(r.claim, 'measured')) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
       '<span class="small"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '</span></div>' +
       reportRow(r) + '<div class="spacer"></div>' +
@@ -190,7 +168,7 @@ function viewResult() {
     '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' ' + esc(r.noTip ? t.timeout_said : (r.level === 's' || r.level === 'm') ? fill(t.you_tipped_w, { tip: r.tip ? t.yes : t.no, conf: confWord(r.conf, r.level).toLowerCase() }) : fill(t.you_tipped, { tip: r.tip ? t.yes : t.no, conf: r.conf })) + '</p>' +
     (r.timedOut && !r.noTip ? '<p class="small">' + esc(t.timeout_conf) + '</p>' : '') +
     (!r.timedOut && r.secs != null && !r.practice ? '<p class="gut">' + ico('timer') + ' ' + esc(fill(t.gut_secs, { s: r.secs })) + '</p>' : '') +
-    (r.free ? '<span class="badge up">' + ico('gift') + ' ' + esc(t.free_note) + '</span>' : '') +
+    (r.free ? '<span class="badge up">' + ico('gift') + ' ' + esc(fill(t.free_note, { n: signed(DP.points(r.tip, r.conf, r.outcome, r.level)) })) + '</span>' : '') +
     badges(r, hit) +
     '<div class="measure"><b>' + esc(mlabel(r.claim, 'measured')) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
     '<span class="small"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '</span></div>' +

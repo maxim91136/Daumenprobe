@@ -156,6 +156,7 @@ function render() {
 }
 
 function chooseTip(yes) {
+  if (ui.busy) return;
   if (S.free && !ui.practice) { ui.tip = yes; ui.conf = 50; ui.error = false; submitInstant(); return; }
   ui.tip = yes; ui.view = 'conf'; ui.error = false; render();
 }

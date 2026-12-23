@@ -189,20 +189,6 @@ const SKINS = [['night', 0, '#6a5cff'], ['dawn', 2, '#ff7a1a'], ['aurora', 4, '#
 function rankIndex() { return rankFor(DP.peak(S.tips)).i; }
 function skinOk(id) { const k = SKINS.filter(function (x) { return x[0] === id; })[0]; return !!k && rankIndex() >= k[1]; }
 function activeSkin() { return skinOk(S.skin) ? S.skin : 'night'; }
-/* Stufe und Farbwelt: ganz oben auf der Startseite, damit man sofort sieht, auf welcher Stufe man spielt. Farbwelt nur als Farbpunkte, der Name steht in der Beschriftung. */
-function settingsStrip() {
-  const t = T(), ri = rankIndex();
-  const levels = '<div class="levels lvlrow" role="group" aria-label="' + esc(t.lvl_title) + '"><span>' + esc(t.lvl_title) + '</span>' +
-    ['s', 'm', 'l'].map(function (k) { return '<button class="chip" data-act="level" data-v="' + k + '" aria-pressed="' + (lvl() === k) + '">' + esc(t.lvl[k]) + '</button>'; }).join('') + '</div>';
-  const skins = '<div class="levels skins" role="group" aria-label="' + esc(t.skin_title) + '"><span>' + esc(t.skin_title) + '</span>' + SKINS.map(function (k) {
-    const ok = ri >= k[1], name = t.skins[k[0]];
-    return '<button class="chip skin dot" data-act="skin" data-v="' + k[0] + '" aria-pressed="' + (activeSkin() === k[0]) + '" aria-label="' + esc(name) + '"' + (ok ? ' title="' + esc(name) + '"' : ' disabled title="' + esc(fill(t.skin_locked, { r: t.ranks[k[1]] })) + '"') + '>' +
-      '<i style="background:' + k[2] + '"></i>' + (ok ? '' : ico('lock')) + '</button>';
-  }).join('') + '</div>';
-  const next = SKINS.filter(function (k) { return ri < k[1]; })[0];
-  const nextLine = next ? '<p class="skinnext"><i style="background:' + next[2] + '"></i>' + esc(fill(t.skin_next, { s: t.skins[next[0]], r: t.ranks[next[1]] })) + '</p>' : '';
-  return '<div class="setstrip">' + levels + skins + nextLine + '</div>';
-}
 function stampSet(list) {
   const got = {};
   list.forEach(function (r) { if (r.resolved && r.claim && r.claim.city && DP.isHit(r.tip, r.outcome)) got[r.claim.city] = 1; });
@@ -265,24 +251,6 @@ function newBadges(r) {
 
 function signed(n) { return n > 0 ? '+' + n : String(n).replace('-', '−'); }
 
-const MODE_ICON = {
-  auto: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/>',
-  light: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
-  dark: '<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" fill="currentColor" stroke="none"/>'
-};
-function modeChip() {
-  const t = T(), m = window.dpMode ? window.dpMode.get() : 'auto';
-  const name = m === 'light' ? t.mode_light : m === 'dark' ? t.mode_dark : t.mode_auto;
-  return '<button class="chip mode" data-act="mode" aria-label="' + esc(t.mode_label + ': ' + name) + '" title="' + esc(t.mode_label + ': ' + name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">' + MODE_ICON[m === 'light' || m === 'dark' ? m : 'auto'] + '</svg></button>';
-}
-function langs(withFaq) {
-  return '<div class="langs">' +
-    (withFaq ? '<button class="chip faq" data-act="faq" aria-label="' + esc(T().faq_btn + ': ' + T().faq_title) + '">' + '<span class="f-long">' + esc(T().faq_btn) + '</span><span class="f-short" aria-hidden="true">?</span></button>' : '') +
-    '<button class="chip" data-act="lang" data-v="de" aria-pressed="' + (S.lang === 'de') + '">DE</button>' +
-    '<button class="chip" data-act="lang" data-v="en" aria-pressed="' + (S.lang === 'en') + '">EN</button>' +
-    modeChip() +
-    '</div>';
-}
 const THUMB = '<svg class="print-logo" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a6ff"/><stop offset=".5" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff6a8a"/></linearGradient><radialGradient id="ls"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffc35a"/><stop offset="1" stop-color="#ff7a5a" stop-opacity="0"/></radialGradient></defs><circle r="16" fill="url(#ls)"/><g fill="none" stroke="url(#lg)" stroke-width="5.5" stroke-linecap="round" transform="rotate(-10)"><ellipse rx="8.0" ry="9.8" stroke-dasharray="26 3 16 3" stroke-dashoffset="26"/><ellipse rx="15.4" ry="18.8" stroke-dasharray="51 5 19 5" stroke-dashoffset="55"/><ellipse rx="22.8" ry="27.8" stroke-dasharray="81 9 26 9" stroke-dashoffset="48"/><ellipse rx="30.2" ry="36.8" stroke-dasharray="79 11 54 11" stroke-dashoffset="9"/><ellipse rx="37.6" ry="45.9" stroke-dasharray="157 16 65 16" stroke-dashoffset="162"/></g><circle r="4.5" fill="#fff6d6"/></svg>';
 function weekPts() {
   const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));

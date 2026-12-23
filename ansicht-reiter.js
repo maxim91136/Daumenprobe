@@ -89,8 +89,8 @@ function viewStats() {
     open.forEach(function (o) {
       const ready = today > o.claim.due;
       h += '<div class="row"><div>' + esc(claimText(o.claim, S.lang)) +
-        '<div class="small">' + esc(o.tip ? t.yes : t.no) + ', ' + pctTxt(o.conf) + '</div></div><div>' +
-        (ready ? '<button class="chip" data-act="resolve" data-id="' + esc(o.id) + '"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.resolve) + '</button>'
+        '<div class="small">' + (betTooOld(o.claim) ? esc(t.bet_old) + '<br>' : '') + esc(o.tip ? t.yes : t.no) + ', ' + pctTxt(o.conf) + '</div></div><div>' +
+        (betTooOld(o.claim) ? '<button class="chip" data-act="drop-bet" data-id="' + esc(o.id) + '">' + esc(t.bet_drop) + '</button>' : ready ? '<button class="chip" data-act="resolve" data-id="' + esc(o.id) + '"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.resolve) + '</button>'
           : '<span class="small">' + esc(fill(t.due, { d: DP.addDays(o.claim.due, 1) })) + '</span>') + '</div></div>';
     });
     if (ui.msg) h += '<p class="small">' + esc(ui.msg) + '</p>';
