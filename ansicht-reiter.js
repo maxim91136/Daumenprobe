@@ -1,4 +1,4 @@
-/* global ALM_N, CITIES, DP, S, T, almDone, almS, badgeShelf, claimText, dailyTip, dayCard, dailyLimit, duelFree, duelToday, esc, fill, ico, inAppMode, langs, levelHint, lessonCard, lvl, neuBlock, passShelf, pctTxt, rankFor, resolvedTips, rulesSheet, signed, skinOk, SKINS, rankIndex, activeSkin, streakDays, todayCount, typeCard, ui, utcKey, weekPts */
+/* global activeSkin, ALM_N, almDone, almS, badgeShelf, betTooOld, claimText, dailyLimit, dailyTip, dayCard, DP, duelFree, esc, fill, ico, inAppMode, lessonCard, levelHint, lvl, passShelf, pctTxt, rankFor, rankIndex, resolvedTips, rulesSheet, S, signed, SKINS, streakDays, T, todayCount, typeCard, ui, utcKey, weekPts */
 /* Daumenprobe – Reiter: Leiste unten (Heute, Fortschritt, Einstellungen), die drei Kacheln der Startseite und die Seiten Fortschritt und Einstellungen.
    Klassisches Skript, teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
@@ -18,7 +18,7 @@ function tabbar() {
   const t = T(), cur = ui.view === 'stats' || ui.view === 'settings' ? ui.view : 'home';
   const today = DP.dayKey();
   const ready = S.tips.some(function (x) { return !x.resolved && today > x.claim.due; });
-  const remind = S.tips.length >= 3 && (S.lastExport ? Date.now() - S.lastExport : Infinity) > 7 * 86400000;
+  const remind = backupFaellig();
   function tab(k, label, dot) {
     return '<button class="tab' + (cur === k ? ' on' : '') + '" data-act="tab" data-v="' + k + '"' + (cur === k ? ' aria-current="page"' : '') + '>' +
       tIco(k) + (dot ? '<i class="tdot" aria-hidden="true"></i>' : '') + '<span>' + esc(label) + '</span></button>';
@@ -89,8 +89,8 @@ function viewStats() {
     open.forEach(function (o) {
       const ready = today > o.claim.due;
       h += '<div class="row"><div>' + esc(claimText(o.claim, S.lang)) +
-        '<div class="small">' + esc(o.tip ? t.yes : t.no) + ', ' + pctTxt(o.conf) + '</div></div><div>' +
-        (ready ? '<button class="chip" data-act="resolve" data-id="' + esc(o.id) + '"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.resolve) + '</button>'
+        '<div class="small">' + (betTooOld(o.claim) ? esc(t.bet_old) + '<br>' : '') + esc(o.tip ? t.yes : t.no) + ', ' + pctTxt(o.conf) + '</div></div><div>' +
+        (betTooOld(o.claim) ? '<button class="chip" data-act="drop-bet" data-id="' + esc(o.id) + '">' + esc(t.bet_drop) + '</button>' : ready ? '<button class="chip" data-act="resolve" data-id="' + esc(o.id) + '"' + (ui.busy ? ' disabled' : '') + '>' + esc(t.resolve) + '</button>'
           : '<span class="small">' + esc(fill(t.due, { d: DP.addDays(o.claim.due, 1) })) + '</span>') + '</div></div>';
     });
     if (ui.msg) h += '<p class="small">' + esc(ui.msg) + '</p>';
@@ -131,11 +131,12 @@ function setLink(label, act, v, href) {
   if (href) return '<a class="srow link" href="' + href + '"><span>' + esc(label) + '</span>' + tIco('chev') + '</a>';
   return '<button class="srow link" data-act="' + act + '"' + (v ? ' data-v="' + v + '"' : '') + '><span>' + esc(label) + '</span>' + tIco('chev') + '</button>';
 }
+/* Erst erinnern, wenn es etwas zu verlieren gibt: ab 20 Tipps, dann höchstens einmal je Woche. */
+function backupFaellig() { return S.tips.length >= 20 && Date.now() - (S.lastExport || 0) > 7 * 86400000; }
 function viewSettings() {
   const t = T(), ri = rankIndex(), m = window.dpMode ? window.dpMode.get() : 'auto';
   let h = '<header class="page-top"><h1>' + esc(t.tab_set) + '</h1></header><main class="page settings">';
-  const lastExport = S.lastExport ? Date.now() - S.lastExport : Infinity;
-  if (S.tips.length >= 3 && lastExport > 7 * 86400000) h += '<button class="notice" data-act="to-backup">' + ico('save') + ' ' + esc(t.remind) + '</button>';
+  if (backupFaellig()) h += '<button class="notice" data-act="to-backup">' + ico('save') + ' ' + esc(t.remind) + '</button>';
 
   const skins = '<div class="sdots">' + SKINS.map(function (k) {
     const ok = ri >= k[1], name = t.skins[k[0]];

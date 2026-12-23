@@ -42,11 +42,12 @@
     return mx;
   };
 
-  /* Beleuchteter Anteil des Mondes (0 bis 1), gerechnet aus dem mittleren Mondalter. */
+  /* Beleuchteter Anteil des Mondes (0 bis 1) aus Elongation und Anomalien von Mond und Sonne, mit den größten Störgliedern (Näherung nach Meeus, unter 1 Prozentpunkt genau). */
   L.moonIllum = function (ms) {
-    const jd = ms / 86400000 + 2440587.5;
-    const age = (((jd - 2451550.1) % 29.530588853) + 29.530588853) % 29.530588853;
-    return (1 - Math.cos(2 * Math.PI * age / 29.530588853)) / 2;
+    const rad = Math.PI / 180, c = (ms / 86400000 + 2440587.5 - 2451545) / 36525;
+    const D = (297.8501921 + 445267.1114034 * c) * rad, S = (357.5291092 + 35999.0502909 * c) * rad, M = (134.9633964 + 477198.8675055 * c) * rad;
+    const i = 180 - D / rad - 6.289 * Math.sin(M) + 2.1 * Math.sin(S) - 1.274 * Math.sin(2 * D - M) - 0.658 * Math.sin(2 * D) - 0.214 * Math.sin(2 * M) - 0.11 * Math.sin(D);
+    return (1 + Math.cos(i * rad)) / 2;
   };
   /* Höhe der Sonne über dem Horizont in Grad (Näherung nach NOAA, auf etwa ein Grad genau). */
   L.sunElevation = function (lat, lon, ms) {
@@ -323,7 +324,7 @@
       const now = data && data.now;
       if (typeof now !== 'number') return null;
       const f = L.moonIllum(now);
-      return { outcome: f > 0.5, shown: Math.round(f * 100) };
+      return { outcome: f > 0.5, shown: Math.round(f * 1000) / 10 };
     },
     tomorrow: function (claim, data) {
       const dl = data && data.daily;

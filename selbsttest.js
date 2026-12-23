@@ -1,4 +1,4 @@
-/* global CITIES, DP, FACTS, MAKERS, S, SEA, T, THEME_HEX, WIKI_ALL, activeSkin, celebrate, claimText, countUp, esc, fetchJson, fill, freeLeft, measure, measuredText, reportLink, submitInstant, themeFor, ui, viewAlm, viewConf, viewDuelEnd, viewDuelPick, viewInvite, viewExamEnd, viewFaq, viewHome, viewLater, viewResult, viewSettings, viewStats, viewTip, wdIds, wdValue */
+/* global activeSkin, celebrate, CITIES, claimText, countUp, DP, esc, FACTS, fetchJson, fill, freeLeft, MAKERS, measure, measuredText, reportLink, S, SEA, submitInstant, T, THEME_HEX, themeFor, timerArm, ui, viewAlm, viewConf, viewDuelEnd, viewDuelPick, viewExamEnd, viewFaq, viewHome, viewInvite, viewLater, viewResult, viewSettings, viewStats, viewTip, wdIds, wdValue, WIKI_ALL */
 /* Daumenprobe – Selbsttest (#selftest). Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -83,7 +83,7 @@ function stReport() {
 function viewSelftest() {
   const st = ui.st || { rows: [] };
   const ok = st.rows.filter(function (r) { return r.state === 'ok'; }).length, bad = st.rows.filter(function (r) { return r.state === 'fail'; }).length;
-  let h = '<header class="top"><b class="st-h">Selbsttest</b></header><main class="stpage">' +
+  let h = '<header class="top"><h1 class="st-h">Selbsttest</h1></header><main class="stpage">' +
     '<p class="small">Misst jeden Fragetyp einmal live in diesem Browser. Zählt nirgends und ändert keinen Spielstand.</p>' +
     '<button class="btn" data-act="st-run"' + (st.running ? ' disabled' : '') + '>' + (st.running ? 'Läuft …' : st.rows.length ? 'Noch einmal messen' : 'Alle Fragetypen messen') + '</button>';
   if (st.rows.length) {
@@ -130,8 +130,25 @@ function fitScreen() {
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (document.getElementById('app')) fitScreen(); });
 if (typeof window.addEventListener === 'function') window.addEventListener('resize', function () { if (typeof fitScreen === 'function' && document.getElementById('app')) fitScreen(); });
 
+/* Tastatur und Vorlesen: Nach einem Ansichtswechsel steht der Fokus auf der neuen Überschrift, beim Neuzeichnen derselben Ansicht bleibt er auf demselben Knopf. */
+let lastView = null;
+function focusMark(root) {
+  const el = document.activeElement;
+  if (!el || el === root || !root.contains(el)) return '';
+  if (el.id) return '#' + el.id;
+  const act = el.getAttribute('data-act'), v = el.getAttribute('data-v');
+  return act ? '[data-act="' + act + '"]' + (v ? '[data-v="' + v + '"]' : '') : '';
+}
+function focusBack(root, mark) {
+  const changed = lastView !== null && lastView !== ui.view;
+  lastView = ui.view;
+  const el = changed ? root.querySelector('h1') : mark ? root.querySelector(mark) : null;
+  if (!el) return;
+  if (changed) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+}
 function render() {
-  const root = document.getElementById('app');
+  const root = document.getElementById('app'), mark = focusMark(root);
   document.documentElement.lang = S.lang;
   const views = { faq: viewFaq, home: viewHome, tip: viewTip, conf: viewConf, result: viewResult, later: viewLater, alm: viewAlm, duelend: viewDuelEnd, duelpick: viewDuelPick, invite: viewInvite, examend: viewExamEnd, selftest: viewSelftest, stats: viewStats, settings: viewSettings };
   const theme = themeFor();
@@ -142,7 +159,7 @@ function render() {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', document.documentElement.getAttribute('data-mode') === 'light' ? '#efeaff' : THEME_HEX[theme]);
   try { root.innerHTML = (S.free && ui.view !== 'home' ? '<button class="freebar" data-act="home">' + esc(fill(T().free_bar, { n: freeLeft() })) + '</button>' : '') + views[ui.view](); } catch (err) {
-    root.innerHTML = '<main class="stage"><p class="big-word" style="font-size:clamp(2rem,10vw,3.4rem)">Hoppla.</p><p class="said">Hier ist etwas schiefgelaufen. Deine Tipps sind sicher. / Something went wrong. Your tips are safe.</p><button class="btn" data-act="repair">OK</button><p class="small" style="opacity:.6">' + esc(String(err && err.message || err).slice(0, 160)) + '</p></main>';
+    root.innerHTML = '<main class="stage"><h1 class="big-word" style="font-size:clamp(2rem,10vw,3.4rem)">Hoppla.</h1><p class="said">Hier ist etwas schiefgelaufen. Deine Tipps sind sicher. / Something went wrong. Your tips are safe.</p><button class="btn" data-act="repair">OK</button><p class="small" style="opacity:.6">' + esc(String(err && err.message || err).slice(0, 160)) + '</p></main>';
   }
   const t = T();
   document.getElementById('foot').innerHTML =
@@ -151,11 +168,13 @@ function render() {
     '<p class="credit">' + esc(t.data_credit) + '</p>';
   window.scrollTo(0, 0);
   fitScreen();
+  focusBack(root, mark);
   timerArm();
   if (ui.view === 'result') { countUp(); celebrate(DP.isHit(ui.result.tip, ui.result.outcome)); }
 }
 
 function chooseTip(yes) {
+  if (ui.busy) return;
   if (S.free && !ui.practice) { ui.tip = yes; ui.conf = 50; ui.error = false; submitInstant(); return; }
   ui.tip = yes; ui.view = 'conf'; ui.error = false; render();
 }

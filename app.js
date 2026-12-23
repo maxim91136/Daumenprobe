@@ -1,29 +1,7 @@
-/* global DP, S, STEPS, T, almAnswer, almDone, almOpen, blank, chooseTip, claimText, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, duelToday, inviteOpen, esc, fill, firstRun, freeLeft, freeUsed, isLater, lvl, newClaim, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, save, shareDaily, shareDay, shareDuel, shareReport, shareStatus, shareType, signed, skinOk, sliderPos, stFacts, stReport, stRun, stWiki, stakeFor, startDuelClaim, startExamClaim, steps, submitInstant, submitLater, todayCount, ui, utcKey, validClaim */
+/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, duelToday, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteOpen, isLater, lvl, newClaim, openClaim, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
 /* Daumenprobe – Daumenprobe: Sichern und Laden, Bedienung (Klicks, Wischen), Start. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
-/* ---------- Sichern und Laden ---------- */
-function exportJson() { return JSON.stringify({ app: 'daumenprobe', v: 1, tips: S.tips, reports: S.reports || [] }); }
-function toCode(json) { return btoa(unescape(encodeURIComponent(json))); }
-function fromInput(text) {
-  const s = text.trim();
-  if (!s) throw new Error('leer');
-  const json = s.charAt(0) === '{' ? s : decodeURIComponent(escape(atob(s)));
-  return JSON.parse(json);
-}
-function importText(text) {
-  try {
-    const inc = fromInput(text);
-    inc.tips = (inc.tips || []).filter(function (t) { return t && validClaim(t.claim); });
-    const before = S.tips.length;
-    S = DP.mergeState(S, inc);
-    const have = {};
-    (S.reports || []).forEach(function (x) { have[x.id] = 1; });
-    S.reports = (S.reports || []).concat((Array.isArray(inc.reports) ? inc.reports : []).filter(function (x) { return x && x.id && x.k && validClaim(x.claim) && !have[x.id]; }));
-    save(S);
-    return { ok: true, n: S.tips.length - before };
-  } catch (e) { return { ok: false }; }
-}
 // Prozentangabe je Sprache: deutsch mit Leerzeichen (50 %), englisch ohne (50%)
 function pctTxt(n) { return n + (S.lang === 'en' ? '%' : ' %'); }
 
@@ -67,7 +45,6 @@ document.addEventListener('click', function (e) {
   if (act === 'lang') { S.lang = v; save(S); render(); }
   else if (act === 'tab') { if (ui.busy) return; ui.view = v === 'stats' || v === 'settings' ? v : 'home'; ui.msg = ''; render(); }
   else if (act === 'mode-set') { if (window.dpMode) window.dpMode.set(v); render(); }
-  else if (act === 'mode') { const cur = window.dpMode ? window.dpMode.get() : 'auto'; if (window.dpMode) window.dpMode.set(cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto'); }
   else if (act === 'repair') { S.current = null; S.duelActive = null; S.examActive = null; ui.view = 'home'; ui.claim = null; ui.result = null; ui.busy = false; save(S); render(); }
   else if (act === 'report') {
     const r = ui.result;
@@ -83,6 +60,7 @@ document.addEventListener('click', function (e) {
   else if (act === 'skin') { if (skinOk(v)) { S.skin = v; save(S); render(); } }
   else if (act === 'level') { if (STEPS[v]) { S.level = v; save(S); render(); } }
   else if (act === 'home') {
+    if (ui.busy) return; /* laufende Messung zu Ende bringen, höchstens 10 Sekunden je Abruf */
     ui.practice = false;
     if ((ui.view === 'tip' || ui.view === 'conf') && S.current && !ui.busy) {
       if (ui.error && !ui.daily && !ui.duel && !ui.exam && S.draws && S.draws.length) S.draws.pop(); /* Messung ausgefallen: nicht anrechnen */
@@ -93,7 +71,7 @@ document.addEventListener('click', function (e) {
   else if (act === 'daily') {
     const key = utcKey();
     if (dailyTip(key)) return;
-    ui.daily = key; ui.claim = dailyClaim(key); ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.view = 'tip';
+    openClaim(dailyClaim(key), { daily: key });
     S.current = { claim: ui.claim, ts: Date.now(), daily: key };
     save(S); render();
   }
@@ -124,11 +102,10 @@ document.addEventListener('click', function (e) {
   else if (act === 'share-status') { shareStatus(); }
   else if (act === 'share-type') { shareType(); }
   else if (act === 'share-duel') { shareDuel(ui.duelEnd); }
-  else if (act === 'duel-paste-open') { ui.pasteOpen = true; render(); const i = document.getElementById('invpaste'); if (i) i.focus(); }
   else if (act === 'duel-paste-go') {
     const i = document.getElementById('invpaste'), inv = i ? parseInvite(i.value) : null;
     if (!inv) { toast(T().duel_paste_bad); return; }
-    ui.invite = inv; ui.pasteOpen = false; ui.msg = ''; if (inviteOpen()) ui.view = 'invite'; render();
+    ui.invite = inv; ui.msg = ''; if (inviteOpen()) ui.view = 'invite'; render();
   }
   else if (act === 'duel-copy-link') { copyText(siteUrl() + location.hash, T().duel_link_copied); }
   else if (act === 'duel-new' || act === 'duel-accept' || act === 'duel-go') {
@@ -145,6 +122,13 @@ document.addEventListener('click', function (e) {
     ui.invite = null; save(S); startDuelClaim();
   }
   else if (act === 'duel-continue' || act === 'duel-next') { startDuelClaim(); }
+  else if (act === 'invite') { if (inviteOpen()) { ui.msg = ''; ui.view = 'invite'; render(); } }
+  else if (act === 'give-up') { /* Quelle liefert nichts: Duell oder Prüfung ohne Wertung beenden, damit nichts festhängt */
+    if (ui.busy || !ui.error) return;
+    if (ui.duel) { delete S.duels[ui.duel.seed]; S.duelActive = null; }
+    if (ui.exam) S.examActive = null;
+    ui.duel = null; ui.exam = null; ui.error = false; ui.view = 'home'; save(S); render();
+  }
   else if (act === 'exam-start') {
     if (S.examActive) { startExamClaim(); return; }
     const rk = rankFor(DP.peak(S.tips));
@@ -154,17 +138,15 @@ document.addEventListener('click', function (e) {
   else if (act === 'exam-next') { startExamClaim(); }
   else if (act === 'duel-show') { ui.duelEnd = v; ui.view = 'duelend'; render(); }
   else if (act === 'start') {
-    ui.daily = null;
-    if (firstRun()) { ui.practice = true; ui.claim = { tpl: 'practice' }; ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.view = 'tip'; render(); return; }
+    if (firstRun()) { ui.practice = true; openClaim({ tpl: 'practice' }); render(); return; }
     if (S.free) {
       if (freeLeft() <= 0) return;
       S.freeCount = { day: DP.dayKey(), n: freeUsed() + 1 };
       let c = newClaim(), k = 0; while (isLater(c) && k++ < 30) c = newClaim();
-      ui.msg = ''; ui.claim = c; ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.daily = null; ui.duel = null; ui.exam = null; ui.view = 'tip';
-      save(S); render(); return;
+      openClaim(c); save(S); render(); return;
     }
     if (todayCount() >= dailyLimit()) return;
-    ui.msg = ''; ui.claim = newClaim(); ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.view = 'tip';
+    openClaim(newClaim());
     S.current = { claim: ui.claim, ts: Date.now() };
     S.draws = (S.draws || []).concat(Date.now());
     save(S); render();
@@ -183,6 +165,7 @@ document.addEventListener('click', function (e) {
   }
   else if (act === 'retry') { submitInstant(); }
   else if (act === 'resolve') { if (!ui.busy) resolveLater(el.getAttribute('data-id')); }
+  else if (act === 'drop-bet') { S.tips = S.tips.filter(function (x) { return x.id !== el.getAttribute('data-id'); }); save(S); render(); }
   else if (act === 'export-file') {
     const blob = new Blob([exportJson()], { type: 'application/json' });
     const a = document.createElement('a');
@@ -200,7 +183,7 @@ document.addEventListener('click', function (e) {
   }
   else if (act === 'import-text') {
     const r = importText(document.getElementById('imp').value);
-    if (r.ok) { render(); say(fill(T().import_ok, { n: r.n })); } else say(T().import_bad);
+    if (r.ok) { render(); say(fill(T().import_ok, { n: r.n })); } else say(r.msg || T().import_bad);
   }
   else if (act === 'import-file') {
     const f = document.getElementById('impfile');
@@ -209,7 +192,7 @@ document.addEventListener('click', function (e) {
       if (!file) return;
       file.text().then(function (txt) {
         const r = importText(txt);
-        if (r.ok) { render(); say(fill(T().import_ok, { n: r.n })); } else say(T().import_bad);
+        if (r.ok) { render(); say(fill(T().import_ok, { n: r.n })); } else say(r.msg || T().import_bad);
       });
     };
     f.click();
@@ -278,7 +261,7 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 readInvite();
 window.addEventListener('hashchange', function () { readInvite(); if (location.hash === '#selftest' && ui.view === 'home') ui.view = 'selftest'; if (inviteOpen() && ui.view === 'home') ui.view = 'invite'; if (ui.view === 'home' || ui.view === 'selftest' || ui.view === 'invite') render(); });
 if (inviteOpen()) { ui.view = 'invite'; } else if (S.current && validClaim(S.current.claim) && DP.dayKey(new Date(S.current.ts)) === DP.dayKey()) {
-  ui.claim = S.current.claim; ui.view = 'tip'; ui.daily = S.current.daily || null;
+  openClaim(S.current.claim, { daily: S.current.daily });
 } else if (S.current) { S.current = null; save(S); }
 
 if (location.hash === '#selftest') { ui.view = 'selftest'; ui.claim = null; }

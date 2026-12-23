@@ -4,6 +4,9 @@
 (function () {
   'use strict';
   const NEU = [
+    { id: '2026-12-23-feinschliff', date: '2026-12-23',
+      de: { titel: 'Bessere Fragen, vollständige Sicherung', satz: 'Temperaturfragen liegen näher am Üblichen, der Mond wird genauer berechnet, und die Sicherung enthält jetzt den ganzen Spielstand mit Prüfungen, Duellen und Almanach.' },
+      en: { titel: 'Better claims, complete backup', satz: 'Temperature claims sit closer to what is usual, the moon is calculated more precisely, and the backup now holds the whole game with exams, duels and almanac.' } },
     { id: '2026-12-13-beta-ende', date: '2026-12-13',
       de: { titel: 'Beta beendet', satz: 'Die Daumenprobe ist aus der Testphase raus: kein Beta-Schild und kein Beta-Hinweis mehr, „Problem melden“ bleibt im Fuß und unter jedem Ergebnis.' },
       en: { titel: 'Beta is over', satz: 'Daumenprobe is out of testing: no beta badge or beta note any more; “Report a problem” stays in the footer and under every result.' } },

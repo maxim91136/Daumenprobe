@@ -1,4 +1,4 @@
-/* global FACTS, S, WIKI_LANGS, hashStr */
+/* global FACTS, hashStr, S, WIKI_LANGS */
 /* Daumenprobe – Fragen: Vorlagen, Themenfamilien, Auswahl mit Abwechslung. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -86,15 +86,33 @@ let HARD = false;
 /* Städte in einer anderen Zeitzone als der eigenen: nach der Uhrzeit oder dem Tageslicht zuhause zu fragen, wäre sinnlos. Geteilte Fragen (Tagesfrage, Duell) bleiben für alle gleich. */
 function foreign() {
   if (RNG !== null) return CITIES;
-  let own = '';
-  try { own = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* egal */ }
-  const far = CITIES.filter(function (c) { return c.tz !== own; });
+  let zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* egal */ }
+  const far = CITIES.filter(function (c) { return c.tz !== zone; });
   return far.length ? far : CITIES;
+}
+/* Eigene Fragen (RNG === null) liegen immer in der Nähe des Üblichen, damit keine Schwelle lächerlich weit weg ist („Dubai über 0 °C“).
+   Je leichter die Stufe, desto größer der Abstand zur Mitte. Gemeinsame Fragen (Tagesfrage, Duell, Prüfung) behalten ihr altes Verfahren: Alle ziehen dieselben. */
+function own() { return RNG === null; }
+function gap() { return pick(HARD ? [-2, -1, 0, 1, 2] : S.level === 'm' ? [-4, -3, 3, 4] : [-6, -5, 5, 6]); }
+function norm(id) { return NORMS[id][new Date().getUTCMonth()]; }
+/* Meer vor der Küste: träger als die Luft, darum Jahresmittel plus halbe Abweichung des Monats. Nur zum Bilden der Schwelle, nie als Ergebnis gezeigt. */
+function seaNorm(id) { const m = NORMS[id].reduce(function (a, b) { return a + b; }, 0) / 12; return m + (norm(id) - m) / 2; }
+/* Üblicher höchster UV-Index am klaren Tag aus dem Sonnenstand am Mittag (Näherung), ebenfalls nur für die Schwelle */
+function uvNorm(id) {
+  const c = cityById(id), noon = new Date(); noon.setUTCHours(12, 0, 0, 0);
+  const el = DP.sunElevation(c.lat, 0, noon.getTime());
+  return el > 0 ? 12.5 * Math.pow(Math.sin(el * Math.PI / 180), 2.42) : 0;
+}
+/* Zwei Städte, deren Monatsmittel nicht zu weit auseinanderliegen */
+function closePair(max) {
+  for (let i = 0; i < 60; i++) { const a = pick(CITIES), b = pick(CITIES); if (a.id !== b.id && Math.abs(norm(a.id) - norm(b.id)) <= max) return [a.id, b.id]; }
+  return ['berlin', 'hamburg'];
 }
 const MAKERS = {
   temp: function () {
     const id = pick(CITIES).id;
-    if (HARD) return { tpl: 'temp', city: id, T: Math.round(NORMS[id][new Date().getUTCMonth()]) + pick([-2, -1, 0, 1, 2]) };
+    if (own()) return { tpl: 'temp', city: id, T: Math.round(norm(id)) + gap() };
     return { tpl: 'temp', city: id, T: pick([0, 5, 10, 15, 20, 25]) };
   },
   isday: function () {
@@ -117,6 +135,7 @@ const MAKERS = {
   humidity: function () { return { tpl: 'humidity', city: pick(CITIES).id, H: pick([50, 65, 80]) }; },
   cloud: function () { return { tpl: 'cloud', city: pick(CITIES).id }; },
   warmer: function () {
+    if (own()) { const p = closePair(HARD ? 6 : S.level === 'm' ? 10 : 16); return { tpl: 'warmer', city: p[0], city2: p[1] }; }
     const a = pick(CITIES);
     let b = pick(CITIES);
     while (b.id === a.id) b = pick(CITIES);
@@ -124,16 +143,25 @@ const MAKERS = {
   },
   feels: function () {
     const id = pick(CITIES).id;
-    if (HARD) return { tpl: 'feels', city: id, T: Math.round(NORMS[id][new Date().getUTCMonth()]) + pick([-2, -1, 0, 1, 2]) };
+    if (own()) return { tpl: 'feels', city: id, T: Math.round(norm(id)) + gap() };
     return { tpl: 'feels', city: id, T: pick([0, 5, 10, 15, 20, 25]) };
   },
   gust: function () { return { tpl: 'gust', city: pick(CITIES).id, W: HARD ? pick([25, 30, 35]) : pick([20, 30, 40, 50]) }; },
-  uv: function () { return { tpl: 'uv', city: pick(CITIES).id, K: HARD ? pick([3, 4, 5]) : pick([2, 4, 6, 8]) }; },
+  uv: function () {
+    if (own()) {
+      const list = CITIES.filter(function (c) { return uvNorm(c.id) >= 2; }), id = pick(list).id;
+      return { tpl: 'uv', city: id, K: Math.max(1, Math.round(uvNorm(id) * 0.75) + pick(HARD ? [-1, 0, 1] : [-2, -1, 1, 2])) };
+    }
+    return { tpl: 'uv', city: pick(CITIES).id, K: pick([2, 4, 6, 8]) };
+  },
   dayrange: function () { return { tpl: 'dayrange', city: pick(CITIES).id, R: HARD ? pick([5, 6, 7]) : pick([4, 6, 8, 10]) }; },
   rainsum: function () { return { tpl: 'rainsum', city: pick(CITIES).id, N: HARD ? pick([1, 2, 3]) : pick([1, 3, 5]) }; },
-  sunrise: function () { return { tpl: 'sunrise', city: pick(CITIES).id, H: pick([6, 7, 8, 9]) }; },
+  sunrise: function () { return { tpl: 'sunrise', city: pick(CITIES).id, H: pick(own() ? [6, 7, 8] : [6, 7, 8, 9]) }; },
   wave: function () { return { tpl: 'wave', city: pick(Object.keys(SEA)), M: HARD ? pick([0.8, 1, 1.2]) : pick([0.5, 1, 1.5, 2]) }; },
-  seatemp: function () { return { tpl: 'seatemp', city: pick(Object.keys(SEA)), T: HARD ? pick([14, 16, 18]) : pick([10, 15, 20, 25]) }; },
+  seatemp: function () {
+    const id = pick(Object.keys(SEA));
+    return { tpl: 'seatemp', city: id, T: own() ? Math.max(3, Math.round(seaNorm(id)) + gap()) : pick([10, 15, 20, 25]) };
+  },
   windier: function () {
     const a = pick(CITIES);
     let b = pick(CITIES);
@@ -212,7 +240,7 @@ function wikiMaker(name) {
   return function () {
     const gs = WIKI_THEMES[m.theme].groups;
     const g0 = m.theme === 'natur' && !HARD ? [].concat.apply([], gs) : gs.length > 1 ? pick(gs) : gs[0];
-    const g = g0.filter(function (t) { return !(S.badTitles && S.badTitles[t]); });
+    const g = RNG !== null ? g0 : g0.filter(function (t) { return !(S.badTitles && S.badTitles[t]); }); /* gemeinsame Fragen: nie nach dem eigenen Gerät filtern, sonst bekommt jeder andere */
     const x = pick(g); let y = pick(g);
     while (y === x) y = pick(g);
     const c = { tpl: name, x: x, y: y };

@@ -728,7 +728,7 @@ body[data-theme="hit"] .measure, body[data-theme="yes"] .measure, body[data-them
 .notice {
   background: var(--glass);
   border: 1px solid var(--glass-line);
-  color: var(--yellow);
+  color: var(--gold-text);
 }
 .mark, .brand .mark {
   font-weight: 800;
@@ -934,8 +934,6 @@ body[data-theme="yes"] .pct, body[data-theme="no"] .pct, body[data-theme="hit"] 
   -webkit-text-fill-color: var(--fg);
   filter: drop-shadow(0 8px 30px rgba(0,0,0,.25));
 }
-body[data-theme="yes"] .stake .plus b, body[data-theme="no"] .stake .plus b { color: #7dffb4; }
-body[data-theme="yes"] .stake .minus b, body[data-theme="no"] .stake .minus b { color: #ffb3ad; }
 .big-word { font-weight: 800; letter-spacing: -.07em; filter: drop-shadow(0 10px 40px rgba(0,0,0,.25)); }
 .points { font-weight: 800; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
 .measure { border-radius: 24px; }
@@ -1020,26 +1018,18 @@ body { overflow-x: hidden; }
 .tag.shy { background: color-mix(in srgb, var(--ap) 22%, transparent); color: var(--ap); }
 .hero::before { pointer-events: none; }
 
-/* Verwerfen: Kosten deutlich zeigen */
+/* Verwerfen: ruhig, der Preis steht klein darunter */
 .discard { display: block; width: 100%; margin: 14px 0 0; padding: 12px 16px; border-radius: 18px; background: none; border: 1px solid var(--glass-line); color: var(--fg); font: inherit; cursor: pointer; text-align: center; }
 .discard b { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
 .discard small { display: block; margin-top: 3px; font-size: .85rem; color: var(--fg2); }
-.discard.cost { border-color: color-mix(in srgb, var(--orange) 55%, transparent); background: color-mix(in srgb, var(--orange) 12%, transparent); }
-.discard.cost b, .discard.cost small { color: var(--orange); }
 .discard:active { transform: scale(.98); }
-body[data-theme="yes"] .discard, body[data-theme="no"] .discard { border-color: rgba(255,255,255,.4); color: #fff; }
-body[data-theme="yes"] .discard small, body[data-theme="no"] .discard small { color: rgba(255,255,255,.85); }
-body[data-theme="yes"] .discard.cost, body[data-theme="no"] .discard.cost { background: rgba(0,0,0,.22); }
-body[data-theme="yes"] .discard.cost b, body[data-theme="yes"] .discard.cost small, body[data-theme="no"] .discard.cost b, body[data-theme="no"] .discard.cost small { color: #ffe08a; }
-body[data-theme="yes"] .discard.cost, body[data-theme="no"] .discard.cost { border-color: rgba(255, 224, 138, .6); }
 :where(html[data-mode="light"]) .print-logo { filter: saturate(1.4) brightness(.85); } 
 
 /* Freies Spiel: ruhiger eigener Look, damit man nie verwechselt, ob es zählt */
 .freebtn { margin: 0 0 16px; }
 .freetag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 650; letter-spacing: .02em; color: #7ff0e2; background: rgba(127, 240, 226, .12); border: 1px solid rgba(127, 240, 226, .35); }
-body[data-theme="hit"] .freetag, body[data-theme="miss"] .freetag { color: #fff; background: rgba(0, 0, 0, .2); border-color: rgba(255, 255, 255, .35); }
 .freebar { position: sticky; top: 0; z-index: 50; display: block; width: 100%; margin: 0 0 8px; padding: 9px 12px; border: 0; border-radius: 0 0 14px 14px; background: rgba(15, 143, 154, .9); color: #fff; font: inherit; font-size: .88rem; font-weight: 600; text-align: center; cursor: pointer; }
-.freehome { background: var(--glass); border: 1px solid rgba(127, 240, 226, .3); box-shadow: var(--shadow); border-radius: 26px; padding: 24px 20px; margin: 8px auto 16px; max-width: 560px; text-align: center; }
+.freehome { background: var(--glass); border: 1px solid rgba(127, 240, 226, .3); box-shadow: var(--shadow); border-radius: 26px; padding: 24px 20px; margin: 21px auto 16px; max-width: 560px; text-align: center; }
 .free-h { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.04em; color: #7ff0e2; }
 .freehome > p { color: var(--fg2); margin-top: 8px; line-height: 1.45; }
 .freehome .free-score { color: var(--fg); font-weight: 650; }
@@ -1161,7 +1151,7 @@ body {
   --violet2: #5b4bff;
   --tab-h: 56px;
   --tab-bg: rgba(13, 11, 31, .72);
-  --tab-off: rgba(235, 237, 250, .5);
+  --tab-off: rgba(235, 237, 250, .66);
   --tab-on: #a99bff;
   --fill-seg: rgba(118, 118, 128, .24);
   --seg-pick: rgba(255, 255, 255, .22);
@@ -1172,7 +1162,7 @@ body {
   --violet: #6a5cff;
   --violet2: #4a3be0;
   --tab-bg: rgba(248, 246, 255, .78);
-  --tab-off: rgba(21, 21, 43, .45);
+  --tab-off: rgba(21, 21, 43, .68);
   --tab-on: #5a4bff;
   --fill-seg: rgba(118, 118, 128, .12);
   --seg-pick: #fff;
@@ -1352,7 +1342,8 @@ body[data-theme] .small, body[data-theme] .ask, body[data-theme] .lbl { color: v
 body[data-theme] .btn:not(.ghost) { background: var(--btn-bg); color: var(--btn-fg); }
 body[data-theme="hit"] .big-word { color: var(--gold); }
 body[data-theme="miss"] .big-word { color: #ff8aa6; }
-:where(html[data-mode="light"]) body[data-theme="miss"] .big-word { color: #c8164a; }
+:where(html[data-mode="light"]) body[data-theme="miss"] .big-word { color: #b0103d; }
+:where(html[data-mode="light"]) body[data-theme="hit"] .big-word { color: #8a5600; }
 body[data-theme="yes"] .slider::-webkit-slider-thumb, body[data-theme="no"] .slider::-webkit-slider-thumb { border-color: var(--violet); }
 
 /* Daumen: zwei runde Knöpfe, unten Lila, oben Gold; Wort bleibt für Vorlesen und darunter klein */
@@ -1476,3 +1467,19 @@ input, textarea, select { font-size: 16px; }
 #app.tightest .top { margin-bottom: 0; }
 #app.tightest .deck { padding: 0 0 4px; }
 #app.tightest .swipe { min-height: 22dvh; }
+
+/* Trefferfläche: kleine Knöpfe sind größer antippbar, als sie aussehen (mindestens 40 px), ohne das Layout zu verändern */
+.chip, .seg button, .sdot { position: relative; }
+.chip::before, .seg button::before, .sdot::before { content: ""; position: absolute; inset: -8px -4px; }
+h1[tabindex="-1"]:focus { outline: none; }
+.hint.wait { margin: 21px 0; }
+.points small { margin-left: .5em; }
+.vs .sq { width: 21px; height: 21px; border-radius: 50%; }
+.vs .sqs { gap: 8px; margin: 8px 0; }
+.pickcard[disabled] { opacity: .5; cursor: default; }
+.invite-wait { font-weight: 600; }
+
+/* Hauptknopf überall gleich: dasselbe Violett wie auf der Startseite, weiße Schrift mit genug Kontrast */
+body .btn:not(.ghost), body[data-theme] .btn:not(.ghost), .btn.go, .hcard .btn { background: linear-gradient(135deg, #7766fb, var(--violet2)); color: #fff; }
+.linkbtn { opacity: 1; }
+.hint.src { margin-top: 13px; text-align: center; }

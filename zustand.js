@@ -1,4 +1,4 @@
-/* global DAILY_LIMIT, DP, I18N, STORAGE_ID, measure, render */
+/* global DAILY_LIMIT, DP, fill, I18N, ico, isLater, lvl, measure, render, steps, STORAGE_ID */
 /* Daumenprobe – Spielstand (Speicher) und Spielablauf. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -34,7 +34,7 @@ function save(s) {
 
 let S = load();
 if (!S.lang) S.lang = (navigator.language || 'de').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
-const ui = { pasteOpen: false, exam: null, duel: null, duelEnd: null, invite: null, daily: null, view: 'home', claim: null, tip: null, conf: null, result: null, error: false, busy: false, msg: '' };
+const ui = { exam: null, duel: null, duelEnd: null, invite: null, daily: null, view: 'home', claim: null, tip: null, conf: null, result: null, error: false, busy: false, msg: '' };
 
 function T() { return I18N[S.lang]; }
 function esc(s) {
@@ -43,7 +43,6 @@ function esc(s) {
   });
 }
 /* Gezogene Behauptungen heute: Wegwerfen und Neuladen zählen mit, damit man sich keine leichten aussucht. */
-/* Beta-Modus: unbegrenzt Fragen, Lösung ansehen. Kommt vor dem Start raus. */
 function dailyLimit() { return DAILY_LIMIT; }
 /* Freies Spiel: ohne Punkte, höchstens 100 Fragen am Tag; der Spielstand von vorher wird beim Beenden zurückgeholt */
 const FREE_LIMIT = 100;
@@ -60,6 +59,13 @@ function resolvedTips() { return S.tips.filter(function (t) { return t.resolved 
 function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
 /* ---------- Ablauf ---------- */
+/* Jede Behauptung beginnt hier: alles von der vorigen zurücksetzen. mode = { daily, duel, exam } oder nichts. */
+function openClaim(claim, mode) {
+  const m = mode || {};
+  ui.claim = claim; ui.tip = null; ui.conf = null; ui.error = false; ui.busy = false; ui.msg = '';
+  ui.daily = m.daily || null; ui.duel = m.duel || null; ui.exam = m.exam || null;
+  ui.answerSecs = null; ui.noTip = false; ui.timedOut = false; ui.view = 'tip';
+}
 function finishTip(rec, m) {
   rec.resolved = true;
   rec.outcome = m.outcome;
@@ -97,8 +103,10 @@ function timerStart() {
   return ui.softStart;
 }
 function timerSecs() { return Math.max(0, Math.round((Date.now() - timerStart()) / 1000)); }
+/* Läuft die Uhr? Nach einer ausgefallenen Messung nicht: Die Antwort steht schon, nur die Quelle fehlt. */
+function timerRuns() { return !ui.error && (ui.view === 'tip' || ui.view === 'conf'); }
 function timerHtml() {
-  if (ui.view !== 'tip' && ui.view !== 'conf') return '';
+  if (!timerRuns()) return '';
   const t = T(), hard = !!timerKey();
   timerStart();
   if (!hard) return '<div class="timer soft" id="tmr" aria-hidden="true"><span class="glass">' + ico('timer') + '</span><b id="tmrn">0</b><small>s</small></div>';
@@ -106,7 +114,7 @@ function timerHtml() {
     '<p class="sr" id="tmrsr" role="status" aria-live="polite"></p>';
 }
 function timerTick() {
-  if ((ui.view !== 'tip' && ui.view !== 'conf') || ui.busy || !ui.claim) { timerStop(); return; }
+  if (!timerRuns() || ui.busy || !ui.claim) { timerStop(); return; }
   const n = document.getElementById('tmrn'), hard = !!timerKey();
   if (!hard) { if (n) n.textContent = String(timerSecs()); return; }
   const left = Math.max(0, TIMER_SECS * 1000 - (Date.now() - timerStart()));
@@ -123,20 +131,24 @@ function timerTick() {
   if (left <= 0) { timerStop(); timeUp(); }
 }
 function timerStop() { if (timerIv) { clearInterval(timerIv); timerIv = null; } }
-function timerArm() { timerStop(); if (ui.view !== 'tip' && ui.view !== 'conf') return; timerStart(); timerIv = setInterval(timerTick, 250); timerTick(); }
+function timerArm() { timerStop(); if (!timerRuns()) return; timerStart(); timerIv = setInterval(timerTick, 250); timerTick(); }
 /* Abgelaufen: Tipp und Sicherheit gelten, wie sie gerade stehen. Ohne Tipp: 0 Punkte, zählt als daneben. */
 function timeUp() {
-  if (ui.busy || (ui.view !== 'tip' && ui.view !== 'conf')) return;
+  if (ui.busy || !timerRuns()) return;
   if (ui.view === 'tip') { ui.noTip = true; ui.tip = true; ui.conf = 50; }
   else { const sl = document.getElementById('sl'); ui.conf = sl ? steps()[Number(sl.value)] : 50; }
   ui.timedOut = true;
   if (isLater(ui.claim)) submitLater(); else submitInstant();
 }
-function stamp(rec) {
+/* Datensatz eines Tipps, mit Antwortzeit */
+function newRec() {
+  const rec = { id: newId(), claim: ui.claim, tip: ui.tip, conf: ui.conf, level: (ui.duel || ui.exam) ? lvl() : S.level, daily: ui.daily || undefined, duel: ui.duel ? ui.duel.seed : undefined, exam: ui.exam ? ui.exam.key : undefined, ts: Date.now(), resolved: false };
+  if (S.free) rec.free = true;
   rec.secs = ui.timedOut ? TIMER_SECS : Math.min(ui.answerSecs != null ? ui.answerSecs : timerSecs(), 99);
   if (ui.noTip) rec.noTip = true;
   if (ui.timedOut) rec.timedOut = true;
   ui.noTip = ui.timedOut = false; ui.answerSecs = null;
+  return rec;
 }
 
 function submitInstant() {
@@ -144,12 +156,10 @@ function submitInstant() {
   ui.busy = true; ui.error = false; render();
   const slowTimer = slowHint();
   measure(ui.claim).then(function (m) {
-    const rec = { id: newId(), claim: ui.claim, tip: ui.tip, conf: ui.conf, level: (ui.duel || ui.exam) ? lvl() : S.level, daily: ui.daily || undefined, duel: ui.duel ? ui.duel.seed : undefined, exam: ui.exam ? ui.exam.key : undefined, ts: Date.now(), resolved: false };
-    if (S.free) rec.free = true;
-    stamp(rec);
+    clearTimeout(slowTimer);
+    const rec = newRec();
     finishTip(rec, m);
     S.tips.push(rec); S.current = null; save(S);
-    clearTimeout(slowTimer);
     ui.result = rec; ui.view = 'result'; ui.busy = false; render();
   }).catch(function () {
     clearTimeout(slowTimer);
@@ -159,8 +169,7 @@ function submitInstant() {
 
 function submitLater() {
   ui.answerSecs = timerSecs();
-  const rec = { id: newId(), claim: ui.claim, tip: ui.tip, conf: ui.conf, level: (ui.duel || ui.exam) ? lvl() : S.level, daily: ui.daily || undefined, duel: ui.duel ? ui.duel.seed : undefined, exam: ui.exam ? ui.exam.key : undefined, ts: Date.now(), resolved: false };
-  stamp(rec);
+  const rec = newRec();
   S.tips.push(rec); S.current = null; save(S);
   ui.result = rec; ui.view = 'later'; render();
 }
