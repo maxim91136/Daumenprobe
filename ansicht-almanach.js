@@ -90,7 +90,7 @@ function viewAlm() {
     return h + '<div class="deck"><div class="alm-card"><h1 class="claim-big" lang="' + S.lang + '">' + esc(text) + '</h1></div></div>' +
       '<div class="thumbs"><button class="thumb" data-act="alm-a" data-v="0"><span class="emoji" aria-hidden="true">' + ico('up', 'big down') + '</span>' + esc(t.alm_false) + '</button>' +
       '<button class="thumb" data-act="alm-a" data-v="1"><span class="emoji" aria-hidden="true">' + ico('up', 'big') + '</span>' + esc(t.alm_true) + '</button></div>' +
-      '<p class="hint">' + esc(t.alm_src) + '</p></main>';
+      '<p class="hint src">' + esc(t.alm_src) + '</p></main>';
   }
   const last = almDone() >= items.length;
   return h + '<h1 class="big-word">' + esc(r.ok ? t.alm_right : t.alm_wrong) + '</h1>' +

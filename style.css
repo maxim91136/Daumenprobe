@@ -1482,3 +1482,4 @@ h1[tabindex="-1"]:focus { outline: none; }
 /* Hauptknopf überall gleich: dasselbe Violett wie auf der Startseite, weiße Schrift mit genug Kontrast */
 body .btn:not(.ghost), body[data-theme] .btn:not(.ghost), .btn.go, .hcard .btn { background: linear-gradient(135deg, #7766fb, var(--violet2)); color: #fff; }
 .linkbtn { opacity: 1; }
+.hint.src { margin-top: 13px; text-align: center; }
