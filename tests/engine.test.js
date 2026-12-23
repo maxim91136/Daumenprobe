@@ -6,7 +6,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
-const ORDER = ['logic.js', 'places.js', 'i18n-de.js', 'i18n-en.js', 'fragen.js', 'wissen.js', 'messung.js', 'zustand.js', 'ansicht-start.js', 'ansicht-tag.js', 'ansicht-pruefung.js', 'ansicht-almanach.js', 'ansicht-reiter.js'];
+const ORDER = ['logic.js', 'places.js', 'i18n-de.js', 'i18n-en.js', 'fragen.js', 'wissen.js', 'messung.js', 'zustand.js', 'ansicht-start.js', 'bild.js', 'bild-teilen.js', 'ansicht-tag.js', 'ansicht-pruefung.js', 'ansicht-almanach.js', 'ansicht-reiter.js'];
 
 function load() {
   const store = {};

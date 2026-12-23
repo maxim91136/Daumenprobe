@@ -1483,3 +1483,82 @@ h1[tabindex="-1"]:focus { outline: none; }
 body .btn:not(.ghost), body[data-theme] .btn:not(.ghost), .btn.go, .hcard .btn { background: linear-gradient(135deg, #7766fb, var(--violet2)); color: #fff; }
 .linkbtn { opacity: 1; }
 .hint.src { margin-top: 13px; text-align: center; }
+
+/* ---------- Bilder: Violett ist die Behauptung, Gold ist die Wirklichkeit ---------- */
+.latte, .balken, .zeit { margin: 13px 0 5px; font-size: .85rem; line-height: 1.2; }
+.latte { container-type: inline-size; }
+.l-wert { display: block; width: max-content; position: relative; transform: translateX(-50%); font-size: 1.0625rem; font-variant-numeric: tabular-nums; margin-bottom: 8px; color: var(--gold-text); }
+.l-bahn { position: relative; height: 8px; border-radius: 4px; background: var(--bahn); }
+.l-bahn i { position: absolute; display: block; }
+.l-ja { top: 0; bottom: 0; border-radius: 4px; background: var(--violet); }
+.l-grenze { top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--fg); }
+.l-punkt { top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--ring), 0 2px 8px rgba(0, 0, 0, .35); animation: messen .7s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes messen { from { transform: translateX(var(--von)); } }
+.l-text { position: relative; display: flex; justify-content: space-between; margin-top: 9px; color: var(--fg2); min-height: 1.2em; }
+.l-text .l-g { position: absolute; transform: translateX(-50%); color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* ein gemeinsames Raster: beide Balken beginnen an derselben Stelle und haben denselben Maßstab */
+.balken { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr) auto; gap: 8px; align-items: center; }
+.b-reihe { display: contents; }
+.b-reihe span { overflow-wrap: anywhere; hyphens: auto; line-height: 1.25; }
+.b-reihe b { font-variant-numeric: tabular-nums; text-align: right; }
+.b-bahn { position: relative; height: 13px; }
+.b-bahn i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--gold); transform-origin: 0 50%; animation: wachsen .7s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes wachsen { from { transform: scaleX(0); } }
+.b-bahn u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--violet); box-shadow: 0 0 0 2px var(--ring); }
+.b-hin { grid-column: 1 / -1; color: var(--fg2); }
+.zeit { position: relative; height: 60px; }
+.z-bahn { position: absolute; left: 0; right: 0; top: 28px; height: 4px; border-radius: 2px; background: var(--bahn); }
+.z-punkt { position: absolute; top: 22px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--ring); }
+.z-text { position: absolute; display: flex; gap: 5px; white-space: nowrap; }
+.z-text span { overflow: hidden; text-overflow: ellipsis; }
+.z-text.oben { top: 0; }
+.z-text.unten { bottom: 0; }
+.rose, .mondbild { display: block; width: 128px; margin: 8px auto 0; }
+.mondbild { width: 89px; margin-top: 13px; }
+.r-kreis { fill: none; stroke: var(--bahn); stroke-width: 2; }
+.r-ja { fill: var(--violet); opacity: .55; }
+.r-pfeil { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.rose text { fill: var(--fg2); font-size: 12px; font-weight: 600; text-anchor: middle; }
+.m-dunkel { fill: var(--bahn); }
+.m-hell { fill: #f0b33c; }
+.m-halb { stroke: var(--violet2); stroke-width: 3; stroke-dasharray: 4 5; stroke-linecap: round; }
+.regel { margin-top: 5px; }
+.regel summary { cursor: pointer; padding: 11px 0; font-size: .85rem; font-weight: 600; color: var(--fg2); list-style: none; }
+.regel summary::-webkit-details-marker { display: none; }
+.regel summary::after { content: ' +'; }
+.regel[open] > summary::after { content: ' −'; }
+.regel p { font-size: .9rem; color: var(--fg2); margin: 0 0 8px; }
+.regel a { color: inherit; white-space: nowrap; }
+.regel ul { margin: 0; padding: 0; list-style: none; font-size: .9rem; line-height: 1.7; }
+:root { --bahn: rgba(255, 255, 255, .16); --ring: #1b1930; }
+html[data-mode="light"] { --bahn: rgba(40, 30, 90, .14); --ring: #fff; }
+
+.karte { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 21px; padding: 16px; box-shadow: var(--shadow); }
+.karte h2 { font-size: 1.0625rem; margin: 0 0 5px; }
+.karte h2 .count { color: var(--fg2); font-weight: 500; margin-left: 5px; }
+.karte .small { color: var(--fg2); }
+.kurve { display: block; width: 100%; margin: 8px 0 0; }
+.kurve text { fill: var(--fg2); font-size: 11px; }
+.k-y { text-anchor: end; }
+.k-x { text-anchor: middle; }
+.k-ende { text-anchor: end; }
+.k-vor { fill: var(--bahn); opacity: .35; }
+.k-zu { fill: var(--bahn); opacity: .7; }
+.k-netz { stroke: var(--bahn); stroke-width: 1; }
+.k-linie { stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; }
+.k-weg { fill: none; stroke: var(--gold); stroke-width: 2; opacity: .55; }
+.k-punkt { fill: var(--gold); stroke: var(--ring); stroke-width: 2; }
+.k-punkt.wenig { fill: var(--ring); stroke: var(--gold); }
+.welt { display: block; width: 100%; margin: 13px 0 8px; }
+.welt path { stroke-width: 2.7; stroke-linecap: round; fill: none; }
+.w-nacht { stroke: var(--fg2); opacity: .28; }
+.w-tag { stroke: var(--violet); opacity: .85; }
+.w-ort { fill: var(--ring); stroke: var(--gold); stroke-width: 1.2; }
+.w-ort.da { fill: var(--gold); stroke: var(--ring); }
+@media (prefers-reduced-motion: reduce) { .l-punkt, .b-bahn i { animation: none; } }
+#app.tight .latte, #app.tight .balken, #app.tight .zeit { margin: 8px 0 2px; }
+#app.tighter .regel summary { padding: 6px 0; }
+#app.tighter .rose { width: 102px; margin-top: 4px; }
+#app.tighter .mondbild { width: 68px; margin-top: 6px; }
+#app.tightest .zeit { height: 54px; }
+#app.tightest .z-bahn { top: 25px; } #app.tightest .z-punkt { top: 19px; }

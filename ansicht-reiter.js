@@ -1,4 +1,4 @@
-/* global activeSkin, ALM_N, almDone, almS, badgeShelf, betTooOld, claimText, dailyLimit, dailyTip, dayCard, DP, duelFree, esc, fill, ico, inAppMode, lessonCard, levelHint, lvl, passShelf, pctTxt, rankFor, rankIndex, resolvedTips, rulesSheet, S, signed, SKINS, streakDays, T, todayCount, typeCard, ui, utcKey, weekPts */
+/* global activeSkin, ALM_N, almDone, almS, badgeShelf, betTooOld, claimText, dailyLimit, dailyTip, dayCard, DP, duelFree, esc, fill, ico, inAppMode, lessonCard, levelHint, lvl, passShelf, pctTxt, rankFor, rankIndex, resolvedTips, rulesSheet, S, sicherheitskurve, signed, SKINS, streakDays, T, todayCount, typeCard, ui, utcKey, weekPts */
 /* Daumenprobe – Reiter: Leiste unten (Heute, Fortschritt, Einstellungen), die drei Kacheln der Startseite und die Seiten Fortschritt und Einstellungen.
    Klassisches Skript, teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
@@ -96,17 +96,8 @@ function viewStats() {
     if (ui.msg) h += '<p class="small">' + esc(ui.msg) + '</p>';
     h += '</details>';
   }
-  h += badgeShelf() + passShelf();
-  if (st.total >= 5) {
-    h += '<details class="dark"><summary>' + esc(t.cal_title) + '</summary><div class="bars">';
-    st.buckets.forEach(function (b) {
-      if (!b.n) return;
-      h += '<div class="bar"><span>' + b.range[0] + '–' + b.range[1] + '</span><div class="track"><div class="fill" style="width:' +
-        Math.round(b.hitRate * 100) + '%"></div><div class="mark-line" style="left:calc(' + Math.round(b.avgConf * 100) + '% - 2px)"></div></div><span>' +
-        Math.round(b.hitRate * 100) + '%</span></div>';
-    });
-    h += '</div><p class="small" style="margin-top:10px">' + esc(t.cal_help) + '</p></details>';
-  }
+  if (st.total >= 5) h += sicherheitskurve(st);
+  h += passShelf() + badgeShelf();
   h += '<details class="dark"><summary>' + esc(t.history) + '</summary>';
   const recent = resolvedTips().slice(-8).reverse();
   if (!recent.length) h += '<p class="small">' + esc(t.none) + '</p>';

@@ -1,4 +1,4 @@
-/* global BADGE_DEFS, bIcon, canNext, claimsFromSeed, claimText, comboCount, confWord, creature, dailyNumber, dailyTip, DP, duelRecs, esc, fill, ico, measuredText, mlabel, newBadges, openClaim, pctTxt, rankFor, render, resolvedTips, rowDots, ruleText, S, save, shareText, signed, siteUrl, streakDays, T, topbar, ui, utcKey */
+/* global BADGE_DEFS, bIcon, canNext, claimsFromSeed, claimText, comboCount, confWord, creature, dailyNumber, dailyTip, DP, duelRecs, esc, fill, ico, measuredText, messkarte, newBadges, openClaim, pctTxt, rankFor, render, resolvedTips, rowDots, ruleText, S, save, shareText, signed, siteUrl, streakDays, T, topbar, ui, utcKey */
 /* Daumenprobe – Ansichten: Aufstiegsprüfung, Daumen-Typ, Lernhilfe. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -154,8 +154,7 @@ function viewResult() {
       '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
       '<h1 class="big-word">' + esc(hit ? t.hit : t.miss) + '</h1>' +
       '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' <span class="freetag">' + esc(t.free_tag) + '</span></p>' +
-      '<div class="measure"><b>' + esc(mlabel(r.claim, 'measured')) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
-      '<span class="small"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '</span></div>' +
+      messkarte(r) +
       reportRow(r) + '<div class="spacer"></div>' +
       (canNext() ? '<button class="btn" data-act="start">' + esc(t.free_next) + '</button>' : '<p class="free-left">' + esc(t.free_empty) + '</p>') +
       '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
@@ -169,8 +168,7 @@ function viewResult() {
     (!r.timedOut && r.secs != null && !r.practice ? '<p class="gut">' + ico('timer') + ' ' + esc(fill(t.gut_secs, { s: r.secs })) + '</p>' : '') +
     (r.free ? '<span class="badge up">' + ico('gift') + ' ' + esc(fill(t.free_note, { n: signed(DP.points(r.tip, r.conf, r.outcome, r.level)) })) + '</span>' : '') +
     badges(r, hit) +
-    '<div class="measure"><b>' + esc(mlabel(r.claim, 'measured')) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
-    '<span class="small"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '</span></div>' +
+    messkarte(r) +
     (coachFor(r) ? '<p class="coach">' + esc(coachFor(r)) + '</p>' : '') +
     reportRow(r) +
     '<div class="spacer"></div>' +

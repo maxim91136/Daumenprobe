@@ -1,6 +1,6 @@
 'use strict';
 /* Kleiner DOM-Ersatz für die Tests: liest innerHTML, kennt einfache Selektoren (tag, #id, .klasse, [attr="wert"], Verkettung, Komma) und lässt Ereignisse bis zum Dokument steigen. Keine Abhängigkeit. */
-const LEER = ['area', 'br', 'hr', 'img', 'input', 'link', 'meta', 'path', 'circle', 'rect', 'ellipse', 'stop'];
+const LEER = ['area', 'br', 'hr', 'img', 'input', 'link', 'meta'];
 const ZEICHEN = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': '\'' };
 const klar = (s) => s.replace(/&(amp|lt|gt|quot|#39);/g, (m) => ZEICHEN[m]);
 
