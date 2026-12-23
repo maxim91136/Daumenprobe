@@ -1540,7 +1540,7 @@ html[data-mode="light"] { --bahn: rgba(40, 30, 90, .14); --ring: #fff; }
 .karte .small { color: var(--fg2); }
 .kurve { display: block; width: 100%; margin: 8px 0 0; }
 .kurve text { fill: var(--fg2); font-size: 11px; }
-.k-zone { paint-order: stroke; stroke: var(--ring); stroke-width: 4; stroke-linejoin: round; }
+.k-hof { stroke: var(--ring); stroke-width: 4; stroke-linejoin: round; }
 .k-y { text-anchor: end; }
 .k-x { text-anchor: middle; }
 .k-ende { text-anchor: end; }

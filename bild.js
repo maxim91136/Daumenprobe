@@ -97,7 +97,7 @@ function sicherheitskurve(st) {
   [0, 50, 100].forEach(function (p) { s += '<path class="k-netz" d="M40 ' + Y(p / 100) + 'H328"/><text class="k-y" x="34" y="' + (Y(p / 100) + 4) + '">' + p + '</text>'; });
   [50, 60, 70, 80, 90, 100].forEach(function (p) { s += '<text class="k-x" x="' + X(p) + '" y="193">' + p + '</text>'; });
   s += '<text class="k-x k-name" x="184" y="208">' + esc(t.kurve_x) + '</text><path class="k-linie" d="M40 96L328 16"/>' +
-    '<text class="k-zone" x="48" y="34">' + esc(t.kurve_vor) + '</text><text class="k-zone k-ende" x="320" y="166">' + esc(t.kurve_zu) + '</text>' +
+    ['k-hof', 'k-zone'].map(function (k) { return '<text class="' + k + '" x="48" y="34">' + esc(t.kurve_vor) + '</text><text class="' + k + ' k-ende" x="320" y="166">' + esc(t.kurve_zu) + '</text>'; }).join('') + /* Hof als eigener Text darunter: Safari legt paint-order je Buchstabe übereinander */
     '<path class="k-weg" d="M' + da.map(function (b) { return X(b.avgConf * 100).toFixed(1) + ' ' + Y(b.hitRate).toFixed(1); }).join('L') + '"/>';
   da.forEach(function (b) {
     s += '<circle class="k-punkt' + (b.n < 5 ? ' wenig' : '') + '" cx="' + X(b.avgConf * 100).toFixed(1) + '" cy="' + Y(b.hitRate).toFixed(1) + '" r="' + Math.min(11, 4 + Math.sqrt(b.n)).toFixed(1) + '"><title>' + esc(kurveZeile(b)) + '</title></circle>';
