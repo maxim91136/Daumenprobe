@@ -1499,7 +1499,7 @@ body .btn:not(.ghost), body[data-theme] .btn:not(.ghost), .btn.go, .hcard .btn {
 /* ein gemeinsames Raster: beide Balken beginnen an derselben Stelle und haben denselben Maßstab */
 .balken { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr) auto; gap: 8px; align-items: center; }
 .b-reihe { display: contents; }
-.b-reihe span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-reihe span { overflow-wrap: anywhere; hyphens: auto; line-height: 1.25; }
 .b-reihe b { font-variant-numeric: tabular-nums; text-align: right; }
 .b-bahn { position: relative; height: 13px; }
 .b-bahn i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--gold); transform-origin: 0 50%; animation: wachsen .7s cubic-bezier(.2, .8, .2, 1) both; }
