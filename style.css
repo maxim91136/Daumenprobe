@@ -1496,14 +1496,16 @@ body .btn:not(.ghost), body[data-theme] .btn:not(.ghost), .btn.go, .hcard .btn {
 @keyframes messen { from { transform: translateX(var(--von)); } }
 .l-text { position: relative; display: flex; justify-content: space-between; margin-top: 9px; color: var(--fg2); min-height: 1.2em; }
 .l-text .l-g { position: absolute; transform: translateX(-50%); color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.b-reihe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr) auto; gap: 8px; align-items: center; padding: 3px 0; }
+/* ein gemeinsames Raster: beide Balken beginnen an derselben Stelle und haben denselben Maßstab */
+.balken { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr) auto; gap: 8px; align-items: center; }
+.b-reihe { display: contents; }
 .b-reihe span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.b-reihe b { font-variant-numeric: tabular-nums; }
+.b-reihe b { font-variant-numeric: tabular-nums; text-align: right; }
 .b-bahn { position: relative; height: 13px; }
 .b-bahn i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--gold); transform-origin: 0 50%; animation: wachsen .7s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes wachsen { from { transform: scaleX(0); } }
 .b-bahn u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--violet); box-shadow: 0 0 0 2px var(--ring); }
-.b-hin { display: block; color: var(--fg2); margin-top: 3px; }
+.b-hin { grid-column: 1 / -1; color: var(--fg2); }
 .zeit { position: relative; height: 60px; }
 .z-bahn { position: absolute; left: 0; right: 0; top: 28px; height: 4px; border-radius: 2px; background: var(--bahn); }
 .z-punkt { position: absolute; top: 22px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--ring); }

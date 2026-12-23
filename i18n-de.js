@@ -52,7 +52,7 @@
       welle: ['Die angegebene Wellenhöhe ist der Mittelwert des höchsten Drittels. Einzelne Wellen können etwa doppelt so hoch sein.', 'https://www.weather.gov/key/marine_sigwave', 'NOAA'],
       feuchte: ['Luft, die ein Grad wärmer ist, kann etwa 7 % mehr Wasserdampf aufnehmen.', 'https://science.nasa.gov/earth/climate-change/steamy-relationships-how-atmospheric-water-vapor-amplifies-earths-greenhouse-effect/', 'NASA'],
       mond: ['Die Sonne beleuchtet immer eine Hälfte des Mondes. Von Neumond zu Neumond vergehen 29,5 Tage.', 'https://science.nasa.gov/moon/moon-phases/', 'NASA'],
-      kp: ['Der Kp-Wert ist ein Mittel aus 13 Messstationen und gilt für jeweils drei Stunden.', 'https://www.ngdc.noaa.gov/stp/GEOMAG/kp_ap.html', 'NOAA'],
+      kp: ['Der Kp-Wert reicht von 0 bis 9 und gilt immer für drei Stunden.', 'https://www.ngdc.noaa.gov/stp/GEOMAG/kp_ap.html', 'NOAA'],
       staub: ['Ein Haar ist etwa 30-mal so dick wie das größte Teilchen im Feinstaub PM2,5.', 'https://www.epa.gov/pm-pollution/particulate-matter-pm-basics', 'EPA'],
       uni: ['Als älteste Universität der westlichen Welt gilt Bologna. Als Gründungsjahr nennt man 1088.', 'https://www.unibo.it/en/university/who-we-are/our-history', 'Universität Bologna'],
       berg: ['Der Mount Everest wurde neu vermessen: Seit 2020 gelten 8.848,86 Meter.', 'https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres', 'Al Jazeera'],

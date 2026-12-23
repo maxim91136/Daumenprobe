@@ -52,7 +52,7 @@
       welle: ['The reported wave height is the average of the highest third. Single waves can be about twice as high.', 'https://www.weather.gov/key/marine_sigwave', 'NOAA'],
       feuchte: ['Air that is one degree Celsius warmer can hold about 7% more water vapour.', 'https://science.nasa.gov/earth/climate-change/steamy-relationships-how-atmospheric-water-vapor-amplifies-earths-greenhouse-effect/', 'NASA'],
       mond: ['The Sun always lights one half of the Moon. From new moon to new moon takes 29.5 days.', 'https://science.nasa.gov/moon/moon-phases/', 'NASA'],
-      kp: ['The Kp value is an average from 13 stations and covers three hours at a time.', 'https://www.ngdc.noaa.gov/stp/GEOMAG/kp_ap.html', 'NOAA'],
+      kp: ['The Kp value runs from 0 to 9 and always covers three hours.', 'https://www.ngdc.noaa.gov/stp/GEOMAG/kp_ap.html', 'NOAA'],
       staub: ['A human hair is about 30 times as thick as the largest particle in PM2.5 fine dust.', 'https://www.epa.gov/pm-pollution/particulate-matter-pm-basics', 'EPA'],
       uni: ['Bologna is considered the oldest university in the Western world. Its founding year is given as 1088.', 'https://www.unibo.it/en/university/who-we-are/our-history', 'University of Bologna'],
       berg: ['Mount Everest was measured again: since 2020 the official height is 8,848.86 metres.', 'https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres', 'Al Jazeera'],
