@@ -1,4 +1,4 @@
-/* global esc, fetchJson, fill, hashStr, ico, mulberry, render, S, save, T, ui, utcKey */
+/* global esc, fetchJson, fill, hashStr, ico, mulberry, render, S, save, signed, T, ui, utcKey */
 /* Daumenprobe – Ansichten: Almanach. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -94,7 +94,7 @@ function viewAlm() {
   }
   const last = almDone() >= items.length;
   return h + '<h1 class="big-word">' + esc(r.ok ? t.alm_right : t.alm_wrong) + '</h1>' +
-    '<div class="points"><span>+' + (r.pts + r.bonus) + '</span><small>' + esc(t.alm_pts) + '</small></div>' +
+    '<div class="points"><span>' + signed(r.pts + r.bonus) + '</span><small>' + esc(t.alm_pts) + '</small></div>' +
     '<p class="said">' + esc(fill(t.alm_real, { y: r.item.year })) + ' ' + (r.ok ? '' : esc(t.alm_nominus)) + (r.bonus ? ' ' + esc(fill(t.alm_all, { n: r.bonus })) : '') + '</p>' +
     '<div class="measure"><span class="small">' + esc(fill(t.alm_claim, { date: almDate(key, r.item.year, S.lang), text: r.item.text })) + '</span></div>' +
     '<div class="spacer"></div><button class="btn" data-act="alm-next">' + esc(last ? t.alm_end : t.alm_next) + '</button></main>';

@@ -196,7 +196,7 @@ footer .links details[open] > p { display: block; margin: 8px 0 0; }
 .slots { display: flex; justify-content: center; gap: 6px; margin: 16px 0 6px; }
 .slots i { display: block; }
 .slots i.open { border-style: solid; border-color: var(--lemon); }
-.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
 @media (prefers-reduced-motion: no-preference) {
 .pulse { animation: pulse 2.2s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(1.025); box-shadow: 0 14px 50px -6px var(--accent); } }
@@ -207,7 +207,7 @@ footer .links details[open] > p { display: block; margin: 8px 0 0; }
 .shelf .count { font-size: .95rem; margin-left: 8px; }
 .shelf > summary { justify-content: flex-start; }
 .shelf > summary::after { margin-left: auto; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .bdg { text-align: center; padding: 12px 6px; }
 .bdg .e { display: block; font-size: 2.1rem; line-height: 1.2; }
 .bdg b { display: block; font-size: .82rem; line-height: 1.15; margin-top: 2px; }
@@ -304,7 +304,7 @@ body:not([data-view="home"]) footer { max-width: 860px; }
 .top .brand { justify-content: center; }
 .top .langs { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 }
-.notice { display: block; width: fit-content; max-width: 100%; border-radius: 999px; margin: 0 0 14px; }
+.notice { display: block; width: fit-content; max-width: 100%; border-radius: 22px; margin: 0 0 14px; }
 @media (min-width: 900px) {
 .top ~ .notice, .notice { margin-left: auto; margin-right: auto; }
 }
@@ -1122,12 +1122,13 @@ body { overflow-x: hidden; }
 .pasterow input { flex: 1 1 0; min-width: 0; padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 1rem; background: var(--seg); color: var(--fg); border: 1px solid var(--glass-line); }
 
 /* Was ist neu (Startseite, Fuß) */
-footer .neu { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(128,128,128,.4); background: rgba(128,128,128,.1); }
-footer .neu h2 { margin: 0 0 8px; font-size: .95rem; }
-footer .neu ul { list-style: none; margin: 0 0 8px; padding: 0; }
-footer .neu li { margin: 0 0 8px; }
-footer .neu time { opacity: .75; font-variant-numeric: tabular-nums; margin-right: 4px; }
-footer .neu p { margin: 0; }
+.neu { margin: 0; line-height: 1.4; }
+.neu h2 { margin: 0 0 8px; font-size: .95rem; }
+.neu ul { list-style: none; margin: 0 0 8px; padding: 0; }
+.neu li { margin: 0 0 8px; }
+.neu time { opacity: .75; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.neu p { margin: 0; }
+.neu a { color: var(--tab-on); text-underline-offset: 3px; }
 
 .dayc-app > p { margin: 0 0 12px; white-space: pre-line; }
 .lead-home { font-size: .9rem; line-height: 1.45; color: var(--fg2); margin: 4px 0 10px; max-width: 46ch; }
@@ -1539,6 +1540,7 @@ html[data-mode="light"] { --bahn: rgba(40, 30, 90, .14); --ring: #fff; }
 .karte .small { color: var(--fg2); }
 .kurve { display: block; width: 100%; margin: 8px 0 0; }
 .kurve text { fill: var(--fg2); font-size: 11px; }
+.k-zone { paint-order: stroke; stroke: var(--ring); stroke-width: 4; stroke-linejoin: round; }
 .k-y { text-anchor: end; }
 .k-x { text-anchor: middle; }
 .k-ende { text-anchor: end; }
@@ -1562,3 +1564,11 @@ html[data-mode="light"] { --bahn: rgba(40, 30, 90, .14); --ring: #fff; }
 #app.tighter .mondbild { width: 68px; margin-top: 6px; }
 #app.tightest .zeit { height: 54px; }
 #app.tightest .z-bahn { top: 25px; } #app.tightest .z-punkt { top: 19px; }
+.howto.more { margin-top: 16px; }
+/* Schmale Handys und große Schrift: Die Auswahl rutscht unter die Beschriftung, statt abgeschnitten zu werden */
+.srow:has(.seg) { flex-wrap: wrap; }
+@media (max-width: 360px) { .seg button { padding: 6px 7px; } }
+@media (min-width: 900px) {
+  .top:has(.chip.back) { justify-content: flex-start; }
+  body[data-view="settings"] footer { max-width: 480px; }
+}

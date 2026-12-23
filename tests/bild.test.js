@@ -100,3 +100,11 @@ test('Tagesbild: zeigt Punkte, Treffer und Einschätzung; am Rechner wird es ges
   m.klick('share-pic');
   assert.match(geteilt.files[0].name, /^daumenprobe-\d{4}-\d\d-\d\d\.png$/);
 });
+
+test('Zahl und Einheit stehen immer in einer Zeile', () => {
+  const g = spiel({ stand: stand(2) });
+  const text = g.lauf("claimText({ tpl: 'temp', city: 'berlin', T: 5 }, 'de') + measuredText({ tpl: 'temp', city: 'berlin', T: 5 }, 6.2, 'de')");
+  assert.match(text, /5\u00a0°C/);
+  assert.match(text, /6,2\u00a0°C/);
+  assert.doesNotMatch(text, /\d °C/);
+});
