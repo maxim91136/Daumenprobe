@@ -89,7 +89,9 @@ test('Tagesbild: zeigt Punkte, Treffer und Einschätzung; am Rechner wird es ges
   const h = mitLeinwand();
   h.klick('[data-act="tab"][data-v="stats"]');
   h.klick('share-pic');
-  assert.ok(h.texte.includes('6 von 10 richtig') && h.texte.includes('70 % sicher') && h.texte.includes('60 % richtig') && h.texte.includes('daumenprobe.com'), h.texte.join('|'));
+  for (const soll of ['6 von 10 richtig', '70 % sicher', '60 % richtig', 'daumenprobe.com']) {
+    assert.ok(h.texte.some((t) => t === soll), soll + ' fehlt: ' + h.texte.join('|'));
+  }
   assert.match(h.document.getElementById('toast').textContent, /Bild gespeichert/);
   let geteilt;
   const m = mitLeinwand({ navigator: { maxTouchPoints: 5, canShare: () => true, share: (d) => { geteilt = d; return Promise.resolve(); } } });
