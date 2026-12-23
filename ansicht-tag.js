@@ -1,4 +1,4 @@
-/* global DP, S, T, THUMB, almCard, almS, almTile, badgeShelf, claimText, claimsFromSeed, confWord, dailyLimit, dailyNumber, dailyRow, dailyTile, dailyTip, duelCard, duelTile, esc, examRecs, fill, firstRun, freeLeft, header, ico, langs, lessonCard, levelHint, lvl, measuredText, mlabel, passShelf, pctTxt, rankFor, render, reportLink, resolvedTips, rulesSheet, save, settingsStrip, shareText, signed, steps, streakDays, tabbar, todayCount, todaySlots, topbar, typeCard, ui, utcKey, weekPts */
+/* global almS, almTile, claimsFromSeed, claimText, confWord, dailyLimit, dailyTile, DP, duelTile, esc, examRecs, fill, firstRun, freeLeft, header, ico, lvl, measuredText, mlabel, openClaim, rankFor, render, reportLink, resolvedTips, rowDots, S, save, shareText, signed, siteUrl, steps, streakDays, T, tabbar, THUMB, timerHtml, todayCount, todaySlots, topbar, ui, utcKey */
 /* Daumenprobe – Ansichten: Tagesbilanz und Duell. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -70,11 +70,11 @@ setInterval(function () { const el = document.getElementById('daycd'); if (el) e
 function freeHome() {
   const t = T(), mine = S.tips.filter(function (x) { return x.resolved && x.free && x.ts >= (S.freeStart || 0); });
   const hits = mine.filter(function (x) { return DP.isHit(x.tip, x.outcome); }).length;
-  return header() + '<section class="freehome"><b class="free-h">' + esc(t.free_title) + '</b><p>' + esc(t.free_sub) + '</p>' +
+  return header() + '<main class="freehome"><b class="free-h">' + esc(t.free_title) + '</b><p>' + esc(t.free_sub) + '</p>' +
     (mine.length ? '<p class="free-score">' + esc(fill(t.free_score, { h: hits, n: mine.length })) + '</p>' : '') +
     (freeLeft() > 0 ? '<button class="btn" data-act="start">' + esc(t.free_next) + '</button><p class="free-left">' + esc(fill(t.free_left, { n: freeLeft() })) + '</p>'
       : '<p class="free-left">' + esc(t.free_empty) + '</p>') +
-    '<button class="btn ghost" data-act="free">' + esc(t.free_end) + '</button></section>';
+    '<button class="btn ghost" data-act="free">' + esc(t.free_end) + '</button></main>';
 }
 function viewHome() {
   if (S.free) return freeHome() + tabbar();
@@ -126,7 +126,7 @@ function storeNeu() {
 function viewFaq() {
   const t = T();
   let h = '<header class="top"><button class="chip back" data-act="faq-close">‹ ' + esc(t.tab_set) + '</button></header>';
-  h += '<main class="stage faq"><h2 class="faq-h">' + esc(t.faq_title) + '</h2>';
+  h += '<main class="stage faq"><h1 class="faq-h">' + esc(t.faq_title) + '</h1>';
   t.faq.forEach(function (x) { h += '<details class="sheet dark"><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; });
   return h + '</main>';
 }
@@ -156,7 +156,7 @@ function viewTip() {
   return topbar() + '<main class="stage">' + timerHtml() + '<div class="deck"><div class="swipe" id="swipe">' +
     '<div class="tint yes"></div><div class="tint no"></div>' +
     '<span class="stamp yes">' + esc(t.yes) + '!</span><span class="stamp no">' + esc(t.no) + '!</span>' +
-    '<p class="claim-big" lang="' + S.lang + '">' + esc(claimText(ui.claim, S.lang)) + '</p>' + (ui.practice ? '<span class="finger" aria-hidden="true">' + ico('point', 'big') + '</span>' : '') + '</div></div>' +
+    '<h1 class="claim-big" lang="' + S.lang + '">' + esc(claimText(ui.claim, S.lang)) + '</h1>' + (ui.practice ? '<span class="finger" aria-hidden="true">' + ico('point', 'big') + '</span>' : '') + '</div></div>' +
     (state || (ui.practice ? '<p class="hint practice">' + esc(t.pr_swipe) + '</p>' : '<p class="hint">' + esc(t.swipe_hint) + '</p>') +
     '<div class="thumbs">' +
     '<button class="thumb" data-act="tip" data-v="0"><span class="emoji" aria-hidden="true">' + ico('up', 'big down') + '</span>' + esc(t.no) + '</button>' +
@@ -177,7 +177,7 @@ function viewConf() {
   let h = topbar() + '<main class="stage conf">' + timerHtml() +
     '<p class="small-claim">' + esc(claimText(ui.claim, S.lang)) + '</p>' +
     '<p class="verdict">' + esc(ui.tip ? t.yes : t.no) + '.</p>' +
-    '<p class="ask">' + esc(t.confTitle) + '</p>' +
+    '<h1 class="ask">' + esc(t.confTitle) + '</h1>' +
     (lvl() === 'l' ? '<div class="pct"><span id="pct">' + c + '</span><small>%</small></div>'
       : '<div class="pct word"><span id="pct">' + esc(confWord(c)) + '</span></div>') +
     '<p class="lbl" id="lbl">' + esc(confLabel(c)) + '</p>' +
@@ -245,7 +245,7 @@ function viewInvite() {
   const lv = iv.lv || 'l';
   let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.home) + '</button></header>' +
     '<main class="stage duelpick"><p class="small-claim">' + esc(t.duel_invite) + '</p>' +
-    '<p class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(t.duel_title) + '</p>';
+    '<h1 class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(t.duel_title) + '</h1>';
   if (iv.row) h += '<div class="vs"><div><small>' + esc(t.duel_them) + '</small><b>' + rowDots(iv.row) + '</b><span>' + signed(iv.pts || 0) + '</span>' + (iv.secs ? '<small>' + esc(fill(t.in_secs, { s: iv.secs })) + '</small>' : '') + '</div></div>';
   h += '<p class="said">' + esc(fill(t.duel_level, { l: t.lvl[lv] })) + '<br>' + esc(t.duel_sub) + '</p>';
   const a = S.duelActive && S.duelActive.seed !== iv.seed ? S.duelActive : null; /* erst das laufende Duell zu Ende spielen */
@@ -258,7 +258,7 @@ function viewDuelPick() {
   const t = T();
   let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.home) + '</button></header>' +
     '<main class="stage duelpick"><p class="small-claim">' + esc(t.duel_title) + '</p>' +
-    '<p class="big-word" style="font-size:clamp(2.2rem,11vw,3.6rem)">' + esc(t.duel_pick) + '</p>' +
+    '<h1 class="big-word" style="font-size:clamp(2.2rem,11vw,3.6rem)">' + esc(t.duel_pick) + '</h1>' +
     '<p class="said">' + esc(t.duel_pick_sub) + '</p>';
   h += '<div class="picks">';
   ['s', 'm', 'l'].forEach(function (k, i) {
@@ -275,7 +275,7 @@ function viewDuelEnd() {
   let verdict = '';
   if (d.opp) verdict = d.pts > d.opp.pts ? t.duel_win : d.pts < d.opp.pts ? t.duel_lose : t.duel_draw;
   let h = topbar() + '<main class="stage"><p class="small-claim">' + esc(t.duel_title) + ' · ' + esc(t.lvl[d.level || 'l']) + '</p>' +
-    '<p class="big-word" style="font-size:clamp(2.2rem,10.5vw,4rem);overflow-wrap:anywhere">' + esc(verdict || t.duel_you) + '</p>' +
+    '<h1 class="big-word" style="font-size:clamp(2.2rem,10.5vw,4rem);overflow-wrap:anywhere">' + esc(verdict || t.duel_you) + '</h1>' +
     '<div class="vs"><div><small>' + esc(t.duel_you) + '</small><b>' + rowDots(d.row) + '</b><span>' + signed(d.pts) + '</span>' + (d.secs ? '<small>' + esc(fill(t.in_secs, { s: d.secs })) + '</small>' : '') + '</div>' +
     (d.opp ? '<div><small>' + esc(t.duel_them) + '</small><b>' + rowDots(d.opp.row) + '</b><span>' + signed(d.opp.pts) + '</span>' + (d.opp.secs ? '<small>' + esc(fill(t.in_secs, { s: d.opp.secs })) + '</small>' : '') + '</div>' : '') + '</div>';
   if (!d.opp) h += '<p class="said">' + esc(t.duel_waiting) + '</p>';

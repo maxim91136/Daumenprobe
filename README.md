@@ -6,7 +6,7 @@ Status: öffentlich und live unter https://daumenprobe.com, Testphase seit 13.12
 
 ## Tests
 
-Die reine Spiellogik (`logic.js`) hat Tests mit Node, ohne Installation: `node --test tests/logic.test.js`.
+`node --test tests/*.test.js`, ohne Installation. Geprüft werden Punkte und Messregeln (`logic.test.js`), die Fragen (`engine.test.js`, `inhalt.test.js`), das ganze Spiel von der ersten Frage bis zu Duell, Prüfung, Almanach und Sicherung (`spiel.test.js`, mit einem kleinen DOM-Ersatz und festen Messwerten, `tests/helfer/`) und die Hülle (`huelle.test.js`, `frisch.test.js`). Eine Prüfsumme hält fest, dass dieselben Startworte immer dieselben Tagesfragen und Duelle ergeben.
 
 ## Stand
 
@@ -22,7 +22,7 @@ Die reine Spiellogik (`logic.js`) hat Tests mit Node, ohne Installation: `node -
   - Geschichte und Sport laufen über denselben Wikipedia-Aufrufe-Vergleich mit eigenen, kinderfreundlichen Titellisten (keine Kriege, keine Personen der jüngeren Gewaltgeschichte). Sport nutzt keine Ergebnisse oder Lizenzdaten, nur Aufrufzahlen von Sportarten, Turnieren und Vereinen.
   - Wikipedia-Vergleiche gibt es in drei Formen je Thema (Natur, Geschichte, Sport, Geografie mit Ländern und Städten): „öfter aufgerufen“, „mehr als 2-, 3- oder 5-mal so oft aufgerufen“ und „Artikel ist länger“ (Seitenlänge in Bytes, de.wikipedia.org mit origin=*). Ein Titel, der bei der Abfrage nicht existiert (404 oder fehlende Seite), wird im lokalen Speicher als „schlechter Titel“ vermerkt und danach nicht mehr gezogen.
   - ISS im Sonnenlicht und ISS östlich von Greenwich (wheretheiss.at), Sonnenwind-Geschwindigkeit (NOAA SWPC, 5-Minuten-Werte), Wikipedia-Sprachvergleich „welche Sprache hat mehr Artikel“ (Statistik der jeweiligen Wikipedia, CORS über origin=*). Alle vier gegen nachgestellte Antworten getestet, nicht live bestätigt.
-  - Mond (lokal berechnet)
+  - Mond (lokal berechnet nach Meeus, Abweichung gegen eine Vergleichsrechnung unter 0,4 Prozentpunkten)
   - „morgen wärmer als heute" (wird einen Tag später aufgelöst)
 - Abwechslung: Erst wechselt die Kategorie (Wetter, Luft, Erde, Weltraum, Himmel, Zeit), dann das Thema; die Stadt wechselt auch. Himmel und Zeit werden lokal berechnet (Sonnenhöhe, Ortszeit), ohne Schnittstelle.
 - Verklickt: Einmal pro Frage kann man vor dem Messen zurück und neu antworten.
@@ -48,8 +48,8 @@ Ränge (12 Stufen, an vier Stufen mit Aufstiegsprüfung), 21 Abzeichen (u. a. �
 
 - Tagesbilanz nach den zehn Behauptungen (statt Start-Knopf): Tagespunkte, Treffer, Kästchenreihe, Einschätzung (zu sicher / zu vorsichtig / gut), „Tag teilen“ als Text mit Kästchen-Emojis, Countdown bis Mitternacht (Ortszeit), Hinweis auf morgen aufgelöste Wetten und Rückblick auf alle zehn mit Messwert und Markierung (zu sicher, mutig und richtig, zu vorsichtig). Das Tageslimit bleibt bewusst bei zehn.
 - Tagesfrage: dieselbe Frage für alle auf der Welt (aus dem Datum abgeleitet).
-- Duell per Link: 5 gleiche Behauptungen, das Ergebnis steckt im Link nach dem `#` und geht nie an einen Server. Ein Duell pro Tag.
-  - Duelle laufen immer auf Schwer (steht auf der Einladung). Wer die App auf dem iPhone-Home-Bildschirm nutzt, hat einen vom Safari getrennten Speicher, und Links öffnen immer im Safari. Deshalb gibt es auf der Duell-Karte „Einladung einfügen“ (Link in die App einfügen, Punkte landen im eigenen Spielstand), und die Einladung im Browser bietet „Link kopieren“ mit Hinweis. Ohne eigenen Server und ohne richtige App (Store) geht es nicht eleganter.
+- Duell per Link: 5 gleiche Behauptungen, das Ergebnis steckt im Link nach dem `#` und geht nie an einen Server. Ein Duell pro Tag und Stufe, 20 Sekunden je Behauptung.
+  - Wer das Duell anlegt, wählt die Stufe; sie steht im Link und gilt für beide. Fällt eine Quelle aus, steht die Uhr, und das Duell lässt sich ohne Wertung abbrechen. Wer die App auf dem iPhone-Home-Bildschirm nutzt, hat einen vom Safari getrennten Speicher, und Links öffnen immer im Safari. Deshalb gibt es auf der Duell-Karte „Einladung einfügen“ (Link in die App einfügen, Punkte landen im eigenen Spielstand), und die Einladung im Browser bietet „Link kopieren“ mit Hinweis. Ohne eigenen Server und ohne richtige App (Store) geht es nicht eleganter.
   - Die drei ISS-Fragen (Breite, Länge, Tag/Nacht) sind Münzwürfe ohne Wissen dahinter und stehen in keiner Stufe mehr im Pool (Maker bleiben für alte Spielstände). Aus Tagesfrage, Duell und Prüfung gehen sie ab 10.12.2026 (UTC), damit die heutige Tagesfrage gleich bleibt. Dadurch 60 statt 63 Behauptungstypen im Spiel.
 - Aufstiegsprüfung: 3 Behauptungen, mindestens 2 Treffer, ein Versuch pro Tag.
 - Wochenanzeige: unter den Chips stehen die Punkte dieser Woche (Montag bis Sonntag) und der Vorwoche, nur lokal, ohne Einfluss auf den Rang. Prüfungen zählen nicht mit.
@@ -57,7 +57,7 @@ Ränge (12 Stufen, an vier Stufen mit Aufstiegsprüfung), 21 Abzeichen (u. a. �
 
 ## Hilfe
 
-FAQ-Knopf („?“ auf dem Handy, „FAQ“ auf dem Desktop) oben rechts auf der Startseite mit 15 häufigen Fragen (u. a. „Darf ich nachschauen?“) (Deutsch und Englisch).
+Häufige Fragen und „So geht’s“ stehen in den Einstellungen, Deutsch und Englisch.
 
 ## Aktualisieren (Home-Bildschirm-App)
 
@@ -65,11 +65,11 @@ FAQ-Knopf („?“ auf dem Handy, „FAQ“ auf dem Desktop) oben rechts auf der
 
 ## Sicherung
 
-Sichern und Laden per Datei oder Code. Browser können Daten löschen (Safari nach etwa 7 Tagen ohne Besuch). Die Sicherung enthält Tipps und Meldungen.
+Sichern und Laden per Datei oder Code. Browser können Daten löschen (Safari nach etwa 7 Tagen ohne Besuch). Die Sicherung enthält den ganzen Spielstand: Tipps, bestandene Prüfungen, Duelle, Almanach-Punkte, Stufe, Farbwelt und Meldungen. Beim Laden werden Tipps geprüft und Punkte neu gerechnet; doppelte zählen einmal. Ältere Sicherungen bleiben lesbar.
 
 ## Design
 
-Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel als fester Hintergrund (atmet langsam, Farbwelten tauschen die Himmelsfarben), Glas-Karten mit Lichtkante, Leuchtziffern für Punkte und Sicherheit, Isobaren-Ringe (der Daumenabdruck) als Muster auf Startseite und Tipp-Karte, federnde Bewegung beim Wechsel der Ansicht. Hell und dunkel: Schalter in der Kopfzeile, nur als Symbol (Halbkreis = Auto, Sonne = Hell, Mond = Dunkel; Auto folgt dem Gerät und ist die Voreinstellung). Der Name steht im `aria-label`. Die Wahl liegt getrennt vom Spielstand im Browser (`daumenprobe.mode`) und wird von `mode.js` vor dem ersten Zeichnen gesetzt, damit nichts aufblitzt. Ergebnis als Vollbild-Licht in Grün (Treffer) oder Rot (Daneben). Abzeichen und Weltreise-Pass als Fingerabdruck-Siegel (Ringe in der Familienfarbe, Symbol bzw. Stadtkürzel im Siegel). Daumen-Typen als Sternbilder am Nachthimmel (Wolf, Schildkröte, Falke, Fuchs, Münze). Geschichte beim ersten Start: Seefahrer messen den Himmel mit dem Daumen („Orden der Daumen“). Desktop breit, Handy eine Spalte. Schrift: Systemschrift (SF Pro auf Apple-Geräten). Bewegung nur als Antwort auf Eingaben und mit `prefers-reduced-motion` abschaltbar. `style.css` ist eine einzige Schicht ohne überschriebene Altregeln. Keine Live-Weichzeichner (backdrop-filter) und kein bewegter Hintergrund, damit das Scrollen auf dem Handy flüssig bleibt; die Seite ist horizontal fest.
+Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel als fester Hintergrund (atmet langsam, Farbwelten tauschen die Himmelsfarben), Glas-Karten mit Lichtkante, Leuchtziffern für Punkte und Sicherheit, Isobaren-Ringe (der Daumenabdruck) als Muster auf Startseite und Tipp-Karte, federnde Bewegung beim Wechsel der Ansicht. Hell und dunkel: Schalter in den Einstellungen (Auto, Hell, Dunkel; Auto folgt dem Gerät und ist die Voreinstellung). Die Wahl liegt getrennt vom Spielstand im Browser (`daumenprobe.mode`) und wird von `mode.js` vor dem ersten Zeichnen gesetzt, damit nichts aufblitzt. Ergebnis in Gold (Treffer) oder Rosé (Daneben). Abzeichen und Weltreise-Pass als Fingerabdruck-Siegel (Ringe in der Familienfarbe, Symbol bzw. Stadtkürzel im Siegel). Daumen-Typen als Sternbilder am Nachthimmel (Wolf, Schildkröte, Falke, Fuchs, Münze). Geschichte beim ersten Start: Seefahrer messen den Himmel mit dem Daumen („Orden der Daumen“). Desktop breit, Handy eine Spalte. Schrift: Systemschrift (SF Pro auf Apple-Geräten). Bewegung nur als Antwort auf Eingaben und mit `prefers-reduced-motion` abschaltbar. `style.css` ist eine einzige Schicht ohne überschriebene Altregeln. Keine Live-Weichzeichner (backdrop-filter) und kein bewegter Hintergrund, damit das Scrollen auf dem Handy flüssig bleibt; die Seite ist horizontal fest.
 
 ## Dateien
 
@@ -79,8 +79,8 @@ Version "Horizont" (Nov. 2026): Der Daumen als Messinstrument. Dämmerungshimmel
   - `places.js`: Städte, Küstenpunkte, Monatsmittel; `i18n-de.js`, `i18n-en.js`: alle Texte
   - `fragen.js`: Fragevorlagen, Themenfamilien, Auswahl mit Abwechslung; `wissen.js`: Wikidata-/Wikipedia-Fragen, neue Behauptung ziehen
   - `messung.js`: Abruf der Live-Daten; `zustand.js`: Spielstand und Ablauf
-  - `ansicht-start.js`, `ansicht-tag.js`, `ansicht-pruefung.js`, `ansicht-almanach.js`: Ansichten (Start, Tagesbilanz, Duell, Prüfung, Almanach)
-  - `selbsttest.js`: `#selftest`; `app.js`: Sichern/Laden, Bedienung, Start
+  - `ansicht-start.js`, `ansicht-tag.js`, `ansicht-pruefung.js`, `ansicht-almanach.js`, `ansicht-reiter.js`: Ansichten (Start, Tagesbilanz, Duell, Prüfung, Almanach, Fortschritt, Einstellungen)
+  - `selbsttest.js`: `#selftest`; `sichern.js`: Sichern und Laden; `app.js`: Bedienung, Start
   - Neue Teile in die Liste in `index.html` und `sw.js` eintragen, Reihenfolge beibehalten
 - `sw.js`, `manifest.webmanifest`, Symbole: PWA
 - Auslieferung: Cloudflare Workers (statische Dateien), automatisch bei Push auf `main`; Adresse: https://daumenprobe.com (auch www), die alte workers.dev-Adresse läuft vorerst parallel
@@ -98,12 +98,12 @@ Nur Spielpunkte, nie echtes Geld. Nur messbare Behauptungen mit Datenquelle und 
 
 ## Stufe, Farbwelt und Aufstieg (Startseite)
 
-- Stufe (Leicht / Mittel / Schwer) und Farbwelt stehen direkt unter den Startknöpfen, damit man sofort sieht, worauf man spielt; in der Frage zeigt ein kleines Etikett die Stufe (Duell und Prüfung immer Schwer). Neue Spieler starten auf Leicht.
+- Stufe (Leicht / Mittel / Schwer) und Farbwelt stehen in den Einstellungen; in der Frage zeigt ein kleines Etikett die Stufe. Neue Spieler starten auf Leicht.
 - Farbwelten (nur Farbpunkte) werden über den Rang freigeschaltet: Nacht von Anfang an, Morgenrot ab Daumen-Lehrling, Polarlicht ab Daumen-Kenner, Gewitter ab Daumen-Profi, Gold ab Orakel. Eine Zeile nennt die nächste.
 - Aufstiegshinweis „Bereit für Mittel?“: nach 5 Tipps auf Leicht mit mindestens 60 % Treffern; von Mittel auf Schwer weiter ab 10 Tipps, 70 % Treffern und Kalibrierung ab 70.
 
 ## Schwierigkeit „Schwer“
-Grenzen liegen nahe am Üblichen (Monatsmittel der Stadt für Temperatur, typische Werte für Wind, Luft, Erdbeben, Druck). Wer das Klima kennt, hat einen Vorteil; volle Punkte. Leicht und Mittel behalten die groben Grenzen. Die Monatsmittel sind gerundete Näherungswerte (siehe NORMS in app.js).
+Grenzen liegen nahe am Üblichen (Monatsmittel der Stadt für Temperatur, typische Werte für Wind, Luft, Erdbeben, Druck). Wer das Klima kennt, hat einen Vorteil; volle Punkte. Leicht und Mittel fragen weiter weg vom Üblichen, aber nie mehr als neun Grad, damit keine Frage geschenkt ist. Tagesfrage und Duell behalten die festen Grenzen, damit sie für alle gleich bleiben. Die Monatsmittel sind gerundete Näherungswerte (`NORMS` in `places.js`) und bestimmen nur die Schwelle, nie das Ergebnis.
 
 ## Themenmischung
 
@@ -149,7 +149,7 @@ Vier Typen vergleichen zwei Sprachausgaben der Wikipedia nach ihrer eigenen Stat
 
 ## App
 
-Die Daumenprobe gibt es auch als App für iPhone, iPad und Android. Die App-Hülle liegt in einem eigenen, privaten Repo und bindet dieses Repo als Untermodul ein; das Spiel selbst bleibt hier.
+Die Daumenprobe gibt es auch als App für iPhone und iPad. Die App-Hülle liegt in einem eigenen, privaten Repo und bindet dieses Repo als Untermodul ein; das Spiel selbst bleibt hier.
 
 ## Lizenz
 

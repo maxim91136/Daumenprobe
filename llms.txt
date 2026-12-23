@@ -1,6 +1,6 @@
 # Daumenprobe
 
-> Daumenprobe (https://daumenprobe.com) ist ein kostenloses Browserspiel: Man bekommt eine Behauptung über die Wirklichkeit, tippt „stimmt“ oder „stimmt nicht“, sagt, wie sicher man ist, und danach wird live aus offenen Daten gemessen. Es gibt nur Spielpunkte, nie Geld. Kein Konto, keine Cookies, kein Tracking; der Spielstand liegt nur im Browser. Deutsch und Englisch. Stand dieser Datei: 10.12.2026.
+> Daumenprobe (https://daumenprobe.com) ist ein kostenloses Browserspiel: Man bekommt eine Behauptung über die Wirklichkeit, tippt „stimmt“ oder „stimmt nicht“, sagt, wie sicher man ist, und danach wird live aus offenen Daten gemessen. Es gibt nur Spielpunkte, nie Geld. Kein Konto, keine Cookies, kein Tracking; der Spielstand liegt nur im Browser. Deutsch und Englisch. Stand dieser Datei: 23.12.2026.
 
 ## Kurz erklärt
 
@@ -12,7 +12,7 @@
 
 ## Seiten und Dateien
 
-- [Startseite und Spiel](https://daumenprobe.com/): deutsch und englisch, FAQ mit häufigen Fragen oben rechts
+- [Startseite und Spiel](https://daumenprobe.com/): deutsch und englisch, häufige Fragen in den Einstellungen
 - [Daumenprobe im Unterricht](https://daumenprobe.com/unterricht): Ideen für Lehrkräfte (englisch: https://daumenprobe.com/classroom)
 - [Was ist neu (Atom-Feed)](https://daumenprobe.com/feed.xml): Änderungen an der Seite, ein Satz je Eintrag
 - [Quellcode und README](https://github.com/maxim91136/Daumenprobe): öffentlich, mit den genauen Regeln und Quellen

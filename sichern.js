@@ -1,4 +1,4 @@
-/* global ALM_ALL, ALM_HIT, ALM_N, DP, EXAM_GATES, S:writable, SKINS, T, measuredText, save, validClaim */
+/* global ALM_ALL, ALM_HIT, ALM_N, DP, EXAM_GATES, measuredText, S:writable, save, SKINS, T, validClaim */
 /* Daumenprobe – Sichern und Laden: Spielstand als Datei oder Code, beim Laden geprüft und zusammengeführt. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 

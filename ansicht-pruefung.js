@@ -1,4 +1,4 @@
-/* global BADGE_DEFS, DP, S, T, bIcon, canNext, claimText, claimsFromSeed, comboCount, confWord, creature, dailyNumber, dailyTip, duelRecs, esc, fill, ico, inAppMode, measuredText, mlabel, newBadges, pctTxt, rankFor, render, resolvedTips, rowDots, rowEmoji, ruleText, save, shareText, signed, streakDays, topbar, ui, utcKey */
+/* global BADGE_DEFS, bIcon, canNext, claimsFromSeed, claimText, comboCount, confWord, creature, dailyNumber, dailyTip, DP, duelRecs, esc, fill, ico, measuredText, mlabel, newBadges, openClaim, pctTxt, rankFor, render, resolvedTips, rowDots, ruleText, S, save, shareText, signed, siteUrl, streakDays, T, topbar, ui, utcKey */
 /* Daumenprobe – Ansichten: Aufstiegsprüfung, Daumen-Typ, Lernhilfe. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -24,7 +24,7 @@ function finishExam() {
 function viewExamEnd() {
   const t = T(), r = S.examResult;
   let h = topbar() + '<main class="stage"><p class="small-claim">' + esc(t.exam_title) + '</p>' +
-    '<p class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(r.passed ? t.exam_pass : t.exam_fail) + '</p>' +
+    '<h1 class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(r.passed ? t.exam_pass : t.exam_fail) + '</h1>' +
     '<div class="vs"><div><small>' + r.hits + ' / 3</small><b>' + rowDots(r.row) + '</b></div></div>' +
     '<p class="said">' + esc(r.passed ? fill(t.exam_newrank, { r: t.ranks[r.g] }) + '. ' + t.rank_lore[r.g] : t.exam_again) + '</p>' +
     '<div class="spacer"></div><button class="btn" data-act="home">' + esc(t.home) + '</button></main>';
@@ -144,7 +144,7 @@ function viewResult() {
   const hit = DP.isHit(r.tip, r.outcome);
   if (r.practice) {
     return topbar() + '<main class="stage"><p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
-      '<p class="big-word">' + esc(hit ? t.hit : t.miss) + '</p>' +
+      '<h1 class="big-word">' + esc(hit ? t.hit : t.miss) + '</h1>' +
       '<div class="points"><span id="pn" data-v="0">0</span><small>' + esc(t.pr_unit) + '</small></div>' +
       '<p class="said">' + esc(t.pr_done) + '</p><div class="spacer"></div>' +
       '<button class="btn" data-act="start">' + esc(t.pr_next) + '</button>' +
@@ -153,7 +153,7 @@ function viewResult() {
   if (S.free) {
     return topbar() + '<main class="stage">' +
       '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
-      '<p class="big-word">' + esc(hit ? t.hit : t.miss) + '</p>' +
+      '<h1 class="big-word">' + esc(hit ? t.hit : t.miss) + '</h1>' +
       '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' <span class="freetag">' + esc(t.free_tag) + '</span></p>' +
       '<div class="measure"><b>' + esc(mlabel(r.claim, 'measured')) + ':</b> ' + esc(measuredText(r.claim, r.shown, S.lang)) +
       '<span class="small"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '</span></div>' +
@@ -163,7 +163,7 @@ function viewResult() {
   }
   return topbar() + '<main class="stage">' +
     '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
-    '<p class="big-word">' + esc(r.noTip ? t.timeout_word : hit ? t.hit : t.miss) + '</p>' +
+    '<h1 class="big-word">' + esc(r.noTip ? t.timeout_word : hit ? t.hit : t.miss) + '</h1>' +
     '<div class="points"><span id="pn" data-v="' + r.pts + '">' + signed(r.pts) + '</span><small>' + esc(t.pts_unit) + '</small></div>' +
     '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' ' + esc(r.noTip ? t.timeout_said : (r.level === 's' || r.level === 'm') ? fill(t.you_tipped_w, { tip: r.tip ? t.yes : t.no, conf: confWord(r.conf, r.level).toLowerCase() }) : fill(t.you_tipped, { tip: r.tip ? t.yes : t.no, conf: r.conf })) + '</p>' +
     (r.timedOut && !r.noTip ? '<p class="small">' + esc(t.timeout_conf) + '</p>' : '') +
@@ -184,7 +184,7 @@ function viewLater() {
   const r = ui.result;
   return topbar() + '<main class="stage">' +
     '<p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
-    '<p class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(t.waiting) + '</p>' +
+    '<h1 class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(t.waiting) + '</h1>' +
     '<div class="measure"><span class="small" style="margin:0"><b>' + esc(t.rule) + ':</b> ' + esc(ruleText(r.claim, S.lang)) + '<br>' +
     esc(fill(t.due, { d: DP.addDays(r.claim.due, 1) })) + '</span></div>' +
     '<div class="spacer"></div>' +

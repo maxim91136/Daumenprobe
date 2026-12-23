@@ -1,4 +1,4 @@
-/* global ALM_N, CITIES, DP, S, T, almDone, almS, badgeShelf, claimText, dailyTip, dayCard, dailyLimit, duelFree, duelToday, esc, fill, ico, inAppMode, langs, levelHint, lessonCard, lvl, neuBlock, passShelf, pctTxt, rankFor, resolvedTips, rulesSheet, signed, skinOk, SKINS, rankIndex, activeSkin, streakDays, todayCount, typeCard, ui, utcKey, weekPts */
+/* global activeSkin, ALM_N, almDone, almS, badgeShelf, betTooOld, claimText, dailyLimit, dailyTip, dayCard, DP, duelFree, esc, fill, ico, inAppMode, lessonCard, levelHint, lvl, passShelf, pctTxt, rankFor, rankIndex, resolvedTips, rulesSheet, S, signed, SKINS, streakDays, T, todayCount, typeCard, ui, utcKey, weekPts */
 /* Daumenprobe – Reiter: Leiste unten (Heute, Fortschritt, Einstellungen), die drei Kacheln der Startseite und die Seiten Fortschritt und Einstellungen.
    Klassisches Skript, teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';

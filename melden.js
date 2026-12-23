@@ -1,4 +1,4 @@
-/* global S, T, claimText, esc, ui */
+/* global claimText, esc, S, T, ui */
 /* Daumenprobe – Problem melden: öffnet das Mailprogramm mit vorbereiteter Nachricht. Es wird nichts gespeichert und nichts gesendet, bevor die Person selbst auf Senden drückt. Klassisches Skript, wird in der Reihenfolge aus index.html geladen. */
 'use strict';
 
