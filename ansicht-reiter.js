@@ -18,7 +18,7 @@ function tabbar() {
   const t = T(), cur = ui.view === 'stats' || ui.view === 'settings' ? ui.view : 'home';
   const today = DP.dayKey();
   const ready = S.tips.some(function (x) { return !x.resolved && today > x.claim.due; });
-  const remind = S.tips.length >= 3 && (S.lastExport ? Date.now() - S.lastExport : Infinity) > 7 * 86400000;
+  const remind = backupFaellig();
   function tab(k, label, dot) {
     return '<button class="tab' + (cur === k ? ' on' : '') + '" data-act="tab" data-v="' + k + '"' + (cur === k ? ' aria-current="page"' : '') + '>' +
       tIco(k) + (dot ? '<i class="tdot" aria-hidden="true"></i>' : '') + '<span>' + esc(label) + '</span></button>';
@@ -122,11 +122,12 @@ function setLink(label, act, v, href) {
   if (href) return '<a class="srow link" href="' + href + '"><span>' + esc(label) + '</span>' + tIco('chev') + '</a>';
   return '<button class="srow link" data-act="' + act + '"' + (v ? ' data-v="' + v + '"' : '') + '><span>' + esc(label) + '</span>' + tIco('chev') + '</button>';
 }
+/* Erst erinnern, wenn es etwas zu verlieren gibt: ab 20 Tipps, dann höchstens einmal je Woche. */
+function backupFaellig() { return S.tips.length >= 20 && Date.now() - (S.lastExport || 0) > 7 * 86400000; }
 function viewSettings() {
   const t = T(), ri = rankIndex(), m = window.dpMode ? window.dpMode.get() : 'auto';
   let h = '<header class="page-top"><h1>' + esc(t.tab_set) + '</h1></header><main class="page settings">';
-  const lastExport = S.lastExport ? Date.now() - S.lastExport : Infinity;
-  if (S.tips.length >= 3 && lastExport > 7 * 86400000) h += '<button class="notice" data-act="to-backup">' + ico('save') + ' ' + esc(t.remind) + '</button>';
+  if (backupFaellig()) h += '<button class="notice" data-act="to-backup">' + ico('save') + ' ' + esc(t.remind) + '</button>';
 
   const skins = '<div class="sdots">' + SKINS.map(function (k) {
     const ok = ri >= k[1], name = t.skins[k[0]];

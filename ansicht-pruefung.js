@@ -145,7 +145,6 @@ function viewResult() {
   if (r.practice) {
     return topbar() + '<main class="stage"><p class="small-claim">' + esc(claimText(r.claim, S.lang)) + '</p>' +
       '<h1 class="big-word">' + esc(hit ? t.hit : t.miss) + '</h1>' +
-      '<div class="points"><span id="pn" data-v="0">0</span><small>' + esc(t.pr_unit) + '</small></div>' +
       '<p class="said">' + esc(t.pr_done) + '</p><div class="spacer"></div>' +
       '<button class="btn" data-act="start">' + esc(t.pr_next) + '</button>' +
       '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';

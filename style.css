@@ -728,7 +728,7 @@ body[data-theme="hit"] .measure, body[data-theme="yes"] .measure, body[data-them
 .notice {
   background: var(--glass);
   border: 1px solid var(--glass-line);
-  color: var(--yellow);
+  color: var(--gold-text);
 }
 .mark, .brand .mark {
   font-weight: 800;

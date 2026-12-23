@@ -372,3 +372,13 @@ test('Kaputter Spielstand: Notansicht statt weißer Seite', () => {
   g.klick('repair');
   assert.equal(g.ui.view, 'home');
 });
+
+test('Backup-Erinnerung kommt erst, wenn es etwas zu verlieren gibt', () => {
+  const g = spiel({ stand: stand(2) });
+  g.lauf("while (S.tips.length > 19) S.tips.pop(); while (S.tips.length < 19) S.tips.push(S.tips[0]); S.lastExport = 0");
+  assert.equal(g.lauf('backupFaellig()'), false);
+  g.lauf('S.tips.push(S.tips[0])');
+  assert.equal(g.lauf('backupFaellig()'), true);
+  g.lauf('S.lastExport = Date.now()');
+  assert.equal(g.lauf('backupFaellig()'), false);
+});
