@@ -1,0 +1,374 @@
+'use strict';
+/* Das ganze Spiel automatisch durchgespielt: echte Skripte, kleiner DOM-Ersatz, feste Messwerte. Jede Ansicht muss sauber geschachteltes HTML liefern (sonst wirft der DOM-Ersatz). */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { spiel, stand } = require('./helfer/spiel.js');
+
+const heuteUtc = () => new Date().toISOString().slice(0, 10);
+const tag = (n) => { const d = new Date(Date.now() + n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+/* Behauptung vorgeben: als angefangene Frage im Spielstand */
+const mitFrage = (claim, extra) => spiel({ stand: stand(6, Object.assign({ current: { claim, ts: Date.now() } }, extra)) });
+
+test('Erster Besuch: Übung, dann die erste echte Frage, dann das Ergebnis', async () => {
+  const g = spiel();
+  assert.ok(g.hat('start'));
+  g.klick('start');
+  assert.equal(g.ui.practice, true);
+  await g.tippe(true);
+  assert.match(g.text, /nur Übung/);
+  g.klick('start');
+  assert.equal(g.ui.view, 'tip');
+  assert.equal(g.S.draws.length, 1);
+  await g.tippe(true, 1);
+  assert.ok(['result', 'later'].includes(g.ui.view));
+  assert.equal(g.S.tips.length, 1);
+  g.klick('home');
+  assert.equal(g.ui.view, 'home');
+});
+
+test('Englisch: Startseite, Fortschritt, Einstellungen und Fragen ohne deutsche Reste', () => {
+  const g = spiel({ stand: stand(30, { lang: 'en' }) });
+  g.klick('[data-act="tab"][data-v="stats"]');
+  assert.match(g.text, /Progress/);
+  assert.doesNotMatch(g.text, /Fortschritt|undefined|NaN/);
+  g.klick('[data-act="tab"][data-v="settings"]');
+  assert.match(g.text, /Settings/);
+  g.klick('faq');
+  assert.match(g.text, /What is this about/);
+  g.klick('faq-close');
+  assert.equal(g.ui.view, 'settings');
+});
+
+test('Erste Niete des Tages ist gratis und zeigt die normale Ergebnisansicht, die zweite kostet', async () => {
+  const g = mitFrage({ tpl: 'temp', city: 'berlin', T: 10 });
+  await g.tippe(true, 2);
+  assert.equal(g.ui.result.pts, 0);
+  assert.match(g.text, /gratis statt −8/);
+  assert.doesNotMatch(g.text, /zählt nicht/);
+  assert.match(g.text, /Dein Tipp: Stimmt, 70 % sicher/);
+  g.lauf("openClaim({ tpl: 'temp', city: 'rom', T: 10 }); render()");
+  await g.tippe(true, 2);
+  assert.equal(g.ui.result.pts, -8);
+  assert.doesNotMatch(g.text, /gratis/);
+});
+
+test('Freies Spiel: zählt nicht, Stand danach unverändert, alte Gratis-Nieten zählen nicht als freie Fragen', async () => {
+  const alt = stand(6); alt.tips[0].free = true;
+  const g = spiel({ stand: alt });
+  g.klick('[data-act="tab"][data-v="settings"]');
+  g.klick('free');
+  assert.doesNotMatch(g.text, /von 1 richtig/);
+  g.klick('start');
+  g.klick('[data-act="tip"][data-v="1"]');
+  assert.match(g.text, /Wird (gemessen|nachgeschlagen)/);
+  assert.ok(!g.hat('tip'), 'keine zweite Antwort während der Messung');
+  await g.ruhe();
+  assert.match(g.text, /zählt nicht/);
+  g.klick('start');
+  g.klick('.freebar');
+  g.klick('free');
+  assert.equal(g.S.tips.length, 6);
+  assert.equal(g.S.free, undefined);
+});
+
+test('Messung fällt aus: Hinweis, nochmal messen, zurück ohne Kosten', async () => {
+  const g = spiel({ stand: stand(6), ausfall: true });
+  g.klick('start');
+  if (g.ui.claim.tpl === 'moon' || g.ui.claim.tpl === 'sunhigh' || g.ui.claim.tpl === 'clock' || g.ui.claim.tpl === 'tomorrow') g.lauf("openClaim({ tpl: 'rain', city: 'rom' }); render()");
+  await g.tippe(true);
+  assert.equal(g.ui.error, true);
+  assert.ok(g.hat('retry') && !g.hat('back'));
+  g.klick('retry');
+  await g.ruhe();
+  assert.equal(g.ui.error, true);
+  g.klick('home');
+  assert.equal(g.S.draws.length, 0);
+  assert.equal(g.S.tips.length, 6);
+});
+
+test('Antwort ändern geht einmal pro Frage', () => {
+  const g = mitFrage({ tpl: 'rain', city: 'rom' });
+  g.klick('[data-act="tip"][data-v="1"]');
+  g.klick('back');
+  assert.equal(g.ui.view, 'tip');
+  g.klick('[data-act="tip"][data-v="0"]');
+  assert.ok(!g.hat('back'));
+});
+
+test('Tagesfrage: einmal am Tag, teilbar, mit Zeit', async () => {
+  const g = spiel({ stand: stand(6) });
+  g.klick('daily');
+  assert.ok(g.document.getElementById('tmr').classList.contains('hard'));
+  assert.match(g.text, /die Uhr läuft weiter/);
+  await g.tippe(true);
+  assert.equal(g.S.tips.at(-1).daily, heuteUtc());
+  g.klick('share-daily');
+  await g.ruhe();
+  assert.match(g.geteilt[0], /Frage des Tages #\d+/);
+  g.klick('home');
+  assert.ok(g.hat('[data-act="share-daily"]'));
+});
+
+test('Zeit abgelaufen: ohne Tipp 0 Punkte, mit Tipp zählt die eingestellte Sicherheit', async () => {
+  const g = spiel({ stand: stand(6) });
+  g.klick('daily');
+  g.zeiten.schub += 21000; g.umgebung.takt();
+  await g.ruhe();
+  assert.equal(g.ui.result.noTip, true);
+  assert.equal(g.ui.result.pts, 0);
+  assert.match(g.text, /Zeit abgelaufen/);
+  const h = spiel({ stand: stand(6) });
+  h.klick('daily'); h.klick('[data-act="tip"][data-v="1"]'); h.regler(3);
+  h.zeiten.schub += 21000; h.umgebung.takt();
+  await h.ruhe();
+  assert.equal(h.ui.result.conf, 80);
+  assert.equal(h.ui.result.timedOut, true);
+});
+
+test('Quelle fällt nach Ablauf der Zeit aus: keine Endlosschleife von Abrufen', async () => {
+  const g = spiel({ stand: stand(6), ausfall: true });
+  g.lauf("openClaim({ tpl: 'rain', city: 'rom' }, { daily: utcKey() }); render()");
+  g.zeiten.schub += 25000; g.umgebung.takt();
+  await g.ruhe(); await g.ruhe();
+  assert.equal(g.ui.error, true);
+  assert.equal(g.abrufe.length, 1);
+});
+
+test('Duell: Stufe wählen, fünf Behauptungen, Ergebnis, Link; der Freund nimmt an und spielt dieselben', async () => {
+  const a = spiel({ stand: stand(6) });
+  a.klick('duel-new');
+  a.klick('[data-act="duel-go"][data-v="m"]');
+  const fragen = [];
+  for (let i = 0; i < 5; i++) { fragen.push(JSON.stringify(a.ui.claim)); await a.tippe(true, 1); a.klick('duel-next'); }
+  assert.equal(a.ui.view, 'duelend');
+  assert.match(a.text, /Schick den Link/);
+  a.klick('share-duel');
+  await a.ruhe();
+  const link = /https:\S+/.exec(a.geteilt[0])[0];
+  assert.match(link, /#d=[a-z0-9]+&o=[hm]{5}&p=-?\d+&l=m$|#d=[a-z0-9]+&o=[hm]{5}&p=-?\d+&t=\d+&l=m$/);
+  a.klick('duel-new');
+  assert.ok(a.document.querySelector('[data-act="duel-go"][data-v="m"]').getAttribute('disabled') !== null, 'Stufe heute schon gespielt');
+
+  const b = spiel({ stand: stand(6), hash: link.slice(link.indexOf('#')) });
+  assert.equal(b.ui.view, 'invite');
+  b.klick('duel-accept');
+  for (let i = 0; i < 5; i++) { assert.equal(JSON.stringify(b.ui.claim), fragen[i]); await b.tippe(false, 0); b.klick('duel-next'); }
+  assert.match(b.text, /Gewonnen!|Verloren\.|Unentschieden\./);
+  assert.ok(b.hat('duel-new'), 'Revanche auf einer anderen Stufe');
+});
+
+test('Duell mit toter Quelle lässt sich abbrechen, eine zweite Einladung bleibt sichtbar', async () => {
+  const g = spiel({ stand: stand(6, { duels: { aaaa1: { day: heuteUtc(), level: 'l' } }, duelActive: { seed: 'aaaa1' } }), hash: '#d=bbbb2&o=hhmmh&p=12&l=m', ausfall: true });
+  assert.equal(g.ui.view, 'invite');
+  assert.match(g.text, /Erst dein laufendes Duell/);
+  g.klick('home');
+  g.klick('invite');
+  g.klick('duel-continue');
+  g.lauf("openClaim({ tpl: 'rain', city: 'rom' }, { duel: { seed: 'aaaa1', i: 0 } }); render()");
+  await g.tippe(true);
+  g.klick('give-up');
+  assert.equal(g.S.duelActive, null);
+  assert.equal(g.S.duels.aaaa1, undefined);
+  g.klick('invite');
+  assert.ok(g.hat('duel-accept'));
+});
+
+test('Einladung einfügen: erkennt Links, sagt bei Unsinn Bescheid', () => {
+  const g = spiel({ stand: stand(6) });
+  g.klick('[data-act="tab"][data-v="settings"]');
+  g.document.getElementById('invpaste').value = 'Hallo';
+  g.klick('duel-paste-go');
+  assert.match(g.document.getElementById('toast').textContent, /keine Duell-Einladung/);
+  g.document.getElementById('invpaste').value = 'Komm: https://daumenprobe.com/#d=abcd1&o=hhmmh&p=12&l=s';
+  g.klick('duel-paste-go');
+  assert.equal(g.ui.view, 'invite');
+});
+
+test('Aufstiegsprüfung: drei Behauptungen, bestanden oder morgen wieder', async () => {
+  const s = stand(6); s.tips.forEach((t) => { t.outcome = true; t.pts = 30; });
+  const g = spiel({ stand: s });
+  g.klick('exam-start');
+  for (let i = 0; i < 3; i++) { assert.equal(g.lauf('lvl()'), 'l'); await g.tippe(true, 0); g.klick('exam-next'); }
+  assert.equal(g.ui.view, 'examend');
+  assert.match(g.text, g.S.examResult.passed ? /Bestanden!/ : /Nicht bestanden\./);
+  const h = spiel({ stand: s, ausfall: true });
+  h.klick('exam-start');
+  h.lauf("openClaim({ tpl: 'rain', city: 'rom' }, { exam: { key: S.examActive.key, i: 0 } }); render()");
+  await h.tippe(true);
+  h.klick('give-up');
+  assert.match(h.text, /Nächster Versuch der Prüfung: morgen/);
+});
+
+test('Wette auf morgen: wartet, wird aufgelöst, auch nach zehn Tagen; nach 92 Tagen entfernbar', async () => {
+  const g = mitFrage({ tpl: 'tomorrow', city: 'berlin', created: tag(0), due: tag(1) });
+  await g.tippe(true);
+  assert.equal(g.ui.view, 'later');
+  g.zeiten.schub += 10 * 864e5;
+  g.klick('home');
+  g.klick('.hpill');
+  g.klick('resolve');
+  await g.ruhe();
+  assert.match(g.abrufe[0], /past_days=11/);
+  const alt = stand(3); alt.tips.push({ id: 'w', claim: { tpl: 'tomorrow', city: 'rom', created: tag(-200), due: tag(-199) }, tip: true, conf: 60, ts: Date.now() - 200 * 864e5, resolved: false });
+  const h = spiel({ stand: alt });
+  h.klick('[data-act="tab"][data-v="stats"]');
+  assert.match(h.text, /reicht 92 Tage zurück/);
+  h.klick('drop-bet');
+  assert.equal(h.S.tips.length, 3);
+});
+
+test('Tagesbilanz nach zehn Behauptungen: Zahlen, Rückblick, teilen', async () => {
+  const s = stand(10); s.tips.forEach((t, i) => { t.ts = Date.now() - 1000 * (20 - i); t.measuredAt = t.ts; });
+  const g = spiel({ stand: s });
+  assert.ok(!g.hat('start'));
+  g.klick('.btn.go');
+  assert.match(g.text, /Rückblick/);
+  g.klick('share-day');
+  g.klick('share-status');
+  g.klick('share-type');
+  await g.ruhe();
+  assert.equal(g.geteilt.length, 3);
+  g.geteilt.forEach((t) => assert.match(t, /https:\/\/daumenprobe\.com\/$/));
+});
+
+test('Almanach: drei Fragen, Sonderpunkte, nie Minus', async () => {
+  const g = spiel({ stand: stand(6) });
+  g.klick('alm');
+  await g.ruhe();
+  for (let i = 0; i < 3; i++) { g.klick('[data-act="alm-a"][data-v="1"]'); g.klick('alm-next'); }
+  assert.equal(g.ui.view, 'home');
+  assert.ok(g.S.alm.pts >= 0);
+  assert.equal(g.S.alm.days[heuteUtc()].length, 3);
+  const h = spiel({ stand: stand(6), ausfall: true });
+  h.klick('alm');
+  await h.ruhe();
+  assert.match(h.text, /nicht erreichbar/);
+});
+
+test('Sicherung: alles kommt wieder, Rang und Prüfungen bleiben, nichts doppelt', async () => {
+  const s = stand(12, { exams: [4], level: 'm', skin: 'dawn', alm: { pts: 12, days: { '2026-12-01': [{ ok: true, pts: 4, ts: 1 }, { ok: true, pts: 8, ts: 2 }] } }, duels: { abcd1: { day: '2026-12-01', done: true, row: 'hhmhh', pts: 21, secs: 44, level: 'm', opp: { row: 'hhmmh', pts: 12, secs: 40 } } } });
+  const g = spiel({ stand: s });
+  g.klick('[data-act="tab"][data-v="settings"]');
+  g.klick('export-code');
+  g.klick('export-file');
+  await g.ruhe();
+  const neu = spiel();
+  neu.klick('[data-act="tab"][data-v="settings"]');
+  for (const text of [g.geteilt[0], g.umgebung.datei]) {
+    neu.document.getElementById('imp').value = text;
+    neu.klick('import-text');
+    assert.equal(neu.S.tips.length, 12);
+    assert.deepEqual([...neu.S.exams], [4]);
+    assert.equal(neu.S.alm.pts, 12);
+    assert.equal(neu.S.duels.abcd1.opp.pts, 12);
+    assert.equal(neu.S.level, 'm');
+  }
+  assert.match(neu.document.getElementById('bmsg').textContent, /Geladen: 0 Tipps/);
+});
+
+test('Sicherung im freien Spiel: gesichert wird der echte Stand, Laden ist gesperrt', () => {
+  const g = spiel({ stand: stand(4) });
+  g.klick('[data-act="tab"][data-v="settings"]');
+  g.klick('free');
+  g.S.tips.push({ id: 'uebung' });
+  assert.equal(JSON.parse(g.lauf('exportJson()')).tips.length, 4);
+  assert.match(g.lauf("importText('{\"tips\":[]}')").msg, /freie Spiel/);
+});
+
+test('Sicherung mit falschen oder bösartigen Werten: aussortiert, Punkte neu gerechnet', () => {
+  const g = spiel({ stand: stand(0) });
+  const gut = stand(1).tips[0];
+  const boese = [
+    Object.assign({}, gut, { id: 'a1', pts: 99999 }),
+    Object.assign({}, gut, { id: 'a2', pts: '<img src=x onerror=alert(1)>' }),
+    Object.assign({}, gut, { id: '"><b>', pts: 1 }),
+    Object.assign({}, gut, { id: 'a4', conf: 500 }),
+    Object.assign({}, gut, { id: 'a5', shown: null, claim: { tpl: 'warmer', city: 'rom', city2: 'paris' } }),
+    Object.assign({}, gut, { id: 'a6', outcome: 'ja' }),
+    Object.assign({}, gut, { id: 'a7', claim: { tpl: 'gibtsnicht' } })
+  ];
+  const r = g.lauf('importText(' + JSON.stringify(JSON.stringify({ tips: boese, exams: [4, 99, 'x'], duels: { abcd1: { day: '2026-12-01', done: true, row: '<b>', pts: 1 } }, alm: { days: { '2026-12-01': [{ ok: true, pts: 9999 }] } }, reports: [{ id: 'q', k: '<b>', claim: gut.claim }] })) + ')');
+  assert.equal(r.ok, true);
+  assert.deepEqual([...g.S.tips.map((t) => t.id)], ['a1', 'a2']);
+  g.S.tips.forEach((t) => assert.equal(t.pts, -5));
+  assert.deepEqual([...g.S.exams], [4]);
+  assert.equal(g.S.alm.pts, 0);
+  assert.equal(Object.keys(g.S.duels).length, 0);
+  assert.equal(g.S.reports.length, 0);
+  assert.equal(g.lauf("importText('kein code')").ok, false);
+});
+
+test('Frage melden: bleibt lokal, teilen nur auf Knopfdruck', async () => {
+  const g = mitFrage({ tpl: 'rain', city: 'rom' });
+  await g.tippe(true);
+  g.klick('[data-act="report"][data-v="odd"]');
+  assert.equal(g.S.reports.length, 1);
+  assert.equal(g.geteilt.length, 0);
+  g.klick('report-share');
+  await g.ruhe();
+  assert.match(g.geteilt[0], /Messung komisch/);
+});
+
+test('Einstellungen: Sprache, Stufe, Farbwelt; der Fokus bleibt auf dem Knopf', () => {
+  const s = stand(6); s.tips.forEach((t) => { t.outcome = true; t.pts = 10; });
+  const g = spiel({ stand: s });
+  g.klick('[data-act="tab"][data-v="settings"]');
+  assert.equal(g.document.activeElement.tagName, 'h1', 'nach dem Wechsel steht der Fokus auf der Überschrift');
+  for (const [act, v] of [['level', 's'], ['skin', 'dawn'], ['lang', 'en'], ['mode-set', 'dark']]) {
+    g.document.querySelector('[data-act="' + act + '"][data-v="' + v + '"]').focus();
+    g.klick('[data-act="' + act + '"][data-v="' + v + '"]');
+    assert.equal(g.document.activeElement.getAttribute('data-act'), act);
+  }
+  assert.equal(g.S.level, 's');
+  assert.equal(g.S.skin, 'dawn');
+  assert.equal(g.S.lang, 'en');
+});
+
+test('Wischen und Pfeiltasten geben die Antwort', async () => {
+  const g = mitFrage({ tpl: 'rain', city: 'rom' });
+  const karte = g.document.getElementById('swipe');
+  const zieh = (dx) => { karte.dispatchEvent({ type: 'pointerdown', clientX: 100, pointerId: 1 }); karte.dispatchEvent({ type: 'pointermove', clientX: 100 + dx, pointerId: 1 }); karte.dispatchEvent({ type: 'pointerup', pointerId: 1 }); };
+  zieh(40);
+  await g.spaeter();
+  assert.equal(g.ui.view, 'tip', 'zu kurz gewischt');
+  zieh(-140);
+  await g.spaeter();
+  assert.equal(g.ui.tip, false);
+  const h = mitFrage({ tpl: 'rain', city: 'rom' });
+  h.document.dispatchEvent({ type: 'keydown', key: 'ArrowRight' });
+  assert.equal(h.ui.tip, true);
+});
+
+test('Jede Ansicht hat genau eine Hauptüberschrift', async () => {
+  const g = spiel({ stand: stand(12) });
+  const eine = (wo) => assert.equal(g.document.querySelectorAll('h1').length, 1, wo);
+  eine('Start');
+  for (const v of ['stats', 'settings']) { g.klick('[data-act="tab"][data-v="' + v + '"]'); eine(v); }
+  g.klick('faq'); eine('faq'); g.klick('faq-close');
+  g.klick('[data-act="tab"][data-v="home"]');
+  g.klick('duel-new'); eine('Duellwahl'); g.klick('home');
+  g.klick('daily'); eine('Frage'); g.klick('[data-act="tip"][data-v="1"]'); eine('Sicherheit'); g.klick('measure'); await g.ruhe(); eine('Ergebnis');
+});
+
+test('Selbsttest-Seite misst jeden Fragetyp und prüft Titel und Werte', async () => {
+  const g = spiel({ stand: stand(1), hash: '#selftest' });
+  g.klick('st-run'); await g.ruhe(); await g.spaeter();
+  assert.equal(g.ui.st.running, false);
+  assert.deepEqual([...g.ui.st.rows.filter((r) => r.state !== 'ok').map((r) => r.tpl + ' ' + r.info)], []);
+  g.klick('st-wiki'); await g.ruhe(); await g.spaeter();
+  assert.ok(g.ui.st.wiki.missing.length > 0);
+  g.klick('st-facts'); await g.ruhe(); await g.spaeter();
+  assert.equal(g.ui.st.facts.done, g.ui.st.facts.total);
+  g.klick('st-share'); await g.ruhe();
+  assert.match(g.geteilt[0], /Daumenprobe Selbsttest/);
+  g.klick('st-exit');
+  assert.equal(g.ui.view, 'home');
+});
+
+test('Kaputter Spielstand: Notansicht statt weißer Seite', () => {
+  const g = spiel({ stand: stand(2, { duels: { abcd1: { done: true } } }) });
+  g.lauf("ui.duelEnd = 'abcd1'; ui.view = 'duelend'; render()");
+  assert.match(g.text, /Hoppla/);
+  g.klick('repair');
+  assert.equal(g.ui.view, 'home');
+});
