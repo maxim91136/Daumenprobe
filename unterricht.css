@@ -1,7 +1,7 @@
 /* Doppeltipp vergrößert nicht, Zwei-Finger-Zoom bleibt */
 *{touch-action:manipulation}
 :root { color-scheme: light dark; --bg: #f4f1ff; --fg: #12122a; --fg2: #4a4a66; --card: #ffffff; --line: #cfcaf0; --ac: #3d3fbf; }
-@media (prefers-color-scheme: dark) { :root { --bg: #070a1c; --fg: #f2f2fa; --fg2: #b4b6d0; --card: #111633; --line: #2c3263; --ac: #ffb866; } }
+@media (prefers-color-scheme: dark) { :root { --bg: #070a1c; --fg: #f2f2fa; --fg2: #b4b6d0; --card: #111633; --line: #2c3263; --ac: #a99bff; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 1.05rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 main { max-width: 42rem; margin: 0 auto; padding: 24px 20px 48px; }

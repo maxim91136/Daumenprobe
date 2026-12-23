@@ -72,7 +72,7 @@ function shareDaily() {
 
 function badges(r, hit) {
   const t = T();
-  const out = [];
+  const out = r.free ? ['<span class="badge up">' + ico('gift') + ' ' + esc(fill(t.free_note, { n: signed(DP.points(r.tip, r.conf, r.outcome, r.level)) })) + '</span>'] : [];
   const all = resolvedTips();
   const total = all.reduce(function (a, x) { return a + (x.pts || 0); }, 0);
   const before = rankFor(DP.peak(all.filter(function (x) { return x !== r; }))), after = rankFor(DP.peak(all));
@@ -166,7 +166,6 @@ function viewResult() {
     '<p class="said">' + esc(r.outcome ? t.truth_yes : t.truth_no) + ' ' + esc(r.noTip ? t.timeout_said : (r.level === 's' || r.level === 'm') ? fill(t.you_tipped_w, { tip: r.tip ? t.yes : t.no, conf: confWord(r.conf, r.level).toLowerCase() }) : fill(t.you_tipped, { tip: r.tip ? t.yes : t.no, conf: r.conf })) + '</p>' +
     (r.timedOut && !r.noTip ? '<p class="small">' + esc(t.timeout_conf) + '</p>' : '') +
     (!r.timedOut && r.secs != null && !r.practice ? '<p class="gut">' + ico('timer') + ' ' + esc(fill(t.gut_secs, { s: r.secs })) + '</p>' : '') +
-    (r.free ? '<span class="badge up">' + ico('gift') + ' ' + esc(fill(t.free_note, { n: signed(DP.points(r.tip, r.conf, r.outcome, r.level)) })) + '</span>' : '') +
     badges(r, hit) +
     messkarte(r) +
     (coachFor(r) ? '<p class="coach">' + esc(coachFor(r)) + '</p>' : '') +

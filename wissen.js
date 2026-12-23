@@ -192,8 +192,10 @@ function claimVars(claim, lang) {
     X: WIKISTAT[claim.tpl] ? WIKILANG[lang][claim.x] : claim.x ? String(claim.x).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined, Y: WIKISTAT[claim.tpl] ? WIKILANG[lang][claim.y] : claim.y ? String(claim.y).replace(/_\([^)]*\)/, '').replace(/_/g, ' ') : undefined,
     M: claim.M === undefined ? undefined : num(claim.M, lang, 1), D: claim.D ? I18N[lang].dir[claim.D] : undefined };
 }
-function claimText(claim, lang) { return fill(I18N[lang].claims[claim.tpl], claimVars(claim, lang)); }
-function ruleText(claim, lang) { return fill(I18N[lang].rules[claim.tpl], claimVars(claim, lang)); }
+/* Zahl und Einheit bleiben in einer Zeile („5 °C“) */
+function kleben(s) { return s.replace(/(\d) (?=°C|%|km|mm|m\b|hPa|h\b)/g, '$1\u00a0'); }
+function claimText(claim, lang) { return kleben(fill(I18N[lang].claims[claim.tpl], claimVars(claim, lang))); }
+function ruleText(claim, lang) { return kleben(fill(I18N[lang].rules[claim.tpl], claimVars(claim, lang))); }
 function num(v, lang, d) {
   return Number(v).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: d === undefined ? 1 : d }).replace(/^-/, '−');
 }
@@ -214,5 +216,5 @@ function measuredText(claim, shown, lang) {
   else if (claim.tpl === 'winddir') { vars.v = Math.round(shown); vars.dir = t.dir[['N', 'E', 'S', 'W'].filter(function (k) { return DP.inSector(shown, k); })[0]]; }
   else if (claim.tpl === 'isday') vars.v = shown === 1 ? t.day : t.night;
   else vars.v = num(shown, lang, claim.tpl === 'iss' || claim.tpl === 'isseast' ? 2 : 1);
-  return fill(t.measure_msg[claim.tpl], vars);
+  return kleben(fill(t.measure_msg[claim.tpl], vars));
 }
