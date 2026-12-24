@@ -93,7 +93,7 @@ test('Personenfragen: mindestens 10 Jahre Abstand, jede Person hat ein Jahr', ()
 
 test('Duell-Einladung wird aus Link, Linkteil und Fremdtext gelesen', () => {
   const a = E.parseInvite('https://daumenprobe.com/#d=ab12cd&o=hmhhm&p=26');
-  assert.deepEqual(JSON.parse(JSON.stringify(a)), { seed: 'ab12cd', row: 'hmhhm', pts: 26, secs: null, lv: 'l' });
+  assert.deepEqual(JSON.parse(JSON.stringify(a)), { seed: 'ab12cd', row: 'hmhhm', pts: 26, secs: null, lv: 'l', re: false });
   assert.equal(E.parseInvite('Daumenprobe-Duell 🟩🟥 https://x.de/#d=ZZ99yy').seed, 'zz99yy');
   assert.equal(E.parseInvite('#d=ab12cd&o=hmhhm&p=-7').pts, -7);
   assert.equal(E.parseInvite('kein Link hier'), null);
@@ -128,7 +128,7 @@ test('Teilen-Adresse ist in der App immer die öffentliche Domain', () => {
 });
 
 test('Duell-Link: Zeit (&t=) wird gelesen, alte Links ohne Zeit gehen weiter', () => {
-  assert.deepEqual(JSON.parse(JSON.stringify(E.parseInvite('#d=abc123&o=hhmhm&p=12&t=41'))), { seed: 'abc123', row: 'hhmhm', pts: 12, secs: 41, lv: 'l' });
+  assert.deepEqual(JSON.parse(JSON.stringify(E.parseInvite('#d=abc123&o=hhmhm&p=12&t=41'))), { seed: 'abc123', row: 'hhmhm', pts: 12, secs: 41, lv: 'l', re: false });
   const alt = E.parseInvite('#d=abc123&o=hhmhm&p=12');
   assert.equal(alt.secs, null); assert.equal(alt.pts, 12);
 });

@@ -55,6 +55,16 @@ function duelTile() {
   if (last && !duelFree()) return tile('duel-show', last, '', t.duel_title, 'done');
   return tile('duel-new', '', ico('swords'), t.duel_title, '');
 }
+/* Die letzten zehn Duelle zum Wiederansehen: beide Ergebnisse, sobald der Freund seins zurückgeschickt hat */
+function duelShelf() {
+  const t = T(), ks = Object.keys(S.duels || {}).filter(function (k) { return S.duels[k].done; }).sort(function (a, b) { return S.duels[a].day < S.duels[b].day ? 1 : -1; }).slice(0, 10);
+  if (!ks.length) return '';
+  return '<details class="dark"' + (ks.some(function (k) { return S.duels[k].neu; }) ? ' open' : '') + '><summary>' + esc(t.duel_list) + '</summary>' + ks.map(function (k) {
+    const d = S.duels[k];
+    return '<div class="row"><span>' + esc(new Date(d.day + 'T12:00:00Z').toLocaleDateString(S.lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long' }) + ' · ' + t.lvl[d.level || 'l']) +
+      '<br><small>' + esc(t.duel_you) + ' ' + signed(d.pts) + ' · ' + esc(d.opp ? t.duel_them + ' ' + signed(d.opp.pts) : t.duel_open) + '</small></span><button class="chip" data-act="duel-show" data-v="' + esc(k) + '">' + esc(t.duel_look) + '</button></div>';
+  }).join('') + '</details>';
+}
 function almTile() {
   const t = T(), n = almDone();
   if (n >= ALM_N) return tile('', '', '', t.alm_title, 'done', true);
@@ -97,7 +107,7 @@ function viewStats() {
     h += '</details>';
   }
   if (st.total >= 5) h += sicherheitskurve(st);
-  h += passShelf() + badgeShelf();
+  h += duelShelf() + passShelf() + badgeShelf();
   h += '<details class="dark"><summary>' + esc(t.history) + '</summary>';
   const recent = resolvedTips().slice(-8).reverse();
   if (!recent.length) h += '<p class="small">' + esc(t.none) + '</p>';
