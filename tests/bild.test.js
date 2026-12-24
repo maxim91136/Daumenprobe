@@ -115,3 +115,9 @@ test('Zeitstrahl: lange Namen stehen ganz da, nichts wird mit Pünktchen gekürz
   assert.doesNotMatch(css, /\.z-text[^{]*\{[^}]*(ellipsis|nowrap)/);
   assert.match(regel, /max-width: 100%/);
 });
+
+test('Unterer Rand: jede Straffungsstufe hält den Bereich des Home-Balkens frei', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'style.css'), 'utf8');
+  for (const s of ['tight', 'tightest']) assert.match(css, new RegExp('#app\\.' + s + ' \\{[^}]*padding-bottom: max\\(\\d+px, env\\(safe-area-inset-bottom'));
+  assert.match(css, /\n#app \{[^}]*padding: [^;]*max\(12px, env\(safe-area-inset-bottom/);
+});
