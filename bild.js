@@ -30,14 +30,12 @@ function balken(a, b, faktor) {
   return '<div class="balken">' + reihe(a, faktor ? pos(b[1] * faktor, 0, max) : 0) + reihe(b) + (faktor ? '<small class="b-hin">' + esc(fill(T().bild_faktor, { n: faktor, y: b[0] })) + '</small>' : '') + '</div>';
 }
 
-/* Zwei Werte auf einer gemeinsamen Linie (Temperaturen, Sonnenhöhe, Jahre): einer oben, einer unten beschriftet */
+/* Zwei Werte auf einer gemeinsamen Linie (Temperaturen, Sonnenhöhe, Jahre): einer oben, einer unten beschriftet. Die Schrift sitzt am Punkt, lange Namen brechen um. */
 function linie(a, b, rand) {
   const spanne = Math.max(Math.abs(a[1] - b[1]), rand), lo = Math.min(a[1], b[1]) - spanne * 0.3, hi = Math.max(a[1], b[1]) + spanne * 0.3;
-  const punkt = function (r, wo) {
-    const p = pos(r[1], lo, hi);
-    return '<span class="z-text ' + wo + (p > 50 ? ' rechts' : '') + '" style="' + (p > 50 ? 'right:' + Math.max(0, 100 - p - 3) : 'left:' + Math.max(0, p - 3)) + '%;max-width:' + (p > 50 ? Math.min(100, p + 3) : Math.min(100, 103 - p)) + '%"><span>' + esc(r[0]) + '</span><b>' + esc(r[2]) + '</b></span><i class="z-punkt" style="left:' + p + '%"></i>';
-  };
-  return '<div class="zeit"><i class="z-bahn"></i>' + punkt(a, 'oben') + punkt(b, 'unten') + '</div>';
+  const text = function (r) { const p = pos(r[1], lo, hi); return '<span class="z-text" style="left:' + p + '%;transform:translateX(-' + p + '%)">' + esc(r[0]) + ' <b>' + esc(r[2]) + '</b></span>'; };
+  const punkt = function (r) { return '<i class="z-punkt" style="left:' + pos(r[1], lo, hi) + '%"></i>'; };
+  return '<div class="zeit">' + text(a) + '<div class="z-bahn">' + punkt(a) + punkt(b) + '</div>' + text(b) + '</div>';
 }
 
 function windrose(grad, richtung) {

@@ -66,7 +66,7 @@
     measuring: 'Wird gemessen …',
     hit: 'Treffer!', miss: 'Daneben.',
     truth_yes: 'Die Behauptung stimmte.', truth_no: 'Die Behauptung stimmte nicht.',
-    you_tipped: 'Dein Tipp: {tip}, {conf} % sicher.',
+    you_tipped: 'Dein Tipp: {tip}, {conf} % sicher.',
     pts: '{n} Punkte',
     rule: 'Messregel',
     measured: 'Gemessen',

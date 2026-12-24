@@ -108,3 +108,10 @@ test('Zahl und Einheit stehen immer in einer Zeile', () => {
   assert.match(text, /6,2\u00a0°C/);
   assert.doesNotMatch(text, /\d °C/);
 });
+
+test('Zeitstrahl: lange Namen stehen ganz da, nichts wird mit Pünktchen gekürzt', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'style.css'), 'utf8');
+  const regel = css.match(/\.z-text \{[^}]*\}/)[0];
+  assert.doesNotMatch(css, /\.z-text[^{]*\{[^}]*(ellipsis|nowrap)/);
+  assert.match(regel, /max-width: 100%/);
+});

@@ -1507,13 +1507,9 @@ body .btn:not(.ghost), body[data-theme] .btn:not(.ghost), .btn.go, .hcard .btn {
 @keyframes wachsen { from { transform: scaleX(0); } }
 .b-bahn u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--violet); box-shadow: 0 0 0 2px var(--ring); }
 .b-hin { grid-column: 1 / -1; color: var(--fg2); }
-.zeit { position: relative; height: 60px; }
-.z-bahn { position: absolute; left: 0; right: 0; top: 28px; height: 4px; border-radius: 2px; background: var(--bahn); }
-.z-punkt { position: absolute; top: 22px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--ring); }
-.z-text { position: absolute; display: flex; gap: 5px; white-space: nowrap; }
-.z-text span { overflow: hidden; text-overflow: ellipsis; }
-.z-text.oben { top: 0; }
-.z-text.unten { bottom: 0; }
+.z-bahn { position: relative; height: 4px; margin: 12px 0; border-radius: 2px; background: var(--bahn); }
+.z-punkt { position: absolute; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--ring); }
+.z-text { position: relative; display: block; width: fit-content; max-width: 100%; text-wrap: balance; overflow-wrap: anywhere; }
 .rose, .mondbild { display: block; width: 128px; margin: 8px auto 0; }
 .mondbild { width: 89px; margin-top: 13px; }
 .r-kreis { fill: none; stroke: var(--bahn); stroke-width: 2; }
@@ -1562,8 +1558,7 @@ html[data-mode="light"] { --bahn: rgba(40, 30, 90, .14); --ring: #fff; }
 #app.tighter .regel summary { padding: 6px 0; }
 #app.tighter .rose { width: 102px; margin-top: 4px; }
 #app.tighter .mondbild { width: 68px; margin-top: 6px; }
-#app.tightest .zeit { height: 54px; }
-#app.tightest .z-bahn { top: 25px; } #app.tightest .z-punkt { top: 19px; }
+#app.tightest .z-bahn { margin: 10px 0; }
 .howto.more { margin-top: 16px; }
 /* Schmale Handys und große Schrift: Die Auswahl rutscht unter die Beschriftung, statt abgeschnitten zu werden */
 .srow:has(.seg) { flex-wrap: wrap; }
