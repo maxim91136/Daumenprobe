@@ -30,7 +30,7 @@ body { color: var(--fg); min-height: 100vh; min-height: 100dvh; -webkit-tap-high
   max-width: 560px;
   margin: 0 auto;
   min-height: calc(100dvh - 64px);
-  padding: max(18px, calc(env(safe-area-inset-top) + 16px)) 18px 12px;
+  padding: max(18px, calc(env(safe-area-inset-top) + 16px)) 18px max(12px, env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
 }
@@ -1444,8 +1444,8 @@ input, textarea, select { font-size: 16px; }
 .pk-meter i.on { background: var(--acc); }
 
 /* Notfall-Stufe: viel Inhalt (Abzeichen, Serie, lange Messregel) auf kleinem Bildschirm; Rand und Schrift schrumpfen, Texte werden nie abgeschnitten */
-#app.tight { padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px)); padding-bottom: 8px; }
-#app.tightest { padding-top: max(6px, calc(env(safe-area-inset-top, 0px) + 2px)); padding-bottom: 6px; }
+#app.tight { padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px)); padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+#app.tightest { padding-top: max(6px, calc(env(safe-area-inset-top, 0px) + 2px)); padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)); }
 #app.tightest .big-word { font-size: 1.9rem !important; margin: 0 0 2px; }
 #app.tightest .points { font-size: 2.2rem; }
 #app.tightest .pct { font-size: 3rem; margin-top: 2px; }
