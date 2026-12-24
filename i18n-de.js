@@ -24,7 +24,7 @@
     ],
     rules_goal: 'Es gewinnt, wer die meisten Punkte hat. Treffer bringen Punkte, Fehltipps kosten Punkte. Je sicherer du bist, desto mehr in beide Richtungen.',
     rules_cols: ['Sicherheit', 'Treffer', 'Fehltipp'],
-    rules_foot: 'Schwer zählt volle Punkte, Mittel drei Viertel, Leicht die Hälfte.\nZehn Behauptungen pro Tag. Nur Spielpunkte, nie Geld.',
+    rules_foot: 'Schwer zählt volle Punkte, Mittel drei Viertel, Leicht die Hälfte.\nZehn Behauptungen pro Tag, Duelle ohne Grenze. Nur Spielpunkte, nie Geld.',
     conf_hint_l: 'Schwer: Die Grenzen liegen nah am Üblichen. Meist sind 50 bis 70 % klug. Bei 100 % kostet ein Irrtum 30 Punkte.',
     conf_hint: '50 % = geraten, 100 % = ganz sicher. Je sicherer, desto mehr Punkte, aber auch desto mehr Abzug.',
     go: 'Neue Behauptung',
@@ -88,6 +88,8 @@
     faq: [
       ['Worum geht es?', 'Du bekommst eine Behauptung über die Wirklichkeit, tippst „stimmt“ oder „stimmt nicht“ und sagst, wie sicher du bist. Danach wird live aus offenen Daten nachgemessen.'],
       ['Wie kommen die Punkte zustande?', 'Je sicherer du bist, desto mehr bringt ein Treffer, aber desto mehr kostet ein Irrtum.\n\nAuf Schwer gibt ein Treffer +5 (geraten) bis +10 (ganz sicher). Ein Irrtum kostet −5 bis −30.\n\nDie ganze Tabelle steht unter „So geht’s“.'],
+      ['Womit sammle ich Punkte?', 'Zehn Behauptungen am Tag: Punkte nach Stufe und Sicherheit. Die erste Niete des Tages ist gratis.\nTagesfrage: eine am Tag, für alle dieselbe, normale Punkte.\nDuelle: so viele du willst, je 5 Behauptungen, normale Punkte.\nAlmanach: 3 Fragen am Tag, je 4 Sonderpunkte, alle drei richtig bringt 4 extra. Kein Minus.\nAufstiegsprüfung: 3 Behauptungen auf Schwer, volle Punkte.\nFreies Spiel: bis zu 100 Fragen am Tag, ohne Punkte.\n\nAlles zusammen ist die große Zahl auf der Startseite.'],
+      ['Gibt es eine Rangliste?', 'Nur in der App für iPhone und iPad, ab Version 1.1.0, über Game Center von Apple. Im Browser gibt es keine.'],
       ['Warum kostet „ganz sicher“ so viel?', 'Wer immer „ganz sicher“ sagt, soll auf Dauer verlieren. Wer ehrlich einschätzt, steht am besten da. Darum geht es im Spiel.'],
       ['Ich habe mich verklickt.', 'Einmal pro Frage kannst du vor dem Messen mit „Antwort ändern“ zurück und neu antworten.'],
       ['Was heißen Leicht, Mittel und Schwer?', 'Leicht: Wörter statt Prozent, halbe Punkte, kein Minus.\nMittel: Wörter statt Prozent, drei Viertel der Punkte, Minus höchstens −18.\nSchwer: Prozent, volle Punkte, Minus bis −30.\n\nJe höher die Stufe, desto knapper liegen die Grenzen. Einige Themen kommen erst ab Mittel.'],
@@ -213,7 +215,7 @@
       'Der Orden hat dir nichts mehr beizubringen. Außer Demut.'
     ],
     timer_label: 'Zeit für diese Behauptung: 20 Sekunden', timer_sr: 'Noch {n} Sekunden', in_secs: 'in {s} s', gut_secs: 'Bauchgefühl: {s} s', timeout_word: 'Zeit abgelaufen', timeout_said: 'Ohne Tipp: 0 Punkte, zählt als daneben.', timeout_conf: 'Zeit abgelaufen: dein Tipp zählt mit der Sicherheit, die gerade eingestellt war.',
-    duel_sub: 'Gleiche 5 Behauptungen, ein Link, kein Konto. 20 Sekunden je Behauptung, Bauchgefühl zählt.', duel_level: 'Stufe {l}, vom Einladenden gewählt. Gilt für beide.', duel_pick: 'Welche Stufe?', duel_later: 'Später', duel_pick_sub: 'Die Stufe gilt für euch beide. Spielt, so oft ihr wollt: Jeder Treffer bringt Punkte.', duel_pick_hit: { s: 'Treffer: halbe Punkte', m: 'Treffer: drei Viertel der Punkte', l: 'Treffer: volle Punkte' }, duel_pick_miss: { s: 'Daneben: keine Strafe', m: 'Daneben: 60\u00a0% der Strafe', l: 'Daneben: volle Strafe' },
+    duel_sub: 'Gleiche 5 Behauptungen, ein Link, kein Konto. 20 Sekunden je Behauptung, Bauchgefühl zählt.', duel_level: 'Stufe {l}, vom Einladenden gewählt. Gilt für beide.', duel_pick: 'Welche Stufe?', duel_later: 'Später', duel_pick_sub: 'Gilt für euch beide. Spielt, so oft ihr wollt: Jeder Treffer bringt Punkte.', duel_pick_hit: { s: 'Treffer: halbe Punkte', m: 'Treffer: drei Viertel der Punkte', l: 'Treffer: volle Punkte' }, duel_pick_miss: { s: 'Daneben: keine Strafe', m: 'Daneben: 60\u00a0% der Strafe', l: 'Daneben: volle Strafe' },
     duel_paste: 'Duell-Link einfügen', duel_paste_ph: 'Link hier einfügen', duel_paste_go: 'Los', duel_paste_bad: 'In dem Text steckt kein Duell-Link. Füge den ganzen Link ein.',
     duel_copy_link: 'Link kopieren', duel_link_copied: 'Link kopiert. Öffne die App und tippe in den Einstellungen auf „Duell-Link einfügen“.', duel_cont: 'Duell fortsetzen ({i}/5)',
     duel_invite: 'Duell-Einladung', duel_accept: 'Annehmen', duel_next: 'Weiter ({i}/5)', duel_eval: 'Auswerten',

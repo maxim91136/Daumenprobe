@@ -24,7 +24,7 @@
     ],
     rules_goal: 'The one with the most points wins. Hits earn points, misses cost points. The surer you say you are, the bigger both get.',
     rules_cols: ['Confidence', 'Hit', 'Miss'],
-    rules_foot: 'Hard counts full points, Medium three quarters, Easy half.\nTen claims per day. Play points only, never money.',
+    rules_foot: 'Hard counts full points, Medium three quarters, Easy half.\nTen claims per day, duels without a limit. Play points only, never money.',
     conf_hint_l: 'Hard: thresholds sit close to what is normal. 50 to 70% is usually smart. At 100% a miss costs 30 points.',
     conf_hint: '50% = a guess, 100% = totally sure. The surer you are, the more you win, but also the more you lose.',
     go: 'New claim',
@@ -88,6 +88,8 @@
     faq: [
       ['What is this about?', 'You get a claim about the real world, guess “true” or “not true” and say how sure you are. Then it is measured live from open data.'],
       ['How do points work?', 'The surer you are, the more a hit earns, but the more a mistake costs.\n\nOn Hard a hit earns +5 (a guess) to +10 (totally sure). A mistake costs −5 to −30.\n\nThe full table is under “How it works”.'],
+      ['How do I earn points?', 'Ten claims a day: points by level and confidence. The first miss of the day is free.\nDaily claim: one a day, the same for everyone, normal points.\nDuels: as many as you like, 5 claims each, normal points.\nAlmanac: 3 questions a day, 4 bonus points each, all three right earns 4 extra. No minus.\nRank exam: 3 claims on Hard, full points.\nFree play: up to 100 claims a day, no points.\n\nTogether they make the big number on the home screen.'],
+      ['Is there a leaderboard?', 'Only in the app for iPhone and iPad, from version 1.1.0, on Apple’s Game Center. There is none in the browser.'],
       ['Why does “totally sure” cost so much?', 'If you always say “totally sure” you should lose in the long run. Honest guessing wins. That is the game.'],
       ['I tapped the wrong thing.', 'Once per claim you can go back with “Change answer” before measuring and answer again.'],
       ['What do Easy, Medium and Hard mean?', 'Easy: words instead of percent, half points, no minus.\nMedium: words instead of percent, three quarters of the points, minus at most −18.\nHard: percent, full points, minus down to −30.\n\nThe higher the level, the closer the thresholds. Some topics only appear from Medium.'],
@@ -213,7 +215,7 @@
       'The Order has nothing left to teach you. Except humility.'
     ],
     timer_label: 'Time for this claim: 20 seconds', timer_sr: '{n} seconds left', in_secs: 'in {s} s', gut_secs: 'Gut feeling: {s} s', timeout_word: 'Time is up', timeout_said: 'No guess: 0 points, counts as a miss.', timeout_conf: 'Time is up: your guess counts with the confidence that was set.',
-    duel_sub: 'Same 5 claims, one link, no account. 20 seconds per claim, gut feeling counts.', duel_level: 'Level {l}, chosen by whoever invites you. Applies to both.', duel_pick: 'Which level?', duel_later: 'Later', duel_pick_sub: 'The level applies to both of you. Play as often as you like. Every hit earns points.', duel_pick_hit: { s: 'Hit: half the points', m: 'Hit: three quarters of the points', l: 'Hit: full points' }, duel_pick_miss: { s: 'Miss: no penalty', m: 'Miss: 60\u00a0% of the penalty', l: 'Miss: full penalty' },
+    duel_sub: 'Same 5 claims, one link, no account. 20 seconds per claim, gut feeling counts.', duel_level: 'Level {l}, chosen by whoever invites you. Applies to both.', duel_pick: 'Which level?', duel_later: 'Later', duel_pick_sub: 'It applies to both of you. Play as often as you like. Every hit earns points.', duel_pick_hit: { s: 'Hit: half the points', m: 'Hit: three quarters of the points', l: 'Hit: full points' }, duel_pick_miss: { s: 'Miss: no penalty', m: 'Miss: 60\u00a0% of the penalty', l: 'Miss: full penalty' },
     duel_paste: 'Paste duel link', duel_paste_ph: 'Paste the link here', duel_paste_go: 'Go', duel_paste_bad: 'That text has no duel link in it. Paste the whole link.',
     duel_copy_link: 'Copy link', duel_link_copied: 'Link copied. Open the app and tap “Paste duel link” in Settings.', duel_cont: 'Continue duel ({i}/5)',
     duel_invite: 'Duel invitation', duel_accept: 'Accept', duel_next: 'Next ({i}/5)', duel_eval: 'See result',

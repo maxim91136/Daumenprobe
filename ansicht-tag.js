@@ -324,7 +324,7 @@ function viewDuelPick() {
   let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.home) + '</button></header>' +
     '<main class="stage duelpick"><p class="small-claim">' + esc(t.duel_title) + '</p>' +
     '<h1 class="big-word" style="font-size:clamp(2.2rem,11vw,3.6rem)">' + esc(t.duel_pick) + '</h1>' +
-    '<p class="said">' + esc(t.duel_pick_sub) + '</p>';
+    '<p class="said voll">' + esc(t.duel_pick_sub) + '</p>';
   h += '<div class="picks">';
   ['s', 'm', 'l'].forEach(function (k, i) {
     h += '<button class="pickcard lv-' + k + '" data-act="duel-go" data-v="' + k + '"><span class="pk-main"><b>' + esc(t.lvl[k]) + '</b>' +
