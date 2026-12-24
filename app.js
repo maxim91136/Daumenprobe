@@ -1,4 +1,4 @@
-/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, duelToday, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteOpen, isLater, lvl, newClaim, openClaim, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, sharePicture, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
+/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, duelAnswer, duelToday, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteOpen, isLater, lvl, newClaim, openClaim, openDuel, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, sharePicture, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
 /* Daumenprobe – Daumenprobe: Sichern und Laden, Bedienung (Klicks, Wischen), Start. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -106,7 +106,8 @@ document.addEventListener('click', function (e) {
   else if (act === 'duel-paste-go') {
     const i = document.getElementById('invpaste'), inv = i ? parseInvite(i.value) : null;
     if (!inv) { toast(T().duel_paste_bad); return; }
-    ui.invite = inv; ui.msg = ''; if (inviteOpen()) ui.view = 'invite'; render();
+    ui.invite = inv; if (duelAnswer()) return;
+    ui.msg = ''; if (inviteOpen()) ui.view = 'invite'; render();
   }
   else if (act === 'duel-copy-link') { copyText(siteUrl() + location.hash, T().duel_link_copied); }
   else if (act === 'duel-new' || act === 'duel-accept' || act === 'duel-go') {
@@ -137,7 +138,7 @@ document.addEventListener('click', function (e) {
     S.examDay = utcKey(); S.examActive = { key: rk.pending + ':' + utcKey(), g: rk.pending }; save(S); startExamClaim();
   }
   else if (act === 'exam-next') { startExamClaim(); }
-  else if (act === 'duel-show') { ui.duelEnd = v; ui.view = 'duelend'; render(); }
+  else if (act === 'duel-show') { if (S.duels[v] && S.duels[v].done) openDuel(v); }
   else if (act === 'start') {
     if (firstRun()) { ui.practice = true; openClaim({ tpl: 'practice' }); render(); return; }
     if (S.free) {
@@ -260,8 +261,8 @@ document.addEventListener('keydown', function (e) {
 
 document.addEventListener('visibilitychange', function () { if (!document.hidden && timerIv) timerTick(); });
 readInvite();
-window.addEventListener('hashchange', function () { readInvite(); if (location.hash === '#selftest' && ui.view === 'home') ui.view = 'selftest'; if (inviteOpen() && ui.view === 'home') ui.view = 'invite'; if (ui.view === 'home' || ui.view === 'selftest' || ui.view === 'invite') render(); });
-if (inviteOpen()) { ui.view = 'invite'; } else if (S.current && validClaim(S.current.claim) && DP.dayKey(new Date(S.current.ts)) === DP.dayKey()) {
+window.addEventListener('hashchange', function () { readInvite(); if (duelAnswer()) return; if (location.hash === '#selftest' && ui.view === 'home') ui.view = 'selftest'; if (inviteOpen() && ui.view === 'home') ui.view = 'invite'; if (ui.view === 'home' || ui.view === 'selftest' || ui.view === 'invite') render(); });
+if (duelAnswer()) { /* Antwort auf ein eigenes Duell: Vergleich ist offen */ } else if (inviteOpen()) { ui.view = 'invite'; } else if (S.current && validClaim(S.current.claim) && DP.dayKey(new Date(S.current.ts)) === DP.dayKey()) {
   openClaim(S.current.claim, { daily: S.current.daily });
 } else if (S.current) { S.current = null; save(S); }
 

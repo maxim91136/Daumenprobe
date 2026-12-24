@@ -157,6 +157,57 @@ test('Duell: Stufe wählen, fünf Behauptungen, Ergebnis, Link; der Freund nimmt
   assert.ok(b.hat('duel-new'), 'Revanche auf einer anderen Stufe');
 });
 
+test('Duell: der Freund schickt sein Ergebnis zurück, der Link zeigt dem Herausforderer den Vergleich', async () => {
+  const mein = { day: heuteUtc(), done: true, level: 's', row: 'hhmmh', pts: 6, secs: 40 };
+  const b = spiel({ stand: stand(6, { duels: { abcd1: Object.assign({}, mein, { row: 'hhhmh', pts: 9, secs: 33, opp: { row: 'hhmmh', pts: 6, secs: 40 } }) } }) });
+  b.klick('[data-act="tab"][data-v="stats"]');
+  b.klick('duel-show');
+  assert.match(b.text, /Gewonnen!/);
+  assert.match(b.text, /erst, wenn du es zurückschickst/);
+  b.klick('share-duel'); await b.ruhe();
+  assert.match(b.geteilt[0], /Meine Antwort/);
+  const hash = /#\S+/.exec(b.geteilt[0])[0];
+  assert.match(hash, /^#d=abcd1&o=hhhmh&p=9&t=33&l=s&r=1$/);
+
+  const a = spiel({ stand: stand(6, { duels: { abcd1: mein } }), hash: hash });
+  assert.equal(a.ui.view, 'duelend');
+  assert.match(a.text, /Verloren\./);
+  assert.deepEqual(JSON.parse(JSON.stringify(a.S.duels.abcd1.opp)), { row: 'hhhmh', pts: 9, secs: 33 });
+  assert.equal(a.S.duels.abcd1.neu, undefined, 'gesehen');
+  a.klick('home'); a.klick('[data-act="tab"][data-v="stats"]');
+  assert.match(a.text, /Du \+6 · Freund \+9/);
+  a.klick('duel-show'); a.klick('share-duel'); await a.ruhe();
+  assert.doesNotMatch(a.geteilt[0], /&r=1/, 'der Herausforderer verschickt weiter eine Einladung');
+});
+
+test('Duell-Antwort: eigener Link, alte Antwort ohne Kennung, mitten in einer Frage, fremdes Gerät, unsinnige Werte', () => {
+  const mein = () => ({ duels: { abcd1: { day: heuteUtc(), done: true, level: 's', row: 'hhmmh', pts: 6, secs: 40 } } });
+  const eigen = spiel({ stand: stand(6, mein()), hash: '#d=abcd1&o=hhmmh&p=6&t=40&l=s' });
+  assert.equal(eigen.ui.view, 'duelend');
+  assert.equal(eigen.S.duels.abcd1.opp, undefined);
+  const alt = spiel({ stand: stand(6, mein()), hash: '#d=abcd1&o=mmmmh&p=1&t=50&l=s' });
+  assert.equal(alt.S.duels.abcd1.opp.pts, 1);
+  const gleich = spiel({ stand: stand(6, mein()), hash: '#d=abcd1&o=hhmmh&p=6&t=40&l=s&r=1' });
+  assert.match(gleich.text, /Unentschieden/);
+  const quatsch = spiel({ stand: stand(6, mein()), hash: '#d=abcd1&o=hhhhh&p=9999&l=s&r=1' });
+  assert.equal(quatsch.S.duels.abcd1.opp, undefined);
+
+  const mitten = spiel({ stand: stand(6, mein()) });
+  mitten.klick('start');
+  mitten.lauf("ui.invite = parseInvite('#d=abcd1&o=hhhmh&p=9&t=33&l=s&r=1'); duelAnswer()");
+  assert.equal(mitten.ui.view, 'tip', 'die laufende Frage bleibt stehen');
+  mitten.klick('home');
+  assert.match(mitten.text, /Antwort auf dein Duell ist da/);
+  mitten.klick('duel-show');
+  assert.match(mitten.text, /Verloren\./);
+  mitten.klick('home');
+  assert.doesNotMatch(mitten.text, /Antwort auf dein Duell ist da/);
+
+  const fremd = spiel({ stand: stand(6), hash: '#d=abcd1&o=hhhmh&p=9&l=s&r=1' });
+  assert.match(fremd.text, /auf diesem Gerät nicht gespielt/);
+  assert.ok(fremd.hat('duel-accept'));
+});
+
 test('Duell mit toter Quelle lässt sich abbrechen, eine zweite Einladung bleibt sichtbar', async () => {
   const g = spiel({ stand: stand(6, { duels: { aaaa1: { day: heuteUtc(), level: 'l' } }, duelActive: { seed: 'aaaa1' } }), hash: '#d=bbbb2&o=hhmmh&p=12&l=m', ausfall: true });
   assert.equal(g.ui.view, 'invite');
@@ -173,12 +224,12 @@ test('Duell mit toter Quelle lässt sich abbrechen, eine zweite Einladung bleibt
   assert.ok(g.hat('duel-accept'));
 });
 
-test('Einladung einfügen: erkennt Links, sagt bei Unsinn Bescheid', () => {
+test('Duell-Link einfügen: erkennt Links, sagt bei Unsinn Bescheid', () => {
   const g = spiel({ stand: stand(6) });
   g.klick('[data-act="tab"][data-v="settings"]');
   g.document.getElementById('invpaste').value = 'Hallo';
   g.klick('duel-paste-go');
-  assert.match(g.document.getElementById('toast').textContent, /keine Duell-Einladung/);
+  assert.match(g.document.getElementById('toast').textContent, /kein Duell-Link/);
   g.document.getElementById('invpaste').value = 'Komm: https://daumenprobe.com/#d=abcd1&o=hhmmh&p=12&l=s';
   g.klick('duel-paste-go');
   assert.equal(g.ui.view, 'invite');

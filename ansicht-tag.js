@@ -1,4 +1,4 @@
-/* global almS, almTile, canPicture, claimsFromSeed, claimText, confWord, dailyLimit, dailyTile, DP, duelTile, esc, examRecs, fill, firstRun, freeLeft, header, ico, lvl, measuredText, mlabel, openClaim, rankFor, render, reportLink, resolvedTips, rowDots, S, save, shareText, signed, siteUrl, steps, streakDays, T, tabbar, THUMB, timerHtml, todayCount, todaySlots, topbar, ui, utcKey */
+/* global almS, almTile, canPicture, claimsFromSeed, cleanSide, claimText, confWord, dailyLimit, dailyTile, DP, duelTile, esc, examRecs, fill, firstRun, freeLeft, header, ico, lvl, measuredText, mlabel, openClaim, rankFor, render, reportLink, resolvedTips, rowDots, S, save, shareText, signed, siteUrl, steps, streakDays, T, tabbar, THUMB, timerHtml, toast, todayCount, todaySlots, topbar, ui, utcKey */
 /* Daumenprobe – Ansichten: Tagesbilanz und Duell. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -108,6 +108,8 @@ function viewHome() {
   h += '</section>';
   if (ready) h += '<button class="hpill" data-act="tab" data-v="stats">' + esc(fill(t.ready_n, { n: ready })) + '</button>';
   if (inviteOpen()) h += '<button class="hpill" data-act="invite">' + esc(t.duel_invite) + '</button>';
+  const neu = Object.keys(S.duels).filter(function (k) { return S.duels[k].neu; })[0];
+  if (neu) h += '<button class="hpill" data-act="duel-show" data-v="' + esc(neu) + '">' + esc(t.duel_got) + '</button>';
   h += '<div class="tiles">' + dailyTile() + duelTile() + almTile() + '</div>';
   h += storeNeu();
   h += '</main><i class="sp-bot"></i>';
@@ -200,12 +202,29 @@ function duelRecs(seed) { return S.tips.filter(function (t) { return t.duel === 
 function duelToday(level) { return Object.keys(S.duels || {}).some(function (k) { return S.duels[k].day === utcKey() && (!level || (S.duels[k].level || 'l') === level); }); }
 function duelFree() { return ['s', 'm', 'l'].some(function (l) { return !duelToday(l); }); }
 function rowEmoji(row) { return row.split('').map(function (c) { return c === 'h' ? '🟩' : '🟥'; }).join(''); }
-/* Einladung aus einem Link oder Linkteil lesen (…#d=seed&o=hhmhm&p=12); null, wenn keine drin steckt */
+/* Einladung aus einem Link oder Linkteil lesen (…#d=seed&o=hhmhm&p=12, Antworten enden auf &r=1); null, wenn keine drin steckt */
 function parseInvite(str) {
   const m = /[#&]d=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?(?:&t=(\d{1,3}))?(?:&l=([sml]))?/i.exec(String(str || ''));
-  return m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]), secs: m[4] === undefined ? null : Number(m[4]), lv: m[5] ? m[5].toLowerCase() : 'l' } : null;
+  return m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]), secs: m[4] === undefined ? null : Number(m[4]), lv: m[5] ? m[5].toLowerCase() : 'l', re: /&r=1\b/.test(str) } : null;
 }
 function readInvite() { ui.invite = parseInvite(location.hash); }
+/* Link zu einem Duell, das hier schon gespielt ist: Ergebnis des Freundes übernehmen und den Vergleich zeigen. Mitten in einer Frage nur merken, die Startseite zeigt es dann an. */
+function duelAnswer() {
+  const iv = ui.invite, d = iv && S.duels[iv.seed];
+  if (!d || !d.done) return false;
+  const opp = cleanSide(iv), own = !iv.re && d.row === iv.row && d.pts === iv.pts;
+  if (opp && !own && (!d.opp || d.got)) { d.opp = opp; d.got = true; d.neu = true; save(S); }
+  ui.invite = null; ui.msg = '';
+  try { history.replaceState(null, '', location.pathname); } catch (e) { /* egal */ }
+  if (ui.view === 'tip' || ui.view === 'conf' || ui.busy) { if (d.neu) toast(T().duel_got); } else openDuel(iv.seed);
+  return true;
+}
+function openDuel(seed) {
+  if (S.duels[seed].neu) { delete S.duels[seed].neu; save(S); }
+  ui.duelEnd = seed; ui.view = 'duelend'; render();
+}
+/* Wer eingeladen wurde, schickt sein Ergebnis zurück; wer eingeladen hat, bekommt es */
+function duelGuest(d) { return !!d.opp && !d.got; }
 /* Läuft die Seite als App auf dem Home-Bildschirm (eigener Speicher) oder im Browser? */
 function inAppMode() {
   if (navigator.standalone === true) return true;
@@ -230,12 +249,12 @@ function finishDuel(seed) {
 }
 function duelLink(seed) {
   const d = S.duels[seed];
-  return siteUrl() + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts + (d.secs ? '&t=' + d.secs : '') + '&l=' + (d.level || 'l');
+  return siteUrl() + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts + (d.secs ? '&t=' + d.secs : '') + '&l=' + (d.level || 'l') + (duelGuest(d) ? '&r=1' : '');
 }
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];
   if (!d || !d.done) return;
-  shareText(fill(t.duel_share_text, { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n\n' + duelLink(seed));
+  shareText(fill(duelGuest(d) ? t.duel_reply_text : t.duel_share_text, { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n\n' + duelLink(seed));
 }
 /* Offene Einladung aus einem Duell-Link: führt direkt hierher, nie erst in die Tagesfrage */
 function inviteOpen() { return !!(ui.invite && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)); }
@@ -244,14 +263,14 @@ function viewInvite() {
   if (!iv) return viewHome();
   const lv = iv.lv || 'l';
   let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.home) + '</button></header>' +
-    '<main class="stage duelpick"><p class="small-claim">' + esc(t.duel_invite) + '</p>' +
+    '<main class="stage duelpick">' + (iv.re ? '' : '<p class="small-claim">' + esc(t.duel_invite) + '</p>') +
     '<h1 class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(t.duel_title) + '</h1>';
   if (iv.row) h += '<div class="vs"><div><small>' + esc(t.duel_them) + '</small><b>' + rowDots(iv.row) + '</b><span>' + signed(iv.pts || 0) + '</span>' + (iv.secs ? '<small>' + esc(fill(t.in_secs, { s: iv.secs })) + '</small>' : '') + '</div></div>';
-  h += '<p class="said">' + esc(fill(t.duel_level, { l: t.lvl[lv] })) + '<br>' + esc(t.duel_sub) + '</p>';
+  h += '<p class="said">' + (iv.re ? esc(t.duel_elsewhere) : esc(fill(t.duel_level, { l: t.lvl[lv] })) + '<br>' + esc(t.duel_sub)) + '</p>';
   const a = S.duelActive && S.duelActive.seed !== iv.seed ? S.duelActive : null; /* erst das laufende Duell zu Ende spielen */
   if (a || ui.msg) h += '<p class="hint invite-wait">' + esc(a ? t.duel_first : ui.msg) + '</p>';
   return h + '<div class="spacer"></div>' + (a ? '<button class="btn go" data-act="duel-continue">' + esc(fill(t.duel_cont, { i: duelRecs(a.seed).length })) + '</button>' : '<button class="btn go" data-act="duel-accept">' + esc(t.duel_accept) + '</button>') + '<button class="btn ghost" data-act="home">' + esc(t.duel_later) + '</button>' +
-    /* Home-Bildschirm-App mit eigenem Speicher: Link kopieren und dort unter „Einladung einfügen“ einsetzen */
+    /* Home-Bildschirm-App mit eigenem Speicher: Link kopieren und dort unter „Duell-Link einfügen“ einsetzen */
     (!window.Capacitor && !inAppMode() && navigator.maxTouchPoints > 0 && location.hash ? '<button class="linkbtn" data-act="duel-copy-link">' + esc(t.duel_copy_link) + '</button>' : '') + '</main>';
 }
 function viewDuelPick() {
@@ -278,9 +297,12 @@ function viewDuelEnd() {
     '<h1 class="big-word" style="font-size:clamp(2.2rem,10.5vw,4rem);overflow-wrap:anywhere">' + esc(verdict || t.duel_you) + '</h1>' +
     '<div class="vs"><div><small>' + esc(t.duel_you) + '</small><b>' + rowDots(d.row) + '</b><span>' + signed(d.pts) + '</span>' + (d.secs ? '<small>' + esc(fill(t.in_secs, { s: d.secs })) + '</small>' : '') + '</div>' +
     (d.opp ? '<div><small>' + esc(t.duel_them) + '</small><b>' + rowDots(d.opp.row) + '</b><span>' + signed(d.opp.pts) + '</span>' + (d.opp.secs ? '<small>' + esc(fill(t.in_secs, { s: d.opp.secs })) + '</small>' : '') + '</div>' : '') + '</div>';
-  if (!d.opp) h += '<p class="said">' + esc(t.duel_waiting) + '</p>';
-  h += '<div class="spacer"></div><button class="btn" data-act="share-duel">' + esc(t.share) + '</button>' +
-    (duelFree() ? '<button class="btn ghost" data-act="duel-new">' + esc(d.opp ? t.duel_again : t.duel_more) + '</button>' : '') +
+  const guest = duelGuest(d);
+  if (!d.opp || guest) h += '<p class="said">' + esc(guest ? t.duel_reply_hint : t.duel_waiting) + '</p>';
+  /* Antwort da: jetzt zählt die Revanche, sonst das Verschicken */
+  const mehr = duelFree() ? '<button class="btn' + (d.got ? '' : ' ghost') + '" data-act="duel-new">' + esc(d.opp ? t.duel_again : t.duel_more) + '</button>' : '';
+  const weg = '<button class="btn' + (d.got && mehr ? ' ghost' : '') + '" data-act="share-duel">' + esc(guest ? t.duel_reply : t.duel_send) + '</button>';
+  h += '<div class="spacer"></div>' + (d.got ? mehr + weg : weg + mehr) +
     '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
   return h;
 }

@@ -4,6 +4,9 @@
 (function () {
   'use strict';
   const NEU = [
+    { id: '2026-12-24-duell-antwort', date: '2026-12-24',
+      de: { titel: 'Duell: Ergebnis zurückschicken', satz: 'Nach einem Duell lässt sich das eigene Ergebnis mit einem Tipp zurückschicken, der Link zeigt dem Herausforderer den Vergleich, und unter Fortschritt stehen die letzten Duelle.' },
+      en: { titel: 'Duel: send your result back', satz: 'After a duel you can send your result back with one tap, the link shows the challenger the comparison, and Progress lists the latest duels.' } },
     { id: '2026-12-23-bilder', date: '2026-12-23',
       de: { titel: 'Messungen als Bild', satz: 'Jedes Ergebnis zeigt jetzt, wie nah die Behauptung an der Wirklichkeit lag. Dazu gibt es eine Sicherheitskurve, eine Weltkarte mit Tageslicht und das Tagesergebnis als Bild.' },
       en: { titel: 'Measurements as pictures', satz: 'Every result now shows how close the claim was to reality. There is also a confidence curve, a world map with daylight and your day as a picture.' } },

@@ -48,6 +48,7 @@ function cleanDuel(d) {
   const o = d && d.done === true && SAVE_DAY.test(d.day) ? cleanSide(d) : null;
   if (!o) return null;
   o.day = d.day; o.done = true; o.level = ['s', 'm', 'l'].indexOf(d.level) >= 0 ? d.level : 'l'; o.opp = cleanSide(d.opp);
+  if (o.opp && d.got === true) o.got = true;
   return o;
 }
 /* Was außer den Tipps zum Stand gehört: Prüfungen, fertige Duelle, Almanach. Nichts geht verloren, nichts wird doppelt gezählt. */
