@@ -14,9 +14,9 @@ const clockTxt = function (m) { return String(Math.floor(m / 60)).padStart(2, '0
 
 /* Eine Linie: Grenze als Strich, violett die Seite, auf der die Behauptung stimmt, golden der Messwert */
 function latte(lo, hi, grenze, wert, seite, grenzTxt, wertTxt) {
-  const t = T(), g = pos(grenze, lo, hi), w = pos(wert, lo, hi), rand = Math.min(14, 1 + wertTxt.length * 1.5);
+  const t = T(), g = pos(grenze, lo, hi), w = pos(wert, lo, hi);
   const links = seite > 0 ? t.no : t.yes, rechts = seite > 0 ? t.yes : t.no;
-  return '<div class="latte"><b class="l-wert" style="left:' + Math.max(rand, Math.min(100 - rand, w)) + '%">' + esc(wertTxt) + '</b>' +
+  return '<div class="latte"><b class="l-wert" style="left:' + w + '%;transform:translateX(-' + w + '%)">' + esc(wertTxt) + '</b>' +
     '<div class="l-bahn"><i class="l-ja" style="' + (seite > 0 ? 'left:' + g + '%;right:0' : 'left:0;right:' + (100 - g) + '%') + '"></i><i class="l-grenze" style="left:' + g + '%"></i><i class="l-punkt" style="left:' + w + '%;--von:' + (g - w) + 'cqw"></i></div>' +
     '<div class="l-text"><span>' + (g >= 34 ? esc(links) : '') + '</span><span class="l-g" style="left:' + Math.max(6, Math.min(94, g)) + '%">' + esc(grenzTxt) + '</span><span>' + (g <= 66 ? esc(rechts) : '') + '</span></div></div>';
 }
