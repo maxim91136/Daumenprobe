@@ -120,13 +120,13 @@ document.addEventListener('click', function (e) {
     if (S.free) freeOff();
     if (S.duelActive) { startDuelClaim(); return; }
     if (act === 'duel-accept' && !ui.invite) return;
-    if (act === 'duel-new') { ui.msg = ''; ui.view = 'duelpick'; render(); return; }
+    if (act === 'duel-new') { ui.rev = !!(ui.duelEnd && S.duels[ui.duelEnd] && S.duels[ui.duelEnd].opp); ui.msg = ''; ui.view = 'duelpick'; render(); return; }
     const level = act === 'duel-go' ? (STEPS[v] ? v : 'l') : (ui.invite.lv || 'l');
     const seed = act === 'duel-go' ? Math.random().toString(36).slice(2, 8) : ui.invite.seed;
     if (S.duels[seed] && S.duels[seed].done) { ui.duelEnd = seed; ui.view = 'duelend'; render(); return; }
     if (duelToday(level)) { ui.msg = T().duel_once; render(); return; }
     const opp = act === 'duel-accept' && ui.invite.row && ui.invite.pts !== null ? { row: ui.invite.row, pts: ui.invite.pts, secs: ui.invite.secs } : null;
-    S.duels[seed] = { day: utcKey(), opp: opp, level: level, sent: false }; S.duelActive = { seed: seed };
+    S.duels[seed] = { day: utcKey(), opp: opp, level: level, sent: false }; if (act === 'duel-go' && ui.rev) S.duels[seed].rev = true; S.duelActive = { seed: seed };
     if (act === 'duel-accept') { dropInvite(); clearHash(); }
     save(S); startDuelClaim();
   }
