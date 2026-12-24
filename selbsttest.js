@@ -114,18 +114,23 @@ function viewSelftest() {
 
 /* „Was ist neu“: die letzten Einträge aus neu.js, gleiche Quelle wie feed.xml. Nichts wird nachgeladen. */
 /* Jede Seite muss auf einen Bildschirm passen, ohne Scrollen: zu hoch, dann erst straffen, dann stark straffen */
-const FIT_VIEWS = { tip: 1, conf: 1, result: 1, later: 1, duelend: 1, duelpick: 1, invite: 1 };
+const FIT_VIEWS = { tip: 1, conf: 1, result: 1, later: 1, duelend: 1, duelpick: 1, invite: 1, home: 1 };
 function fitScreen() {
   const root = document.getElementById('app');
   root.classList.remove('tight', 'tighter', 'tightest');
+  root.style.removeProperty('--klein');
   if (!FIT_VIEWS[ui.view]) return;
-  const over = function () { return document.documentElement.scrollHeight > window.innerHeight + 1; };
+  const home = ui.view === 'home';
+  /* Startseite: Höhe des Kastens messen, die Einblend-Bewegung zählt dabei nicht mit */
+  const over = function () { return home ? root.offsetHeight > window.innerHeight : document.documentElement.scrollHeight > window.innerHeight + 1; };
   if (!over()) return;
   root.classList.add('tight');
   if (!over()) return;
   root.classList.add('tighter');
   if (!over()) return;
   root.classList.add('tightest');
+  /* Startseite: reicht das nicht (kleines Gerät, große Schrift, Zusatzknopf), wird der Inhalt so weit verkleinert, bis er passt */
+  for (let k = 97; home && k >= 50 && over(); k -= 3) root.style.setProperty('--klein', String(k / 100));
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (document.getElementById('app')) fitScreen(); });
 if (typeof window.addEventListener === 'function') window.addEventListener('resize', function () { if (typeof fitScreen === 'function' && document.getElementById('app')) fitScreen(); });

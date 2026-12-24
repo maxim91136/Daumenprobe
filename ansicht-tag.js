@@ -107,12 +107,13 @@ function viewHome() {
       '<button class="btn go" data-act="tab" data-v="stats">' + esc(t.day_title) + '</button>';
   }
   h += '</section>';
-  if (ready) h += '<button class="hpill" data-act="tab" data-v="stats">' + esc(fill(t.ready_n, { n: ready })) + '</button>';
-  h += invitePill();
+  /* Höchstens ein Zusatzknopf, der dringendste zuerst: Die Startseite bleibt auf einem Bildschirm. Ist er erledigt, kommt der nächste. */
   const neu = Object.keys(S.duels).filter(function (k) { return S.duels[k].neu; })[0];
+  const offen = duelUnsent();
   if (neu) h += '<button class="hpill" data-act="duel-show" data-v="' + esc(neu) + '">' + esc(t.duel_got) + '</button>';
-  const offen = neu || inviteOpen() ? '' : duelUnsent();
-  if (offen) h += '<button class="hpill" data-act="duel-show" data-v="' + esc(offen) + '">' + esc(duelGuest(S.duels[offen]) ? t.duel_reply : t.duel_send) + '</button>';
+  else if (inviteOpen()) h += invitePill();
+  else if (offen) h += '<button class="hpill" data-act="duel-show" data-v="' + esc(offen) + '">' + esc(duelGuest(S.duels[offen]) ? t.duel_reply : t.duel_send) + '</button>';
+  else if (ready) h += '<button class="hpill" data-act="tab" data-v="stats">' + esc(fill(t.ready_n, { n: ready })) + '</button>';
   h += '<div class="tiles">' + dailyTile() + duelTile() + almTile() + '</div>';
   h += storeNeu();
   h += '</main><i class="sp-bot"></i>';

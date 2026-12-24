@@ -18,7 +18,7 @@ class Element extends Ziel {
     super();
     this.tagName = tag; this.dokument = dokument; this.kinder = []; this.parentNode = null; this.attr = {}; this.eigen = '';
     const stil = {};
-    this.style = Object.assign(stil, { setProperty: (k, v) => { stil[k] = v; } });
+    this.style = Object.assign(stil, { setProperty: (k, v) => { stil[k] = v; }, removeProperty: (k) => { delete stil[k]; } });
     const el = this;
     this.classList = {
       add: (...n) => { el.className = [...new Set(el.className.split(/\s+/).filter(Boolean).concat(n))].join(' '); },
