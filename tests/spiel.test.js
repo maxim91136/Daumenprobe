@@ -562,9 +562,9 @@ test('Startseite: höchstens ein Zusatzknopf, der dringendste zuerst, damit alle
   const duel = (o) => Object.assign({ day: heuteUtc(), done: true, level: 'l', row: 'hhhmh', pts: 9 }, o);
   const duels = { aaaa1: duel({ sent: false }), bbbb1: duel({ sent: true, neu: true, got: { row: 'hhhhh', pts: 20 } }) };
   const g = spiel({ stand: stand(6, { duels }) });
-  assert.equal(g.document.querySelectorAll('main.home .hpill').length, 1);
+  assert.equal(g.document.querySelectorAll('.hpill').length, 1);
   assert.match(g.text, /Antwort auf dein Duell ist da/);
   g.S.duels.bbbb1.neu = false; g.lauf('render()');
-  assert.equal(g.document.querySelectorAll('main.home .hpill').length, 1);
+  assert.equal(g.document.querySelectorAll('.hpill').length, 1);
   assert.match(g.text, /Duell verschicken/);
 });
