@@ -157,6 +157,10 @@ test('Duell: Stufe wählen, fünf Behauptungen, Ergebnis, Link; der Freund nimmt
   b.klick('duel-accept');
   for (let i = 0; i < 5; i++) { assert.equal(JSON.stringify(b.ui.claim), fragen[i]); await b.tippe(false, 0); b.klick('duel-next'); }
   assert.match(b.text, /Gewonnen!|Verloren\.|Unentschieden\./);
+  assert.ok(!b.hat('duel-new'), 'erst zurückschicken');
+  b.klick('share-duel'); await b.ruhe();
+  b.klick('[data-act="tab"][data-v="stats"]'); b.klick('duel-show');
+  assert.match(b.text, /zurückgeschickt/);
   assert.ok(b.hat('duel-new'), 'Revanche auf einer anderen Stufe');
 });
 
@@ -166,7 +170,7 @@ test('Duell: der Freund schickt sein Ergebnis zurück, der Link zeigt dem Heraus
   b.klick('[data-act="tab"][data-v="stats"]');
   b.klick('duel-show');
   assert.match(b.text, /Gewonnen!/);
-  assert.match(b.text, /erst, wenn du es zurückschickst/);
+  assert.match(b.text, /wartet auf dein Ergebnis/);
   b.klick('share-duel'); await b.ruhe();
   assert.match(b.geteilt[0], /Meine Antwort/);
   const hash = /#\S+/.exec(b.geteilt[0])[0];
@@ -225,6 +229,20 @@ test('Duell mit toter Quelle lässt sich abbrechen, eine zweite Einladung bleibt
   assert.equal(g.S.duels.aaaa1, undefined);
   g.klick('invite');
   assert.ok(g.hat('duel-accept'));
+});
+
+test('Nach dem Teilen geht es zur Startseite, beim Abbrechen bleibt das Duell stehen', async () => {
+  const duels = () => ({ duels: { abcd1: { day: heuteUtc(), done: true, level: 's', row: 'hhhmh', pts: 9, secs: 33, sent: false } } });
+  const geraet = (share) => spiel({ stand: stand(6, duels()), navigator: { maxTouchPoints: 5, share } });
+  const weg = geraet(() => Promise.resolve());
+  weg.klick('.hpill'); weg.klick('share-duel'); await weg.ruhe();
+  assert.equal(weg.ui.view, 'home');
+  assert.match(weg.document.getElementById('toast').textContent, /Duell verschickt/);
+  assert.equal(weg.S.duels.abcd1.sent, true);
+  const ab = geraet(() => Promise.reject(new Error('Share canceled')));
+  ab.klick('.hpill'); ab.klick('share-duel'); await ab.ruhe();
+  assert.equal(ab.ui.view, 'duelend');
+  assert.equal(ab.S.duels.abcd1.sent, false);
 });
 
 /* Link antippen, während die App schon offen ist (die App setzt nur den Teil nach dem #) */
@@ -286,7 +304,8 @@ test('Duell gespielt, aber nicht verschickt: die Startseite erinnert beide Seite
   const gast = { day: heuteUtc(), done: true, level: 's', row: 'hhhmh', pts: 9, secs: 33, opp: { row: 'hhmmh', pts: 6 } };
   const b = spiel({ stand: stand(6, { duels: { abcd1: gast } }) });
   assert.match(b.text, /Ergebnis zurückschicken/);
-  b.klick('duel-show'); b.klick('share-duel'); await b.ruhe(); b.klick('home');
+  b.klick('duel-show'); b.klick('share-duel'); await b.ruhe();
+  assert.equal(b.ui.view, 'home');
   assert.doesNotMatch(b.text, /Ergebnis zurückschicken/);
   const a = spiel({ stand: stand(6) });
   a.klick('duel-new'); a.klick('[data-act="duel-go"][data-v="m"]');
@@ -294,7 +313,8 @@ test('Duell gespielt, aber nicht verschickt: die Startseite erinnert beide Seite
   assert.match(a.text, /Dein Ergebnis/);
   a.klick('home');
   assert.match(a.text, /Duell verschicken/);
-  a.klick('duel-show'); a.klick('share-duel'); await a.ruhe(); a.klick('home');
+  a.klick('duel-show'); a.klick('share-duel'); await a.ruhe();
+  assert.equal(a.ui.view, 'home');
   assert.doesNotMatch(a.text, /Duell verschicken/);
 });
 

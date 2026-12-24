@@ -219,11 +219,12 @@
     duel_invite: 'Duell-Einladung', duel_accept: 'Annehmen', duel_next: 'Weiter ({i}/5)', duel_eval: 'Auswerten',
     duel_title: 'Duell', duel_you: 'Du', duel_them: 'Freund', duel_win: 'Gewonnen!', duel_lose: 'Verloren.', duel_again: 'Revanche', duel_more: 'Weiteres Duell', duel_stop: 'Duell abbrechen', duel_first: 'Erst dein laufendes Duell zu Ende spielen, dann dieses annehmen.', duel_pick_done: 'Heute schon gespielt', duel_draw: 'Unentschieden.',
     duel_share_text: 'Daumenprobe-Duell · {l}\n\n{row}\n{p} Punkte{s}\n\nSchaffst du mehr? Gleiche 5 Behauptungen, gleiche Stufe:', duel_waiting: 'Schick den Link. Nach dem Duell tippt dein Freund auf „Ergebnis zurückschicken“. Öffnest du seinen Link, steht hier der Vergleich.',
-    duel_send: 'Duell verschicken', duel_reply: 'Ergebnis zurückschicken', duel_reply_hint: 'Dein Freund sieht dein Ergebnis erst, wenn du es zurückschickst.',
+    duel_send: 'Duell verschicken', duel_reply: 'Ergebnis zurückschicken', duel_reply_hint: 'Dein Freund wartet auf dein Ergebnis. Schick es ihm jetzt zurück.', duel_reply_done: 'Du hast dein Ergebnis zurückgeschickt.', duel_reply_soon: 'Am Ende schickst du dein Ergebnis mit einem Tipp zurück.',
     duel_reply_text: 'Daumenprobe-Duell · {l}: Meine Antwort\n\n{row}\n{p} Punkte{s}\n\nWer hat gewonnen? Der Link zeigt den Vergleich:', duel_got: 'Antwort auf dein Duell ist da',
     duel_elsewhere: 'Diese Antwort gehört zu einem Duell, das auf diesem Gerät nicht gespielt wurde. Den Vergleich siehst du dort, wo du gespielt hast.',
     duel_invite_home: 'Duell-Einladung: wartet auf der Startseite', duel_tomorrow: 'Auf dieser Stufe hast du heute schon ein Duell gespielt. Die Einladung wartet auf der Startseite, morgen geht es.',
     duel_mine: 'Dein Ergebnis', duel_self: 'Selbst mitspielen', duel_link_browser: 'Link kopiert. Füge ihn in dem Browser ein, in dem du gespielt hast.',
+    duel_sent: 'Duell verschickt. Jetzt ist dein Freund dran.', duel_sent_back: 'Ergebnis zurückgeschickt.', duel_copied: 'Duell kopiert. Jetzt einfügen und verschicken.',
     duel_list: 'Duelle', duel_open: 'Antwort steht aus', duel_look: 'Ansehen',
     types: {
       coin: ['', 'Der Münzwerfer', 'Du tippst fast immer auf Nummer sicher bei 50 %. Mut bringt mehr Punkte, wenn du etwas ahnst.'],

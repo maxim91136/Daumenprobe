@@ -6,14 +6,15 @@
 function pctTxt(n) { return n + (S.lang === 'en' ? '%' : ' %'); }
 
 // Text teilen: am Handy das Teilen-Menü, am Computer kopieren (Chrome am Mac kodiert den Text im Teilen-Menü doppelt)
-function shareText(text, msg) {
-  if (navigator.share && navigator.maxTouchPoints > 0) { navigator.share({ text: text }).catch(function () { /* abgebrochen */ }); return; }
-  copyText(text, msg);
+// fertig läuft erst, wenn wirklich geteilt oder kopiert wurde, nicht beim Abbrechen
+function shareText(text, msg, fertig) {
+  if (navigator.share && navigator.maxTouchPoints > 0) { navigator.share({ text: text }).then(fertig, function () { /* abgebrochen */ }); return; }
+  copyText(text, msg, fertig);
 }
 
 // Text kopieren und sichtbar bestätigen; Rückfall für Browser ohne Clipboard-API
-function copyText(text, msg) {
-  const ok = function () { toast(msg || T().share_copied); };
+function copyText(text, msg, fertig) {
+  const ok = function () { toast(msg || T().share_copied); if (fertig) fertig(); };
   const old = function () {
     const ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
