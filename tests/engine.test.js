@@ -154,9 +154,8 @@ test('Duell-Teilentext: Zeit steht hinter den Punkten (DE und EN)', () => {
 test('Duell-Stufe: steckt im Link (&l=), gilt für beide und ersetzt die eigene Einstellung', () => {
   assert.equal(E.parseInvite('#d=abc123&o=hhmhm&p=12&t=41&l=s').lv, 's');
   assert.equal(E.parseInvite('#d=abc123&o=hhmhm&p=12').lv, 'l');
-  const r = vm.runInContext('(function(){ S.level = "s"; S.duels.zz = { day: utcKey(), level: "m" }; ui.duel = { seed: "zz", i: 0 }; const a = lvl(), n = steps().length; ui.duel = null; const b = lvl(); S.duels.zz.done = true; return { a: a, n: n, b: b, free: duelFree(), m: duelToday("m"), s: duelToday("s") }; })()', ctx);
+  const r = vm.runInContext('(function(){ S.level = "s"; S.duels.zz = { day: utcKey(), level: "m" }; ui.duel = { seed: "zz", i: 0 }; const a = lvl(), n = steps().length; ui.duel = null; const b = lvl(); S.duels.zz.done = true; return { a: a, n: n, b: b }; })()', ctx);
   assert.equal(r.a, 'm'); assert.equal(r.n, 6); assert.equal(r.b, 's');
-  assert.equal(r.m, true); assert.equal(r.s, false); assert.equal(r.free, true);
 });
 
 test('Teilen-Texte: Absätze, Leerzeile vor dem Link, keine Platzhalter übrig (DE und EN)', () => {

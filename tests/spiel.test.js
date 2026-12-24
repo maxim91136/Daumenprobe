@@ -149,8 +149,15 @@ test('Duell: Stufe wählen, fünf Behauptungen, Ergebnis, Link; der Freund nimmt
   await a.ruhe();
   const link = /https:\S+/.exec(a.geteilt[0])[0];
   assert.match(link, /#d=[a-z0-9]+&o=[hm]{5}&p=-?\d+&l=m$|#d=[a-z0-9]+&o=[hm]{5}&p=-?\d+&t=\d+&l=m$/);
-  a.klick('duel-new');
-  assert.ok(a.document.querySelector('[data-act="duel-go"][data-v="m"]').getAttribute('disabled') !== null, 'Stufe heute schon gespielt');
+  const punkte = a.S.tips.reduce((n, t) => n + (t.pts || 0), 0);
+  for (let runde = 0; runde < 2; runde++) { /* gleiche Stufe noch zweimal am selben Tag */
+    a.klick('duel-new'); a.klick('[data-act="duel-go"][data-v="m"]');
+    for (let i = 0; i < 5; i++) { await a.tippe(true, 1); a.klick('duel-next'); }
+    assert.equal(a.ui.view, 'duelend');
+  }
+  const duelle = Object.values(a.S.duels);
+  assert.equal(duelle.length, 3);
+  assert.equal(a.S.tips.reduce((n, t) => n + (t.pts || 0), 0), punkte + duelle[1].pts + duelle[2].pts, 'Duellpunkte zählen zum Punktestand');
 
   const b = spiel({ stand: stand(6), hash: link.slice(link.indexOf('#')) });
   assert.equal(b.ui.view, 'invite');
@@ -161,7 +168,7 @@ test('Duell: Stufe wählen, fünf Behauptungen, Ergebnis, Link; der Freund nimmt
   b.klick('share-duel'); await b.ruhe();
   b.klick('[data-act="tab"][data-v="stats"]'); b.klick('duel-show');
   assert.match(b.text, /zurückgeschickt/);
-  assert.ok(b.hat('duel-new'), 'Revanche auf einer anderen Stufe');
+  assert.ok(b.hat('duel-new'), 'Revanche');
 });
 
 test('Duell: der Freund schickt sein Ergebnis zurück, der Link zeigt dem Herausforderer den Vergleich', async () => {
@@ -274,13 +281,10 @@ test('Einladung antippen: öffnet sich aus jeder Ansicht, mitten in einer Frage 
   assert.ok(!alt.hat('invite'), 'nach sieben Tagen weg');
 });
 
-test('Einladung auf einer Stufe, die heute schon gespielt ist: wartet bis morgen', () => {
+test('Einladung auf einer Stufe, die heute schon gespielt ist: geht sofort', () => {
   const g = spiel({ stand: stand(6, { duels: { aaaa1: { day: heuteUtc(), done: true, level: 'm', row: 'hhhhh', pts: 20, secs: 30 } } }), hash: '#d=bbbb2&o=hhmmh&p=12&l=m' });
-  assert.match(g.text, /morgen geht es/);
-  assert.ok(!g.hat('duel-accept'));
-  const morgen = spiel({ stand: JSON.parse(JSON.stringify(g.S)), uhr: 864e5 });
-  morgen.klick('invite');
-  assert.ok(morgen.hat('duel-accept'));
+  g.klick('duel-accept');
+  assert.equal(g.S.duelActive.seed, 'bbbb2');
 });
 
 test('Duell und freies Spiel: der Link beendet das freie Spiel, Duell und Antwort bleiben erhalten', async () => {
@@ -377,7 +381,8 @@ test('Tagesbilanz nach zehn Behauptungen: Zahlen, Rückblick, teilen', async () 
   const s = stand(10); s.tips.forEach((t, i) => { t.ts = Date.now() - 1000 * (20 - i); t.measuredAt = t.ts; });
   const g = spiel({ stand: s });
   assert.ok(!g.hat('start'));
-  g.klick('.btn.go');
+  assert.match(g.document.querySelector('.btn.go').textContent, /Weiter punkten: Duell/);
+  g.klick('[data-act="tab"][data-v="stats"]');
   assert.match(g.text, /Rückblick/);
   g.klick('share-day');
   g.klick('share-status');

@@ -6,7 +6,7 @@
 
 - Eine statische Seite ohne Server und ohne Anmeldung, installierbar als App (PWA).
 - Aufbau einer Runde: Behauptung, Tipp, Sicherheit in Stufen (50 bis 100 Prozent), Messung, Punkte. Wer ehrlich einschätzt, steht auf Dauer am besten da.
-- Zehn Behauptungen pro Tag, dazu Tagesfrage, Duell per Link (das Ergebnis steckt im Link und geht an keinen Server) und Aufstiegsprüfung.
+- Zehn Behauptungen pro Tag, dazu Tagesfrage, beliebig viele Duelle per Link (das Ergebnis steckt im Link und geht an keinen Server) und Aufstiegsprüfung.
 - Die Fragen werden aus Vorlagen frisch gebaut; Themen unter anderem Wetter, Erdbeben, Weltraum, Wikipedia-Aufrufzahlen, Geschichte, Sport, Geografie.
 - Datenquellen laut README: Open-Meteo, USGS, NOAA SWPC, Wikimedia und Wikidata, wheretheiss.at. Ein Teil der Messungen ist noch nicht live bestätigt; das steht im README.
 

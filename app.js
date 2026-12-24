@@ -1,4 +1,4 @@
-/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, clearHash, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, dropInvite, duelAnswer, duelToday, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteLink, inviteOpen, isLater, lvl, newClaim, openClaim, openDuel, openInvite, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, sharePicture, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, takeInvite, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
+/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, clearHash, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, dropInvite, duelAnswer, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteLink, inviteOpen, isLater, lvl, newClaim, openClaim, openDuel, openInvite, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, sharePicture, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, takeInvite, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
 /* Daumenprobe – Daumenprobe: Sichern und Laden, Bedienung (Klicks, Wischen), Start. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -124,7 +124,6 @@ document.addEventListener('click', function (e) {
     const level = act === 'duel-go' ? (STEPS[v] ? v : 'l') : (ui.invite.lv || 'l');
     const seed = act === 'duel-go' ? Math.random().toString(36).slice(2, 8) : ui.invite.seed;
     if (S.duels[seed] && S.duels[seed].done) { ui.duelEnd = seed; ui.view = 'duelend'; render(); return; }
-    if (duelToday(level)) { ui.msg = T().duel_once; render(); return; }
     const opp = act === 'duel-accept' && ui.invite.row && ui.invite.pts !== null ? { row: ui.invite.row, pts: ui.invite.pts, secs: ui.invite.secs } : null;
     S.duels[seed] = { day: utcKey(), opp: opp, level: level, sent: false }; if (act === 'duel-go' && ui.rev) S.duels[seed].rev = true; S.duelActive = { seed: seed };
     if (act === 'duel-accept') { dropInvite(); clearHash(); }

@@ -1,4 +1,4 @@
-/* global activeSkin, ALM_N, almDone, almS, badgeShelf, betTooOld, claimText, dailyLimit, dailyTip, dayCard, DP, duelFree, esc, fill, ico, inAppMode, lessonCard, levelHint, lvl, passShelf, pctTxt, rankFor, rankIndex, resolvedTips, rulesSheet, S, sicherheitskurve, signed, SKINS, streakDays, T, todayCount, typeCard, ui, utcKey, weekPts */
+/* global activeSkin, ALM_N, almDone, almS, badgeShelf, betTooOld, claimText, dailyLimit, dailyTip, dayCard, DP, esc, fill, ico, inAppMode, lessonCard, levelHint, lvl, passShelf, pctTxt, rankFor, rankIndex, resolvedTips, rulesSheet, S, sicherheitskurve, signed, SKINS, streakDays, T, todayCount, typeCard, ui, utcKey, weekPts */
 /* Daumenprobe – Reiter: Leiste unten (Heute, Fortschritt, Einstellungen), die drei Kacheln der Startseite und die Seiten Fortschritt und Einstellungen.
    Klassisches Skript, teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
@@ -51,13 +51,11 @@ function dailyTile() {
 function duelTile() {
   const t = T();
   if (S.duelActive) return tile('duel-continue', '', ico('swords'), t.duel_title, 'new');
-  const last = Object.keys(S.duels || {}).filter(function (k) { return S.duels[k].done && S.duels[k].day === utcKey(); }).pop();
-  if (last && !duelFree()) return tile('duel-show', last, '', t.duel_title, 'done');
   return tile('duel-new', '', ico('swords'), t.duel_title, '');
 }
 /* Die letzten zehn Duelle zum Wiederansehen: beide Ergebnisse, sobald der Freund seins zurückgeschickt hat */
 function duelShelf() {
-  const t = T(), ks = Object.keys(S.duels || {}).filter(function (k) { return S.duels[k].done; }).sort(function (a, b) { return S.duels[a].day < S.duels[b].day ? 1 : -1; }).slice(0, 10);
+  const t = T(), ks = Object.keys(S.duels || {}).filter(function (k) { return S.duels[k].done; }).reverse().sort(function (a, b) { return S.duels[a].day < S.duels[b].day ? 1 : S.duels[a].day > S.duels[b].day ? -1 : 0; }).slice(0, 10);
   if (!ks.length) return '';
   return '<details class="dark"' + (ks.some(function (k) { return S.duels[k].neu; }) ? ' open' : '') + '><summary>' + esc(t.duel_list) + '</summary>' + ks.map(function (k) {
     const d = S.duels[k];
