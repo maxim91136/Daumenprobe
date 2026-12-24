@@ -1575,3 +1575,30 @@ html[data-mode="light"] { --bahn: rgba(40, 30, 90, .14); --ring: #fff; }
 
 /* Sehr schmale Bildschirme: zwei Ergebnisse nebeneinander passen */
 @media (max-width: 340px) { .vs .sqs { gap: 3px; } .vs .sq { width: 18px; height: 18px; } }
+
+/* Startseite: immer genau ein Bildschirm. fitScreen() strafft in drei Stufen, danach verkleinert --klein den Inhalt. */
+.home-top, main.home, main.freehome { zoom: var(--klein, 1); }
+#app.tight .home-top .print-logo { width: 52px; height: 52px; }
+#app.tight main.home { gap: 13px; padding-top: 21px; }
+#app.tight .hcard { padding: 21px 16px 16px; }
+#app.tight .hcard .hero-n { font-size: 3.4rem; }
+#app.tight .hcard .rank-bar, #app.tight .hdots, #app.tight .hcard .btn { margin-top: 13px; }
+#app.tight .hdots { padding-top: 13px; }
+#app.tight .tile { aspect-ratio: 1 / .72; }
+#app.tight .freehome { margin: 13px auto 8px; padding: 16px; }
+#app.tighter .home-top { gap: 5px; }
+#app.tighter .home-top .print-logo { width: 42px; height: 42px; }
+#app.tighter main.home { gap: 10px; padding-top: 13px; }
+#app.tighter .hcard { padding: 13px; }
+#app.tighter .hcard .hero-n { font-size: 2.8rem; }
+#app.tighter .hcard .hrank { margin-top: 5px; }
+#app.tighter .hcard .rank-bar, #app.tighter .hdots, #app.tighter .hcard .btn { margin-top: 10px; }
+#app.tighter .hdots { padding-top: 10px; }
+#app.tighter .hsub { margin-top: 5px; }
+#app.tighter .tile { min-height: 48px; gap: 5px; }
+#app.tightest .home-top { flex-direction: row; justify-content: center; }
+#app.tightest .home-top .print-logo { width: 28px; height: 28px; }
+#app.tightest main.home { gap: 8px; padding-top: 8px; }
+#app.tightest .hcard .hero-n { font-size: 2.4rem; }
+#app.tightest .hcard .btn { min-height: 44px; margin-top: 8px; }
+#app.tightest .sp-top, #app.tightest .sp-bot { min-height: 0; }

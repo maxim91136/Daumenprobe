@@ -562,3 +562,14 @@ test('Duell-Nachrichten: Antwort nennt Sieger und beide Ergebnisse, die Revanche
   assert.match(r.geteilt[0], /^Daumenprobe-Duell: Revanche · Mittel/);
   assert.doesNotMatch(r.geteilt[0], /&r=1/);
 });
+
+test('Startseite: höchstens ein Zusatzknopf, der dringendste zuerst, damit alles auf einen Bildschirm passt', () => {
+  const duel = (o) => Object.assign({ day: heuteUtc(), done: true, level: 'l', row: 'hhhmh', pts: 9 }, o);
+  const duels = { aaaa1: duel({ sent: false }), bbbb1: duel({ sent: true, neu: true, got: { row: 'hhhhh', pts: 20 } }) };
+  const g = spiel({ stand: stand(6, { duels }) });
+  assert.equal(g.document.querySelectorAll('.hpill').length, 1);
+  assert.match(g.text, /Antwort auf dein Duell ist da/);
+  g.S.duels.bbbb1.neu = false; g.lauf('render()');
+  assert.equal(g.document.querySelectorAll('.hpill').length, 1);
+  assert.match(g.text, /Duell verschicken/);
+});
