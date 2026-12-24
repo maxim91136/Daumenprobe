@@ -45,7 +45,7 @@ test('Erste Niete des Tages ist gratis und zeigt die normale Ergebnisansicht, di
   assert.equal(g.ui.result.pts, 0);
   assert.match(g.text, /gratis statt −8/);
   assert.doesNotMatch(g.text, /zählt nicht/);
-  assert.match(g.text, /Dein Tipp: Stimmt, 70 % sicher/);
+  assert.match(g.text, /Dein Tipp: Stimmt, 70\u00a0% sicher/);
   g.lauf("openClaim({ tpl: 'temp', city: 'rom', T: 10 }); render()");
   await g.tippe(true, 2);
   assert.equal(g.ui.result.pts, -8);
