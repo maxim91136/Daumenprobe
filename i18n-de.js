@@ -221,7 +221,7 @@
     duel_share_text: 'Daumenprobe-Duell · {l}\n\n{row}\n{p} Punkte{s}\n\nSchaffst du mehr? Gleiche 5 Behauptungen, gleiche Stufe:', duel_waiting: 'Schick den Link. Nach dem Duell tippt dein Freund auf „Ergebnis zurückschicken“. Öffnest du seinen Link, steht hier der Vergleich.',
     duel_send: 'Duell verschicken', duel_reply: 'Ergebnis zurückschicken', duel_reply_hint: 'Dein Freund sieht dein Ergebnis erst, wenn du es zurückschickst.',
     duel_reply_text: 'Daumenprobe-Duell · {l}: Meine Antwort\n\n{row}\n{p} Punkte{s}\n\nWer hat gewonnen? Der Link zeigt den Vergleich:', duel_got: 'Antwort auf dein Duell ist da',
-    duel_elsewhere: 'Das ist die Antwort auf ein Duell, das auf diesem Gerät nicht gespielt wurde. Den Vergleich siehst du dort, wo du es gespielt hast. Du kannst dieselben 5 Behauptungen auch hier spielen.',
+    duel_elsewhere: 'Diese Antwort gehört zu einem Duell, das auf diesem Gerät nicht gespielt wurde. Den Vergleich siehst du dort, wo du gespielt hast.',
     duel_list: 'Duelle', duel_open: 'Antwort steht aus', duel_look: 'Ansehen',
     types: {
       coin: ['', 'Der Münzwerfer', 'Du tippst fast immer auf Nummer sicher bei 50 %. Mut bringt mehr Punkte, wenn du etwas ahnst.'],

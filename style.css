@@ -1452,6 +1452,7 @@ input, textarea, select { font-size: 16px; }
 #app.tightest .verdict { font-size: 1.5rem; margin: 2px 0; }
 #app.tightest .small-claim, #app.tightest .said { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: .9rem; }
 #app.tightest .said { -webkit-line-clamp: 2; }
+#app.tightest .said.voll { display: block; overflow: visible; } /* Anleitung im Duell: nie abschneiden */
 #app.tightest .measure { padding: 6px 10px; font-size: .8rem; line-height: 1.25; }
 #app.tightest .measure .small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; }
 #app.tightest .badges { gap: 5px; margin: 0 0 4px; }
