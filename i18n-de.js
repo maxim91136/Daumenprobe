@@ -222,6 +222,8 @@
     duel_send: 'Duell verschicken', duel_reply: 'Ergebnis zurückschicken', duel_reply_hint: 'Dein Freund sieht dein Ergebnis erst, wenn du es zurückschickst.',
     duel_reply_text: 'Daumenprobe-Duell · {l}: Meine Antwort\n\n{row}\n{p} Punkte{s}\n\nWer hat gewonnen? Der Link zeigt den Vergleich:', duel_got: 'Antwort auf dein Duell ist da',
     duel_elsewhere: 'Diese Antwort gehört zu einem Duell, das auf diesem Gerät nicht gespielt wurde. Den Vergleich siehst du dort, wo du gespielt hast.',
+    duel_invite_home: 'Duell-Einladung: wartet auf der Startseite', duel_tomorrow: 'Auf dieser Stufe hast du heute schon ein Duell gespielt. Die Einladung wartet auf der Startseite, morgen geht es.',
+    duel_mine: 'Dein Ergebnis', duel_self: 'Selbst mitspielen', duel_link_browser: 'Link kopiert. Füge ihn in dem Browser ein, in dem du gespielt hast.',
     duel_list: 'Duelle', duel_open: 'Antwort steht aus', duel_look: 'Ansehen',
     types: {
       coin: ['', 'Der Münzwerfer', 'Du tippst fast immer auf Nummer sicher bei 50 %. Mut bringt mehr Punkte, wenn du etwas ahnst.'],

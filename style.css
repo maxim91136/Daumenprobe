@@ -221,7 +221,7 @@ footer .links details[open] > p { display: block; margin: 8px 0 0; }
 .daily-res { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
 .daily.duel { border-color: rgba(255,59,141,.45); }
 .daily.duel .go { border-color: var(--pink); }
-.vs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; margin: 10px 0 14px; }
+.vs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin: 10px 0 14px; }
 .vs > div { padding: 14px; }
 .vs small { display: block; opacity: .7; font-weight: 700; }
 .vs b { display: block; font-size: 1.1rem; margin: 4px 0; }
@@ -1202,7 +1202,7 @@ main.home { flex: 1; display: flex; flex-direction: column; justify-content: cen
 .btn.go, .hcard .btn { min-height: 54px; border-radius: 999px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em;
   background: linear-gradient(135deg, var(--violet), var(--violet2)); color: #fff; box-shadow: 0 8px 24px -8px rgba(91, 75, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .25); }
 .hpill { align-self: center; border: 0; border-radius: 999px; padding: 8px 16px; background: var(--glass); color: var(--fg); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; box-shadow: inset 0 0 0 1px var(--glass-line); }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
 .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; aspect-ratio: 1 / .85; border: 1px solid var(--glass-line); border-radius: 21px; background: var(--glass);
   color: var(--fg); font: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 8px; position: relative; }
 .tile b { font-size: .85rem; font-weight: 600; }
@@ -1467,6 +1467,7 @@ input, textarea, select { font-size: 16px; }
 #app.tightest .btn.ghost small, #app.tightest .btn small { display: none; }
 #app.tightest .top { margin-bottom: 0; }
 #app.tightest .deck { padding: 0 0 4px; }
+#app.tightest .claim-big { font-size: min(1.5rem, 7.6vw); line-height: 1.12; } /* lange Behauptung, große Schrift: die Daumen bleiben auf dem Bildschirm */
 #app.tightest .swipe { min-height: 22dvh; }
 
 /* Trefferfläche: kleine Knöpfe sind größer antippbar, als sie aussehen (mindestens 40 px), ohne das Layout zu verändern */
@@ -1572,3 +1573,6 @@ html[data-mode="light"] { --bahn: rgba(40, 30, 90, .14); --ring: #fff; }
   .top:has(.chip.back) { justify-content: flex-start; }
   body[data-view="settings"] footer { max-width: 480px; }
 }
+
+/* Sehr schmale Bildschirme: zwei Ergebnisse nebeneinander passen */
+@media (max-width: 340px) { .vs .sqs { gap: 3px; } .vs .sq { width: 18px; height: 18px; } }
