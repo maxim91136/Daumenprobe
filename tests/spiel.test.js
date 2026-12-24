@@ -172,7 +172,8 @@ test('Duell: der Freund schickt sein Ergebnis zurück, der Link zeigt dem Heraus
   assert.match(b.text, /Gewonnen!/);
   assert.match(b.text, /wartet auf dein Ergebnis/);
   b.klick('share-duel'); await b.ruhe();
-  assert.match(b.geteilt[0], /Meine Antwort/);
+  assert.match(b.geteilt[0], /^Daumenprobe-Duell: Antwort · Leicht\n\nIch habe gewonnen!\n\nIch: \+9 Punkte · in 33 s\n🟩🟩🟩🟥🟩\n\nDu: \+6 Punkte · in 40 s\n🟩🟩🟥🟥🟩\n/);
+  assert.doesNotMatch(b.geteilt[0], /Schaffst du mehr/);
   const hash = /#\S+/.exec(b.geteilt[0])[0];
   assert.match(hash, /^#d=abcd1&o=hhhmh&p=9&t=33&l=s&r=1$/);
 
@@ -183,8 +184,8 @@ test('Duell: der Freund schickt sein Ergebnis zurück, der Link zeigt dem Heraus
   assert.equal(a.S.duels.abcd1.neu, undefined, 'gesehen');
   a.klick('home'); a.klick('[data-act="tab"][data-v="stats"]');
   assert.match(a.text, /Du \+6 · Freund \+9/);
-  a.klick('duel-show'); a.klick('share-duel'); await a.ruhe();
-  assert.doesNotMatch(a.geteilt[0], /&r=1/, 'der Herausforderer verschickt weiter eine Einladung');
+  a.klick('duel-show');
+  assert.ok(!a.hat('share-duel'), 'Antwort ist da: nichts mehr zu verschicken');
 });
 
 test('Duell-Antwort: eigener Link, alte Antwort ohne Kennung, mitten in einer Frage, fremdes Gerät, unsinnige Werte', () => {
@@ -536,4 +537,23 @@ test('Backup-Erinnerung kommt erst, wenn es etwas zu verlieren gibt', () => {
   assert.equal(g.lauf('backupFaellig()'), true);
   g.lauf('S.lastExport = Date.now()');
   assert.equal(g.lauf('backupFaellig()'), false);
+});
+
+test('Duell-Nachrichten: Antwort nennt Sieger und beide Ergebnisse, die Revanche ist als solche erkennbar (DE und EN)', async () => {
+  const seite = (pts) => ({ row: 'hhmmh', pts, secs: 40 });
+  const faelle = [[9, /Ich habe gewonnen!/, /I won!/], [-3, /Du hast gewonnen!/, /You won!/], [6, /Unentschieden!/, /It’s a draw!/]];
+  for (const lang of ['de', 'en']) for (const [pts, de, en] of faelle) {
+    const g = spiel({ stand: stand(6, { lang, duels: { abcd1: Object.assign({ day: heuteUtc(), done: true, level: 's', opp: seite(6) }, seite(pts)) } }) });
+    g.klick('duel-show'); g.klick('share-duel'); await g.ruhe();
+    assert.match(g.geteilt[0], lang === 'de' ? de : en);
+    assert.match(g.geteilt[0], lang === 'de' ? /^Daumenprobe-Duell: Antwort/ : /^Daumenprobe duel: answer/);
+    assert.doesNotMatch(g.geteilt[0], /Schaffst|Can you|[{}]|undefined/);
+    assert.match(g.geteilt[0], /&r=1$/);
+  }
+  const r = spiel({ stand: stand(6, { duels: { abcd1: Object.assign({ day: heuteUtc(), done: true, level: 's', got: true, opp: seite(9) }, seite(6)) } }) });
+  r.klick('[data-act="tab"][data-v="stats"]'); r.klick('duel-show'); r.klick('duel-new'); r.klick('[data-act="duel-go"][data-v="m"]');
+  for (let i = 0; i < 5; i++) { await r.tippe(true, 1); r.klick('duel-next'); }
+  r.klick('share-duel'); await r.ruhe();
+  assert.match(r.geteilt[0], /^Daumenprobe-Duell: Revanche · Mittel/);
+  assert.doesNotMatch(r.geteilt[0], /&r=1/);
 });

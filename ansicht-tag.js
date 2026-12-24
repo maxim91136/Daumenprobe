@@ -282,11 +282,20 @@ function duelLink(seed) {
 function inviteLink(iv) {
   return siteUrl() + '#d=' + iv.seed + (iv.row ? '&o=' + iv.row : '') + (iv.pts === null ? '' : '&p=' + iv.pts) + (iv.secs === null ? '' : '&t=' + iv.secs) + '&l=' + iv.lv + (iv.re ? '&r=1' : '');
 }
+/* Drei Nachrichten: Einladung, Revanche und Antwort. Wer eingeladen wurde, verschickt immer die Antwort, nie eine neue Herausforderung. */
+function duelText(d) {
+  const t = T(), secs = function (x) { return x.secs ? ' · ' + fill(t.in_secs, { s: x.secs }) : ''; };
+  const o = { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: secs(d) };
+  if (!d.opp) return fill(d.rev ? t.duel_again_text : t.duel_share_text, o);
+  o.v = d.pts > d.opp.pts ? t.duel_reply_win : d.pts < d.opp.pts ? t.duel_reply_lose : t.duel_reply_draw;
+  o.row2 = rowEmoji(d.opp.row); o.p2 = signed(d.opp.pts); o.s2 = secs(d.opp);
+  return fill(t.duel_reply_text, o);
+}
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];
-  if (!d || !d.done) return;
+  if (!d || !d.done || d.got) return; /* Antwort ist da: hier gibt es nichts mehr zu verschicken */
   const guest = duelGuest(d);
-  shareText(fill(guest ? t.duel_reply_text : t.duel_share_text, { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n\n' + duelLink(seed), guest ? '' : t.duel_copied, function () {
+  shareText(duelText(d) + '\n\n' + duelLink(seed), guest ? '' : t.duel_copied, function () {
     S.duels[seed].sent = true; save(S);
     /* Geteilt: zurück zur Startseite. Beim Abbrechen bleibt die Ansicht stehen. */
     if (ui.view !== 'duelend' || ui.duelEnd !== seed) return;
@@ -344,7 +353,7 @@ function viewDuelEnd() {
   /* Beide Ergebnisse sind ausgetauscht: jetzt zählt die Revanche, sonst das Verschicken */
   const fertig = d.got || (guest && d.sent);
   const mehr = duelFree() && !todo ? '<button class="btn' + (fertig ? '' : ' ghost') + '" data-act="duel-new">' + esc(d.opp ? t.duel_again : t.duel_more) + '</button>' : '';
-  const weg = '<button class="btn' + (fertig && mehr ? ' ghost' : todo ? ' go' : '') + '" data-act="share-duel">' + esc(guest ? t.duel_reply : t.duel_send) + '</button>';
+  const weg = d.got ? '' : '<button class="btn' + (fertig && mehr ? ' ghost' : todo ? ' go' : '') + '" data-act="share-duel">' + esc(guest ? t.duel_reply : t.duel_send) + '</button>';
   h += '<div class="spacer"></div>' + (fertig ? mehr + weg : weg + mehr) +
     '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
   return h;
