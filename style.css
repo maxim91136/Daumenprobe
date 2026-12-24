@@ -1576,8 +1576,8 @@ html[data-mode="light"] { --bahn: rgba(40, 30, 90, .14); --ring: #fff; }
 /* Sehr schmale Bildschirme: zwei Ergebnisse nebeneinander passen */
 @media (max-width: 340px) { .vs .sqs { gap: 3px; } .vs .sq { width: 18px; height: 18px; } }
 
-/* Startseite: immer genau ein Bildschirm. fitScreen() strafft in drei Stufen, danach verkleinert --klein den Inhalt. */
-.home-top, main.home, main.freehome { zoom: var(--klein, 1); }
+/* Immer genau ein Bildschirm: fitScreen() strafft in drei Stufen, danach verkleinert --klein den Inhalt. */
+#app > :not(.tabbar) { zoom: var(--klein, 1); }
 #app.tight .home-top .print-logo { width: 52px; height: 52px; }
 #app.tight main.home { gap: 13px; padding-top: 21px; }
 #app.tight .hcard { padding: 21px 16px 16px; }
