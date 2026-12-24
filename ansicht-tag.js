@@ -104,7 +104,7 @@ function viewHome() {
   } else {
     h += '<div class="hdots" aria-hidden="true">' + todaySlots().map(function (k) { return '<i class="' + k + '"></i>'; }).join('') + '</div>' +
       '<p class="hsub" id="daycd">' + esc(countdownText()) + '</p>' +
-      '<button class="btn go" data-act="tab" data-v="stats">' + esc(t.day_title) + '</button>';
+      '<button class="btn go" data-act="duel-new">' + esc(S.duelActive ? fill(t.duel_cont, { i: duelRecs(S.duelActive.seed).length }) : t.duel_go_on) + '</button>';
   }
   h += '</section>';
   if (ready) h += '<button class="hpill" data-act="tab" data-v="stats">' + esc(fill(t.ready_n, { n: ready })) + '</button>';
@@ -201,9 +201,6 @@ function viewConf() {
 /* ---------- Duell: gleiche fünf Behauptungen per Link, Ergebnis des Freundes steckt im Link (nach dem #, geht nie an einen Server) ---------- */
 function duelClaims(seed) { return claimsFromSeed('duell:' + seed, 5); }
 function duelRecs(seed) { return S.tips.filter(function (t) { return t.duel === seed; }).sort(function (a, b) { return a.ts - b.ts; }); }
-/* Ein Duell pro Tag und Stufe */
-function duelToday(level) { return Object.keys(S.duels || {}).some(function (k) { return S.duels[k].day === utcKey() && (!level || (S.duels[k].level || 'l') === level); }); }
-function duelFree() { return ['s', 'm', 'l'].some(function (l) { return !duelToday(l); }); }
 function rowEmoji(row) { return row.split('').map(function (c) { return c === 'h' ? '🟩' : '🟥'; }).join(''); }
 /* Einladung aus einem Link oder Linkteil lesen (…#d=seed&o=hhmhm&p=12, Antworten enden auf &r=1); null, wenn keine drin steckt */
 function parseInvite(str) {
@@ -315,11 +312,10 @@ function viewInvite() {
   if (iv.row) h += '<div class="vs"><div><small>' + esc(t.duel_them) + '</small><b>' + rowDots(iv.row) + '</b><span>' + signed(iv.pts || 0) + '</span>' + (iv.secs ? '<small>' + esc(fill(t.in_secs, { s: iv.secs })) + '</small>' : '') + '</div></div>';
   h += '<p class="said voll">' + (iv.re ? esc(t.duel_elsewhere) : esc(fill(t.duel_level, { l: t.lvl[lv] })) + '<br>' + esc(t.duel_sub) + '<br><b>' + esc(t.duel_reply_soon) + '</b>') + '</p>';
   const a = S.duelActive && S.duelActive.seed !== iv.seed ? S.duelActive : null; /* erst das laufende Duell zu Ende spielen */
-  const wait = !a && !S.duelActive && duelToday(lv); /* Stufe heute schon gespielt: die Einladung wartet */
-  if (a || wait) h += '<p class="hint invite-wait">' + esc(a ? t.duel_first : t.duel_tomorrow) + '</p>';
+  if (a) h += '<p class="hint invite-wait">' + esc(t.duel_first) + '</p>';
   h += '<div class="spacer"></div>';
-  if (iv.re) return h + '<button class="btn go" data-act="duel-copy-link">' + esc(t.duel_copy_link) + '</button>' + (a || wait ? '' : '<button class="btn ghost" data-act="duel-accept">' + esc(t.duel_self) + '</button>') + '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
-  return h + (wait ? '' : a ? '<button class="btn go" data-act="duel-continue">' + esc(fill(t.duel_cont, { i: duelRecs(a.seed).length })) + '</button>' : '<button class="btn go" data-act="duel-accept">' + esc(t.duel_accept) + '</button>') + '<button class="btn' + (wait ? '' : ' ghost') + '" data-act="home">' + esc(wait ? t.home : t.duel_later) + '</button>' +
+  if (iv.re) return h + '<button class="btn go" data-act="duel-copy-link">' + esc(t.duel_copy_link) + '</button>' + (a ? '' : '<button class="btn ghost" data-act="duel-accept">' + esc(t.duel_self) + '</button>') + '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
+  return h + (a ? '<button class="btn go" data-act="duel-continue">' + esc(fill(t.duel_cont, { i: duelRecs(a.seed).length })) + '</button>' : '<button class="btn go" data-act="duel-accept">' + esc(t.duel_accept) + '</button>') + '<button class="btn ghost" data-act="home">' + esc(t.duel_later) + '</button>' +
     /* Home-Bildschirm-App mit eigenem Speicher: Link kopieren und dort unter „Duell-Link einfügen“ einsetzen */
     (!window.Capacitor && !inAppMode() && navigator.maxTouchPoints > 0 ? '<button class="linkbtn" data-act="duel-copy-link">' + esc(t.duel_copy_link) + '</button>' : '') + '</main>';
 }
@@ -328,11 +324,11 @@ function viewDuelPick() {
   let h = '<header class="top"><button class="chip back" data-act="home">‹ ' + esc(t.home) + '</button></header>' +
     '<main class="stage duelpick"><p class="small-claim">' + esc(t.duel_title) + '</p>' +
     '<h1 class="big-word" style="font-size:clamp(2.2rem,11vw,3.6rem)">' + esc(t.duel_pick) + '</h1>' +
-    '<p class="said">' + esc(t.duel_pick_sub) + '</p>';
+    '<p class="said voll">' + esc(t.duel_pick_sub) + '</p>';
   h += '<div class="picks">';
   ['s', 'm', 'l'].forEach(function (k, i) {
-    h += '<button class="pickcard lv-' + k + '" data-act="duel-go" data-v="' + k + '"' + (duelToday(k) ? ' disabled' : '') + '><span class="pk-main"><b>' + esc(t.lvl[k]) + '</b>' +
-      (duelToday(k) ? '<span class="pk-line">' + esc(t.duel_pick_done) + '</span></span>' : '<span class="pk-line">' + esc(t.duel_pick_hit[k]) + '</span><span class="pk-line">' + esc(t.duel_pick_miss[k]) + '</span></span>') +
+    h += '<button class="pickcard lv-' + k + '" data-act="duel-go" data-v="' + k + '"><span class="pk-main"><b>' + esc(t.lvl[k]) + '</b>' +
+      '<span class="pk-line">' + esc(t.duel_pick_hit[k]) + '</span><span class="pk-line">' + esc(t.duel_pick_miss[k]) + '</span></span>' +
       '<span class="pk-meter" aria-hidden="true"><i class="' + (i >= 0 ? 'on' : '') + '"></i><i class="' + (i >= 1 ? 'on' : '') + '"></i><i class="' + (i >= 2 ? 'on' : '') + '"></i></span></button>';
   });
   h += '</div>';
@@ -352,7 +348,7 @@ function viewDuelEnd() {
   if (!d.opp || guest) h += '<p class="said voll">' + esc(todo ? t.duel_reply_hint : guest ? t.duel_reply_done : t.duel_waiting) + '</p>';
   /* Beide Ergebnisse sind ausgetauscht: jetzt zählt die Revanche, sonst das Verschicken */
   const fertig = d.got || (guest && d.sent);
-  const mehr = duelFree() && !todo ? '<button class="btn' + (fertig ? '' : ' ghost') + '" data-act="duel-new">' + esc(d.opp ? t.duel_again : t.duel_more) + '</button>' : '';
+  const mehr = !todo ? '<button class="btn' + (fertig ? '' : ' ghost') + '" data-act="duel-new">' + esc(d.opp ? t.duel_again : t.duel_more) + '</button>' : '';
   const weg = d.got ? '' : '<button class="btn' + (fertig && mehr ? ' ghost' : todo ? ' go' : '') + '" data-act="share-duel">' + esc(guest ? t.duel_reply : t.duel_send) + '</button>';
   h += '<div class="spacer"></div>' + (fertig ? mehr + weg : weg + mehr) +
     '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';

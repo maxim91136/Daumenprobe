@@ -1478,7 +1478,6 @@ h1[tabindex="-1"]:focus { outline: none; }
 .points small { margin-left: .5em; }
 .vs .sq { width: 21px; height: 21px; border-radius: 50%; }
 .vs .sqs { gap: 6px; margin: 8px 0; }
-.pickcard[disabled] { opacity: .5; cursor: default; }
 .invite-wait { font-weight: 600; }
 
 /* Hauptknopf überall gleich: dasselbe Violett wie auf der Startseite, weiße Schrift mit genug Kontrast */

@@ -4,6 +4,9 @@
 (function () {
   'use strict';
   const NEU = [
+    { id: '2026-12-24-duell-unbegrenzt', date: '2026-12-24',
+      de: { titel: 'Duelle ohne Tagesgrenze', satz: 'Duelle lassen sich jetzt beliebig oft spielen, auf jeder Stufe und auch als Revanche. Die Punkte zählen zum Punktestand.' },
+      en: { titel: 'Duels without a daily limit', satz: 'You can now play as many duels as you like, on every level and as a rematch. The points count towards your score.' } },
     { id: '2026-12-24-duell-antwort', date: '2026-12-24',
       de: { titel: 'Duell: Ergebnis zurückschicken', satz: 'Nach einem Duell lässt sich das eigene Ergebnis mit einem Tipp zurückschicken, der Link zeigt dem Herausforderer den Vergleich, und unter Fortschritt stehen die letzten Duelle.' },
       en: { titel: 'Duel: send your result back', satz: 'After a duel you can send your result back with one tap, the link shows the challenger the comparison, and Progress lists the latest duels.' } },
