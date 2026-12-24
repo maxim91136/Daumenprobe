@@ -219,7 +219,7 @@
     duel_invite: 'Duel invitation', duel_accept: 'Accept', duel_next: 'Next ({i}/5)', duel_eval: 'See result',
     duel_title: 'Duel', duel_you: 'You', duel_them: 'Friend', duel_win: 'You won!', duel_lose: 'You lost.', duel_again: 'Rematch', duel_more: 'Another duel', duel_stop: 'Stop the duel', duel_first: 'Finish your running duel first, then accept this one.', duel_pick_done: 'Already played today', duel_draw: 'A draw.',
     duel_share_text: 'Daumenprobe duel · {l}\n\n{row}\n{p} points{s}\n\nCan you beat it? Same 5 claims, same level:', duel_waiting: 'Send the link. After the duel your friend taps “Send result back”. Open their link and the comparison appears here.',
-    duel_send: 'Send duel', duel_reply: 'Send result back', duel_reply_hint: 'Your friend only sees your result once you send it back.',
+    duel_send: 'Send duel', duel_reply: 'Send result back', duel_reply_hint: 'Your friend is waiting for your result. Send it back now.', duel_reply_done: 'You have sent your result back.', duel_reply_soon: 'At the end you send your result back with one tap.',
     duel_reply_text: 'Daumenprobe duel · {l}: my answer\n\n{row}\n{p} points{s}\n\nWho won? The link shows the comparison:', duel_got: 'Your duel has an answer',
     duel_elsewhere: 'This answer belongs to a duel that was not played on this device. You can see the comparison where you played it.',
     duel_invite_home: 'Duel invitation: waiting on the home screen', duel_tomorrow: 'You already played a duel on this level today. The invitation waits on the home screen until tomorrow.',

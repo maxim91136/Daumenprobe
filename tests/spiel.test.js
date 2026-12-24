@@ -157,6 +157,10 @@ test('Duell: Stufe wählen, fünf Behauptungen, Ergebnis, Link; der Freund nimmt
   b.klick('duel-accept');
   for (let i = 0; i < 5; i++) { assert.equal(JSON.stringify(b.ui.claim), fragen[i]); await b.tippe(false, 0); b.klick('duel-next'); }
   assert.match(b.text, /Gewonnen!|Verloren\.|Unentschieden\./);
+  assert.ok(!b.hat('duel-new'), 'erst zurückschicken');
+  b.klick('share-duel'); await b.ruhe();
+  b.klick('[data-act="tab"][data-v="stats"]'); b.klick('duel-show');
+  assert.match(b.text, /zurückgeschickt/);
   assert.ok(b.hat('duel-new'), 'Revanche auf einer anderen Stufe');
 });
 
@@ -166,7 +170,7 @@ test('Duell: der Freund schickt sein Ergebnis zurück, der Link zeigt dem Heraus
   b.klick('[data-act="tab"][data-v="stats"]');
   b.klick('duel-show');
   assert.match(b.text, /Gewonnen!/);
-  assert.match(b.text, /erst, wenn du es zurückschickst/);
+  assert.match(b.text, /wartet auf dein Ergebnis/);
   b.klick('share-duel'); await b.ruhe();
   assert.match(b.geteilt[0], /Meine Antwort/);
   const hash = /#\S+/.exec(b.geteilt[0])[0];

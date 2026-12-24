@@ -304,7 +304,7 @@ function viewInvite() {
     '<main class="stage duelpick">' + (iv.re ? '' : '<p class="small-claim">' + esc(t.duel_invite) + '</p>') +
     '<h1 class="big-word" style="font-size:clamp(3rem,15vw,5rem)">' + esc(t.duel_title) + '</h1>';
   if (iv.row) h += '<div class="vs"><div><small>' + esc(t.duel_them) + '</small><b>' + rowDots(iv.row) + '</b><span>' + signed(iv.pts || 0) + '</span>' + (iv.secs ? '<small>' + esc(fill(t.in_secs, { s: iv.secs })) + '</small>' : '') + '</div></div>';
-  h += '<p class="said voll">' + (iv.re ? esc(t.duel_elsewhere) : esc(fill(t.duel_level, { l: t.lvl[lv] })) + '<br>' + esc(t.duel_sub)) + '</p>';
+  h += '<p class="said voll">' + (iv.re ? esc(t.duel_elsewhere) : esc(fill(t.duel_level, { l: t.lvl[lv] })) + '<br>' + esc(t.duel_sub) + '<br><b>' + esc(t.duel_reply_soon) + '</b>') + '</p>';
   const a = S.duelActive && S.duelActive.seed !== iv.seed ? S.duelActive : null; /* erst das laufende Duell zu Ende spielen */
   const wait = !a && !S.duelActive && duelToday(lv); /* Stufe heute schon gespielt: die Einladung wartet */
   if (a || wait) h += '<p class="hint invite-wait">' + esc(a ? t.duel_first : t.duel_tomorrow) + '</p>';
@@ -339,11 +339,13 @@ function viewDuelEnd() {
     '<div class="vs"><div><small>' + esc(t.duel_you) + '</small><b>' + rowDots(d.row) + '</b><span>' + signed(d.pts) + '</span>' + (d.secs ? '<small>' + esc(fill(t.in_secs, { s: d.secs })) + '</small>' : '') + '</div>' +
     (d.opp ? '<div><small>' + esc(t.duel_them) + '</small><b>' + rowDots(d.opp.row) + '</b><span>' + signed(d.opp.pts) + '</span>' + (d.opp.secs ? '<small>' + esc(fill(t.in_secs, { s: d.opp.secs })) + '</small>' : '') + '</div>' : '') + '</div>';
   const guest = duelGuest(d);
-  if (!d.opp || guest) h += '<p class="said voll">' + esc(guest ? t.duel_reply_hint : t.duel_waiting) + '</p>';
-  /* Antwort da: jetzt zählt die Revanche, sonst das Verschicken */
-  const mehr = duelFree() ? '<button class="btn' + (d.got ? '' : ' ghost') + '" data-act="duel-new">' + esc(d.opp ? t.duel_again : t.duel_more) + '</button>' : '';
-  const weg = '<button class="btn' + (d.got && mehr ? ' ghost' : '') + '" data-act="share-duel">' + esc(guest ? t.duel_reply : t.duel_send) + '</button>';
-  h += '<div class="spacer"></div>' + (d.got ? mehr + weg : weg + mehr) +
+  const todo = guest && !d.sent; /* Ergebnis noch nicht zurück: nur dieser eine Knopf zählt, die Revanche kommt danach */
+  if (!d.opp || guest) h += '<p class="said voll">' + esc(todo ? t.duel_reply_hint : guest ? t.duel_reply_done : t.duel_waiting) + '</p>';
+  /* Beide Ergebnisse sind ausgetauscht: jetzt zählt die Revanche, sonst das Verschicken */
+  const fertig = d.got || (guest && d.sent);
+  const mehr = duelFree() && !todo ? '<button class="btn' + (fertig ? '' : ' ghost') + '" data-act="duel-new">' + esc(d.opp ? t.duel_again : t.duel_more) + '</button>' : '';
+  const weg = '<button class="btn' + (fertig && mehr ? ' ghost' : todo ? ' go' : '') + '" data-act="share-duel">' + esc(guest ? t.duel_reply : t.duel_send) + '</button>';
+  h += '<div class="spacer"></div>' + (fertig ? mehr + weg : weg + mehr) +
     '<button class="btn ghost" data-act="home">' + esc(t.home) + '</button></main>';
   return h;
 }
