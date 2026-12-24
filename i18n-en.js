@@ -221,7 +221,7 @@
     duel_share_text: 'Daumenprobe duel · {l}\n\n{row}\n{p} points{s}\n\nCan you beat it? Same 5 claims, same level:', duel_waiting: 'Send the link. After the duel your friend taps “Send result back”. Open their link and the comparison appears here.',
     duel_send: 'Send duel', duel_reply: 'Send result back', duel_reply_hint: 'Your friend only sees your result once you send it back.',
     duel_reply_text: 'Daumenprobe duel · {l}: my answer\n\n{row}\n{p} points{s}\n\nWho won? The link shows the comparison:', duel_got: 'Your duel has an answer',
-    duel_elsewhere: 'This is the answer to a duel that was not played on this device. You can see the comparison where you played it. You can also play the same 5 claims here.',
+    duel_elsewhere: 'This answer belongs to a duel that was not played on this device. You can see the comparison where you played it.',
     duel_list: 'Duels', duel_open: 'no answer yet', duel_look: 'View',
     types: {
       coin: ['', 'The Coin Flipper', 'You almost always play it safe at 50%. Boldness pays more when you sense something.'],
