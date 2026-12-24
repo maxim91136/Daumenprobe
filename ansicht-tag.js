@@ -285,8 +285,14 @@ function inviteLink(iv) {
 function shareDuel(seed) {
   const t = T(), d = S.duels[seed];
   if (!d || !d.done) return;
-  d.sent = true; save(S);
-  shareText(fill(duelGuest(d) ? t.duel_reply_text : t.duel_share_text, { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n\n' + duelLink(seed));
+  const guest = duelGuest(d);
+  shareText(fill(guest ? t.duel_reply_text : t.duel_share_text, { l: t.lvl[d.level || 'l'], row: rowEmoji(d.row), p: signed(d.pts), s: d.secs ? ' · ' + fill(t.in_secs, { s: d.secs }) : '' }) + '\n\n' + duelLink(seed), guest ? '' : t.duel_copied, function () {
+    S.duels[seed].sent = true; save(S);
+    /* Geteilt: zurück zur Startseite. Beim Abbrechen bleibt die Ansicht stehen. */
+    if (ui.view !== 'duelend' || ui.duelEnd !== seed) return;
+    ui.duelEnd = null; ui.view = 'home'; render();
+    if (navigator.share && navigator.maxTouchPoints > 0) toast(guest ? t.duel_sent_back : t.duel_sent);
+  });
 }
 /* Offene Einladung aus einem Duell-Link: führt direkt hierher, nie erst in die Tagesfrage */
 function inviteOpen() { return !!(ui.invite && !(S.duels[ui.invite.seed] && S.duels[ui.invite.seed].done)); }

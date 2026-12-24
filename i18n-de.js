@@ -224,6 +224,7 @@
     duel_elsewhere: 'Diese Antwort gehört zu einem Duell, das auf diesem Gerät nicht gespielt wurde. Den Vergleich siehst du dort, wo du gespielt hast.',
     duel_invite_home: 'Duell-Einladung: wartet auf der Startseite', duel_tomorrow: 'Auf dieser Stufe hast du heute schon ein Duell gespielt. Die Einladung wartet auf der Startseite, morgen geht es.',
     duel_mine: 'Dein Ergebnis', duel_self: 'Selbst mitspielen', duel_link_browser: 'Link kopiert. Füge ihn in dem Browser ein, in dem du gespielt hast.',
+    duel_sent: 'Duell verschickt. Jetzt ist dein Freund dran.', duel_sent_back: 'Ergebnis zurückgeschickt.', duel_copied: 'Duell kopiert. Jetzt einfügen und verschicken.',
     duel_list: 'Duelle', duel_open: 'Antwort steht aus', duel_look: 'Ansehen',
     types: {
       coin: ['', 'Der Münzwerfer', 'Du tippst fast immer auf Nummer sicher bei 50 %. Mut bringt mehr Punkte, wenn du etwas ahnst.'],

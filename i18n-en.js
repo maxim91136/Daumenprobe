@@ -224,6 +224,7 @@
     duel_elsewhere: 'This answer belongs to a duel that was not played on this device. You can see the comparison where you played it.',
     duel_invite_home: 'Duel invitation: waiting on the home screen', duel_tomorrow: 'You already played a duel on this level today. The invitation waits on the home screen until tomorrow.',
     duel_mine: 'Your result', duel_self: 'Play it myself', duel_link_browser: 'Link copied. Paste it into the browser you played in.',
+    duel_sent: 'Duel sent. Your friend is next.', duel_sent_back: 'Result sent back.', duel_copied: 'Duel copied. Now paste and send it.',
     duel_list: 'Duels', duel_open: 'no answer yet', duel_look: 'View',
     types: {
       coin: ['', 'The Coin Flipper', 'You almost always play it safe at 50%. Boldness pays more when you sense something.'],
