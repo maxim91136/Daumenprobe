@@ -106,7 +106,10 @@ test('Tagesfrage: einmal am Tag, teilbar, mit Zeit', async () => {
   await g.ruhe();
   assert.match(g.geteilt[0], /Frage des Tages #\d+/);
   g.klick('home');
-  assert.ok(g.hat('[data-act="share-daily"]'));
+  g.klick('daily');
+  assert.equal(g.ui.view, 'result', 'gespielt: das Ergebnis ist wieder zu sehen');
+  assert.ok(g.hat('share-daily'));
+  assert.equal(g.S.tips.filter((t) => t.daily).length, 1);
 });
 
 test('Zeit abgelaufen: ohne Tipp 0 Punkte, mit Tipp zählt die eingestellte Sicherheit', async () => {
@@ -222,6 +225,87 @@ test('Duell mit toter Quelle lässt sich abbrechen, eine zweite Einladung bleibt
   assert.equal(g.S.duels.aaaa1, undefined);
   g.klick('invite');
   assert.ok(g.hat('duel-accept'));
+});
+
+/* Link antippen, während die App schon offen ist (die App setzt nur den Teil nach dem #) */
+const antippen = (g, hash) => { g.umgebung.location.hash = hash; g.document.dispatchEvent({ type: 'fenster-hashchange' }); };
+
+test('Einladung antippen: öffnet sich aus jeder Ansicht, mitten in einer Frage wartet sie, auch nach einem Neustart', () => {
+  const link = '#d=bbbb2&o=hhmmh&p=12&l=m';
+  ['stats', 'settings'].forEach((v) => {
+    const g = spiel({ stand: stand(6) });
+    g.klick('[data-act="tab"][data-v="' + v + '"]');
+    antippen(g, link);
+    assert.equal(g.ui.view, 'invite', v);
+  });
+  const g = spiel({ stand: stand(6), fenster: { Capacitor: {} } });
+  g.klick('start');
+  antippen(g, link);
+  assert.equal(g.ui.view, 'tip');
+  assert.match(g.document.getElementById('toast').textContent, /wartet auf der Startseite/);
+  assert.equal(g.umgebung.location.hash, '', 'App: derselbe Link löst wieder aus');
+  g.klick('home');
+  assert.ok(g.hat('invite'));
+  const neu = spiel({ stand: JSON.parse(JSON.stringify(g.S)) });
+  assert.equal(neu.ui.view, 'home');
+  neu.klick('invite');
+  neu.klick('duel-accept');
+  assert.equal(neu.S.invite, undefined);
+  const alt = spiel({ stand: JSON.parse(JSON.stringify(g.S)), uhr: 8 * 864e5 });
+  assert.ok(!alt.hat('invite'), 'nach sieben Tagen weg');
+});
+
+test('Einladung auf einer Stufe, die heute schon gespielt ist: wartet bis morgen', () => {
+  const g = spiel({ stand: stand(6, { duels: { aaaa1: { day: heuteUtc(), done: true, level: 'm', row: 'hhhhh', pts: 20, secs: 30 } } }), hash: '#d=bbbb2&o=hhmmh&p=12&l=m' });
+  assert.match(g.text, /morgen geht es/);
+  assert.ok(!g.hat('duel-accept'));
+  const morgen = spiel({ stand: JSON.parse(JSON.stringify(g.S)), uhr: 864e5 });
+  morgen.klick('invite');
+  assert.ok(morgen.hat('duel-accept'));
+});
+
+test('Duell und freies Spiel: der Link beendet das freie Spiel, Duell und Antwort bleiben erhalten', async () => {
+  const mein = { duels: { abcd1: { day: heuteUtc(), done: true, level: 's', row: 'hhmmh', pts: 6, secs: 40 } } };
+  const g = spiel({ stand: stand(6, mein) });
+  g.klick('[data-act="tab"][data-v="settings"]'); g.klick('free'); g.klick('start');
+  antippen(g, '#d=abcd1&o=hhhmh&p=9&t=33&l=s&r=1');
+  assert.equal(g.ui.view, 'tip');
+  g.klick('home'); g.klick('free');
+  g.klick('duel-show');
+  assert.match(g.text, /Verloren\./);
+  g.klick('home'); g.klick('[data-act="tab"][data-v="settings"]'); g.klick('free');
+  antippen(g, '#d=bbbb2&o=hhmmh&p=12&l=m');
+  assert.equal(g.S.free, undefined);
+  g.klick('duel-accept');
+  for (let i = 0; i < 5; i++) { await g.tippe(true, 0); g.klick('duel-next'); }
+  assert.equal(g.S.duels.bbbb2.done, true);
+  assert.equal(g.S.tips.length, 11);
+});
+
+test('Duell gespielt, aber nicht verschickt: die Startseite erinnert beide Seiten, bis es raus ist', async () => {
+  const gast = { day: heuteUtc(), done: true, level: 's', row: 'hhhmh', pts: 9, secs: 33, opp: { row: 'hhmmh', pts: 6 } };
+  const b = spiel({ stand: stand(6, { duels: { abcd1: gast } }) });
+  assert.match(b.text, /Ergebnis zurückschicken/);
+  b.klick('duel-show'); b.klick('share-duel'); await b.ruhe(); b.klick('home');
+  assert.doesNotMatch(b.text, /Ergebnis zurückschicken/);
+  const a = spiel({ stand: stand(6) });
+  a.klick('duel-new'); a.klick('[data-act="duel-go"][data-v="m"]');
+  for (let i = 0; i < 5; i++) { await a.tippe(true, 1); a.klick('duel-next'); }
+  assert.match(a.text, /Dein Ergebnis/);
+  a.klick('home');
+  assert.match(a.text, /Duell verschicken/);
+  a.klick('duel-show'); a.klick('share-duel'); await a.ruhe(); a.klick('home');
+  assert.doesNotMatch(a.text, /Duell verschicken/);
+});
+
+test('Antwort auf dem falschen Gerät: Link kopieren führt dorthin, wo gespielt wurde', async () => {
+  const link = '#d=abcd1&o=hhhmh&p=9&t=33&l=s&r=1';
+  for (const [fenster, satz] of [[{ Capacitor: {} }, /in dem Browser/], [{}, /Öffne die App/]]) {
+    const g = spiel({ stand: stand(6), hash: link, fenster });
+    g.klick('duel-copy-link'); await g.ruhe();
+    assert.equal(g.geteilt[0], 'https://daumenprobe.com/' + link);
+    assert.match(g.document.getElementById('toast').textContent, satz);
+  }
 });
 
 test('Duell-Link einfügen: erkennt Links, sagt bei Unsinn Bescheid', () => {

@@ -170,7 +170,7 @@ function render() {
   fitScreen();
   focusBack(root, mark);
   timerArm();
-  if (ui.view === 'result') { countUp(); celebrate(DP.isHit(ui.result.tip, ui.result.outcome)); }
+  if (ui.view === 'result') { countUp(); if (ui.cheered !== ui.result) { ui.cheered = ui.result; celebrate(DP.isHit(ui.result.tip, ui.result.outcome)); } }
 }
 
 function chooseTip(yes) {

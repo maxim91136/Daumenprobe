@@ -222,6 +222,8 @@
     duel_send: 'Send duel', duel_reply: 'Send result back', duel_reply_hint: 'Your friend only sees your result once you send it back.',
     duel_reply_text: 'Daumenprobe duel · {l}: my answer\n\n{row}\n{p} points{s}\n\nWho won? The link shows the comparison:', duel_got: 'Your duel has an answer',
     duel_elsewhere: 'This answer belongs to a duel that was not played on this device. You can see the comparison where you played it.',
+    duel_invite_home: 'Duel invitation: waiting on the home screen', duel_tomorrow: 'You already played a duel on this level today. The invitation waits on the home screen until tomorrow.',
+    duel_mine: 'Your result', duel_self: 'Play it myself', duel_link_browser: 'Link copied. Paste it into the browser you played in.',
     duel_list: 'Duels', duel_open: 'no answer yet', duel_look: 'View',
     types: {
       coin: ['', 'The Coin Flipper', 'You almost always play it safe at 50%. Boldness pays more when you sense something.'],

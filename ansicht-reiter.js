@@ -44,14 +44,14 @@ function tile(act, v, icon, label, state, off) {
 }
 function dailyTile() {
   const t = T(), d = dailyTip(utcKey());
-  if (d && d.resolved) return tile('share-daily', '', '', t.tile_daily, 'done');
+  if (d && d.resolved) return tile('daily', '', '', t.tile_daily, 'done');
   if (d) return tile('', '', tIco('cal'), t.tile_daily, 'wait', true);
   return tile('daily', '', tIco('cal'), t.tile_daily, 'new');
 }
 function duelTile() {
   const t = T();
   if (S.duelActive) return tile('duel-continue', '', ico('swords'), t.duel_title, 'new');
-  const last = Object.keys(S.duels || {}).filter(function (k) { return S.duels[k].done && S.duels[k].day === utcKey(); })[0];
+  const last = Object.keys(S.duels || {}).filter(function (k) { return S.duels[k].done && S.duels[k].day === utcKey(); }).pop();
   if (last && !duelFree()) return tile('duel-show', last, '', t.duel_title, 'done');
   return tile('duel-new', '', ico('swords'), t.duel_title, '');
 }

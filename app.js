@@ -1,4 +1,4 @@
-/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, duelAnswer, duelToday, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteOpen, isLater, lvl, newClaim, openClaim, openDuel, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, sharePicture, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
+/* global almAnswer, almDone, almOpen, blank, chooseTip, claimText, clearHash, confLabel, confWord, dailyClaim, dailyLimit, dailyTip, DP, dropInvite, duelAnswer, duelToday, esc, exportJson, fill, firstRun, freeLeft, freeUsed, importText, inviteLink, inviteOpen, isLater, lvl, newClaim, openClaim, openDuel, openInvite, parseInvite, rankFor, readInvite, render, reportSend, resolveLater, S:writable, save, shareDaily, shareDay, shareDuel, sharePicture, shareReport, shareStatus, shareType, signed, siteUrl, skinOk, sliderPos, stakeFor, startDuelClaim, startExamClaim, STEPS, steps, stFacts, stReport, stRun, stWiki, submitInstant, submitLater, T, takeInvite, timerIv, timerTick, toCode, todayCount, ui, utcKey, validClaim */
 /* Daumenprobe – Daumenprobe: Sichern und Laden, Bedienung (Klicks, Wischen), Start. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -30,6 +30,15 @@ function toast(msg) {
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
   el.textContent = msg; el.classList.add('on');
   clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2600);
+}
+
+/* Freies Spiel beenden: der Stand von vorher kommt zurück; Sprache, Meldungen und Duell-Ergebnisse von zwischendurch bleiben */
+function freeOff() {
+  const f = S;
+  try { S = Object.assign(blank(), JSON.parse(f.freeBackup)); } catch (e) { /* kein Backup: nur ausschalten */ }
+  S.lang = f.lang || S.lang; S.freeCount = f.freeCount; S.reports = f.reports || S.reports; S.duels = f.duels || S.duels;
+  if (f.invite) S.invite = f.invite;
+  delete S.freeBackup; delete S.free; delete S.freeStart; save(S);
 }
 
 function say(msg) {
@@ -70,7 +79,8 @@ document.addEventListener('click', function (e) {
   }
   else if (act === 'daily') {
     const key = utcKey();
-    if (dailyTip(key)) return;
+    const had = dailyTip(key);
+    if (had) { if (had.resolved) { ui.result = ui.cheered = had; ui.view = 'result'; render(); } return; } /* schon gespielt: Ergebnis wieder zeigen */
     openClaim(dailyClaim(key), { daily: key });
     S.current = { claim: ui.claim, ts: Date.now(), daily: key };
     save(S); render();
@@ -87,11 +97,7 @@ document.addEventListener('click', function (e) {
   else if (act === 'free') {
     if (ui.busy) return;
     if (!S.free) { const snap = Object.assign({}, S); delete snap.freeBackup; delete snap.free; S.freeBackup = JSON.stringify(snap); S.free = true; S.freeStart = Date.now(); }
-    else {
-      const keepLang = S.lang, keepCount = S.freeCount, keepReports = S.reports;
-      try { S = Object.assign(blank(), JSON.parse(S.freeBackup)); } catch (e) { /* kein Backup: nur ausschalten */ }
-      S.lang = keepLang || S.lang; S.freeCount = keepCount; S.reports = keepReports || S.reports; delete S.freeBackup; delete S.free; delete S.freeStart;
-    }
+    else freeOff();
     ui.daily = null; ui.duel = null; ui.exam = null; ui.almRes = null; ui.claim = null; ui.result = null; ui.msg = ''; ui.view = 'home'; save(S); render();
   }
   else if (act === 'alm') { almOpen(); }
@@ -106,11 +112,11 @@ document.addEventListener('click', function (e) {
   else if (act === 'duel-paste-go') {
     const i = document.getElementById('invpaste'), inv = i ? parseInvite(i.value) : null;
     if (!inv) { toast(T().duel_paste_bad); return; }
-    ui.invite = inv; if (duelAnswer()) return;
-    ui.msg = ''; if (inviteOpen()) ui.view = 'invite'; render();
+    takeInvite(inv); openInvite();
   }
-  else if (act === 'duel-copy-link') { copyText(siteUrl() + location.hash, T().duel_link_copied); }
+  else if (act === 'duel-copy-link') { if (ui.invite) copyText(inviteLink(ui.invite), window.Capacitor ? T().duel_link_browser : T().duel_link_copied); }
   else if (act === 'duel-new' || act === 'duel-accept' || act === 'duel-go') {
+    if (S.free) freeOff();
     if (S.duelActive) { startDuelClaim(); return; }
     if (act === 'duel-accept' && !ui.invite) return;
     if (act === 'duel-new') { ui.msg = ''; ui.view = 'duelpick'; render(); return; }
@@ -119,9 +125,9 @@ document.addEventListener('click', function (e) {
     if (S.duels[seed] && S.duels[seed].done) { ui.duelEnd = seed; ui.view = 'duelend'; render(); return; }
     if (duelToday(level)) { ui.msg = T().duel_once; render(); return; }
     const opp = act === 'duel-accept' && ui.invite.row && ui.invite.pts !== null ? { row: ui.invite.row, pts: ui.invite.pts, secs: ui.invite.secs } : null;
-    S.duels[seed] = { day: utcKey(), opp: opp, level: level }; S.duelActive = { seed: seed };
-    try { history.replaceState(null, '', location.pathname); } catch (e) { /* egal */ }
-    ui.invite = null; save(S); startDuelClaim();
+    S.duels[seed] = { day: utcKey(), opp: opp, level: level, sent: false }; S.duelActive = { seed: seed };
+    if (act === 'duel-accept') { dropInvite(); clearHash(); }
+    save(S); startDuelClaim();
   }
   else if (act === 'duel-continue' || act === 'duel-next') { startDuelClaim(); }
   else if (act === 'invite') { if (inviteOpen()) { ui.msg = ''; ui.view = 'invite'; render(); } }
@@ -260,9 +266,10 @@ document.addEventListener('keydown', function (e) {
 });
 
 document.addEventListener('visibilitychange', function () { if (!document.hidden && timerIv) timerTick(); });
-readInvite();
-window.addEventListener('hashchange', function () { readInvite(); if (duelAnswer()) return; if (location.hash === '#selftest' && ui.view === 'home') ui.view = 'selftest'; if (inviteOpen() && ui.view === 'home') ui.view = 'invite'; if (ui.view === 'home' || ui.view === 'selftest' || ui.view === 'invite') render(); });
-if (duelAnswer()) { /* Antwort auf ein eigenes Duell: Vergleich ist offen */ } else if (inviteOpen()) { ui.view = 'invite'; } else if (S.current && validClaim(S.current.claim) && DP.dayKey(new Date(S.current.ts)) === DP.dayKey()) {
+const linked = readInvite();
+if (linked && S.free) freeOff();
+window.addEventListener('hashchange', function () { if (readInvite()) { openInvite(); return; } if (location.hash === '#selftest' && ui.view === 'home') { ui.view = 'selftest'; render(); } });
+if (linked && duelAnswer()) { /* Antwort auf ein eigenes Duell: Vergleich ist offen */ } else if (linked && inviteOpen()) { ui.view = 'invite'; } else if (S.current && validClaim(S.current.claim) && DP.dayKey(new Date(S.current.ts)) === DP.dayKey()) {
   openClaim(S.current.claim, { daily: S.current.daily });
 } else if (S.current) { S.current = null; save(S); }
 
