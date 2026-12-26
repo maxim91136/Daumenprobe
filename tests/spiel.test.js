@@ -573,3 +573,11 @@ test('Startseite: höchstens ein Zusatzknopf, der dringendste zuerst, damit alle
   assert.equal(g.document.querySelectorAll('.hpill').length, 1);
   assert.match(g.text, /Duell verschicken/);
 });
+
+test('Universal Links: #d2= geht in den Browser, solange die Store-App es nicht liest', () => {
+  const aasa = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '.well-known', 'apple-app-site-association'), 'utf8'));
+  const c = aasa.applinks.details[0].components;
+  assert.strictEqual(c[0]['#'], 'd2=*');
+  assert.strictEqual(c[0].exclude, true);
+  assert.strictEqual(c[1]['/'], '/');
+});
