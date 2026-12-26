@@ -4,6 +4,7 @@
       {
         "appIDs": ["7B2XW298Y6.com.dreierlabs.daumenprobe"],
         "components": [
+          { "/": "/", "#": "d2=*", "exclude": true, "comment": "Vorübergehend: App bis 1.1.0 (25) kann #d2= nicht lesen, der Link geht in den Browser. Entfernen, sobald eine App mit d2 im Store ist." },
           { "/": "/", "comment": "Duell-Einladung: https://daumenprobe.com/#d=… (Fragment wird nicht verglichen)" }
         ]
       }
