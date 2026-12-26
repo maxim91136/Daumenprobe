@@ -99,8 +99,8 @@ function norm(id) { return NORMS[id][new Date().getUTCMonth()]; }
 /* Meer vor der Küste: träger als die Luft, darum Jahresmittel plus halbe Abweichung des Monats. Nur zum Bilden der Schwelle, nie als Ergebnis gezeigt. */
 function seaNorm(id) { const m = NORMS[id].reduce(function (a, b) { return a + b; }, 0) / 12; return m + (norm(id) - m) / 2; }
 /* Üblicher höchster UV-Index am klaren Tag aus dem Sonnenstand am Mittag (Näherung), ebenfalls nur für die Schwelle */
-function uvNorm(id) {
-  const c = cityById(id), noon = new Date(); noon.setUTCHours(12, 0, 0, 0);
+function uvNorm(id, month) {
+  const c = cityById(id), noon = new Date(); if (month !== undefined) noon.setUTCFullYear(2026, month, 15); noon.setUTCHours(12, 0, 0, 0);
   const el = DP.sunElevation(c.lat, 0, noon.getTime());
   return el > 0 ? 12.5 * Math.pow(Math.sin(el * Math.PI / 180), 2.42) : 0;
 }

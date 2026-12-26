@@ -85,6 +85,7 @@ const PERSON_YEAR = { Albert_Einstein: 1879, Isaac_Newton: 1643, Leonardo_da_Vin
 Object.keys(FACTS).forEach(function (n) {
   CAT_OF[n] = FACTS[n].cat || 'geografie';
   MAKERS[n] = function () {
+    if (RNG === null && pairsFor(n, S.level).length >= 3) return factPair(n, S.level);
     const g = RNG !== null ? FACTS[n].list : FACTS[n].list.filter(function (t) { return !(S.badFacts && S.badFacts[n + ':' + t]); }); /* gemeinsame Fragen bleiben für alle gleich */
     const x = pick(g); let y = pick(g);
     while (y === x) y = pick(g);
@@ -157,6 +158,9 @@ function newClaim() {
   const todays = S.tips.filter(function (x) { return !x.daily && !x.duel && !x.exam && DP.dayKey(new Date(x.ts)) === k && x.claim; }).sort(function (a, b) { return a.ts - b.ts; });
   const seen = {};
   todays.forEach(function (x) { seen[JSON.stringify(x.claim)] = 1; });
+  /* Vergleiche, die hier schon einmal dran waren (egal in welcher Reihenfolge) */
+  const pairs = {};
+  S.tips.forEach(function (x) { if (x.claim && x.claim.x) pairs[claimKey(x.claim)] = 1; });
   const tpls = todays.map(function (x) { return x.claim.tpl; });
   /* Reihenfolge: die zuletzt gestellten Fragen dieser Sitzung (zählt auch im freien Spiel), sonst die von heute */
   const mem = RECENT_CLAIMS.length ? RECENT_CLAIMS : todays.map(function (x) { return x.claim; });
@@ -169,7 +173,7 @@ function newClaim() {
     HARD = S.level === 'l';
     try { c = MAKERS[balanced(pool, S.free ? mem.map(function (x) { return x.tpl; }) : tpls, true, last, lastThree)](); } finally { HARD = false; }
     /* nicht dieselbe Behauptung zweimal am Tag (z. B. die Mondfrage), keine Stadt aus den letzten drei, keine Titel aus den letzten sechs */
-    if (!seen[JSON.stringify(c)] && (!c.city || recent.indexOf(c.city) < 0) && !(c.x && (titles.indexOf(c.x) >= 0 || titles.indexOf(c.y) >= 0))) break;
+    if (!seen[JSON.stringify(c)] && !(c.x && pairs[claimKey(c)]) && (!c.city || recent.indexOf(c.city) < 0) && !(c.x && (titles.indexOf(c.x) >= 0 || titles.indexOf(c.y) >= 0))) break;
   }
   RECENT_CLAIMS.push(c); if (RECENT_CLAIMS.length > 8) RECENT_CLAIMS.shift();
   return c;
@@ -183,7 +187,7 @@ function validClaim(c) {
   if (WIKISTAT[c.tpl] && (WIKI_LANGS.indexOf(c.x) < 0 || WIKI_LANGS.indexOf(c.y) < 0 || c.x === c.y)) return false;
   if (c.tpl === 'solarwind' && !(c.S > 0 && c.S < 2000)) return false;
   if (WIKI_TPL[c.tpl] && (!wikiGroupOf(WIKI_TPL[c.tpl].theme, c.x, c.y) || c.x === c.y || (WIKI_TPL[c.tpl].mode === 'x' && [2, 3, 5].indexOf(c.F) < 0))) return false;
-  if (FACTS[c.tpl] && (FACTS[c.tpl].list.indexOf(c.x) < 0 || FACTS[c.tpl].list.indexOf(c.y) < 0 || c.x === c.y)) return false;
+  if (FACTS[c.tpl] && (!knownTitle(c.tpl, c.x) || !knownTitle(c.tpl, c.y) || c.x === c.y)) return false;
   if (c.tpl === 'winddir' && ['N', 'E', 'S', 'W'].indexOf(c.D) < 0) return false;
   if (c.tpl === 'tomorrow' && !(/^\d{4}-\d{2}-\d{2}$/.test(c.created) && /^\d{4}-\d{2}-\d{2}$/.test(c.due))) return false;
   return true;

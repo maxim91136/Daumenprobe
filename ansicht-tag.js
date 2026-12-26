@@ -1,4 +1,4 @@
-/* global almS, almTile, canPicture, claimsFromSeed, cleanSide, claimText, confWord, dailyLimit, dailyTile, DP, duelTile, esc, examRecs, fill, firstRun, freeLeft, freeOff, header, ico, lvl, measuredText, mlabel, openClaim, rankFor, render, reportLink, resolvedTips, rowDots, S, save, shareText, signed, siteUrl, steps, streakDays, T, tabbar, THUMB, timerHtml, toast, todayCount, todaySlots, topbar, ui, utcKey */
+/* global claimsV2, SEED2, almS, almTile, canPicture, claimsFromSeed, cleanSide, claimText, confWord, dailyLimit, dailyTile, DP, duelTile, esc, examRecs, fill, firstRun, freeLeft, freeOff, header, ico, lvl, measuredText, mlabel, openClaim, rankFor, render, reportLink, resolvedTips, rowDots, S, save, shareText, signed, siteUrl, steps, streakDays, T, tabbar, THUMB, timerHtml, toast, todayCount, todaySlots, topbar, ui, utcKey */
 /* Daumenprobe – Ansichten: Tagesbilanz und Duell. Klassisches Skript, wird in der Reihenfolge aus index.html geladen und teilt sich den Gültigkeitsbereich mit den anderen Teilen. */
 'use strict';
 
@@ -200,13 +200,16 @@ function viewConf() {
 }
 
 /* ---------- Duell: gleiche fünf Behauptungen per Link, Ergebnis des Freundes steckt im Link (nach dem #, geht nie an einen Server) ---------- */
-function duelClaims(seed) { return claimsFromSeed('duell:' + seed, 5); }
+/* Neue Duelle (Startwert „2v…“, Link mit d2=) ziehen nach ziehen.js, schon verschickte (d=) bleiben beim alten Verfahren */
+function duelClaims(seed, level) { return SEED2.test(seed) ? claimsV2(seed, level) : claimsFromSeed('duell:' + seed, 5); }
 function duelRecs(seed) { return S.tips.filter(function (t) { return t.duel === seed; }).sort(function (a, b) { return a.ts - b.ts; }); }
 function rowEmoji(row) { return row.split('').map(function (c) { return c === 'h' ? '🟩' : '🟥'; }).join(''); }
 /* Einladung aus einem Link oder Linkteil lesen (…#d=seed&o=hhmhm&p=12, Antworten enden auf &r=1); null, wenn keine drin steckt */
 function parseInvite(str) {
-  const m = /[#&]d=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?(?:&t=(\d{1,3}))?(?:&l=([sml]))?/i.exec(String(str || ''));
-  return m ? { seed: m[1].toLowerCase(), row: m[2] || null, pts: m[3] === undefined ? null : Number(m[3]), secs: m[4] === undefined ? null : Number(m[4]), lv: m[5] ? m[5].toLowerCase() : 'l', re: /&r=1\b/.test(str) } : null;
+  const m = /[#&]d(2?)=([a-z0-9]{4,12})(?:&o=([hm]{5}))?(?:&p=(-?\d{1,4}))?(?:&t=(\d{1,3}))?(?:&l=([sml]))?/i.exec(String(str || ''));
+  const seed = m && m[2].toLowerCase();
+  if (!m || SEED2.test(seed) !== (m[1] === '2')) return null;
+  return { seed: seed, row: m[3] || null, pts: m[4] === undefined ? null : Number(m[4]), secs: m[5] === undefined ? null : Number(m[5]), lv: m[6] ? m[6].toLowerCase() : 'l', re: /&r=1\b/.test(str) };
 }
 /* Die Einladung bleibt sieben Tage im Spielstand, damit „Später“ und ein Neustart sie nicht verlieren. true, wenn im Link eine steckt. */
 function readInvite() {
@@ -261,7 +264,7 @@ function startDuelClaim() {
   if (!a) return;
   const i = duelRecs(a.seed).length;
   if (i >= 5) { finishDuel(a.seed); return; }
-  openClaim(duelClaims(a.seed)[i], { duel: { seed: a.seed, i: i } }); render();
+  openClaim(duelClaims(a.seed, (S.duels[a.seed] || {}).level)[i], { duel: { seed: a.seed, i: i } }); render();
 }
 function finishDuel(seed) {
   const recs = duelRecs(seed);
@@ -273,12 +276,13 @@ function finishDuel(seed) {
   S.duelActive = null; save(S);
   ui.duel = null; ui.duelEnd = seed; ui.view = 'duelend'; render();
 }
+function hashKey(seed) { return SEED2.test(seed) ? '#d2=' : '#d='; }
 function duelLink(seed) {
   const d = S.duels[seed];
-  return siteUrl() + '#d=' + seed + '&o=' + d.row + '&p=' + d.pts + (d.secs ? '&t=' + d.secs : '') + '&l=' + (d.level || 'l') + (duelGuest(d) ? '&r=1' : '');
+  return siteUrl() + hashKey(seed) + seed + '&o=' + d.row + '&p=' + d.pts + (d.secs ? '&t=' + d.secs : '') + '&l=' + (d.level || 'l') + (duelGuest(d) ? '&r=1' : '');
 }
 function inviteLink(iv) {
-  return siteUrl() + '#d=' + iv.seed + (iv.row ? '&o=' + iv.row : '') + (iv.pts === null ? '' : '&p=' + iv.pts) + (iv.secs === null ? '' : '&t=' + iv.secs) + '&l=' + iv.lv + (iv.re ? '&r=1' : '');
+  return siteUrl() + hashKey(iv.seed) + iv.seed + (iv.row ? '&o=' + iv.row : '') + (iv.pts === null ? '' : '&p=' + iv.pts) + (iv.secs === null ? '' : '&t=' + iv.secs) + '&l=' + iv.lv + (iv.re ? '&r=1' : '');
 }
 /* Drei Nachrichten: Einladung, Revanche und Antwort. Wer eingeladen wurde, verschickt immer die Antwort, nie eine neue Herausforderung. */
 function duelText(d) {

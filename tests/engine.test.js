@@ -6,7 +6,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
-const ORDER = ['logic.js', 'places.js', 'i18n-de.js', 'i18n-en.js', 'fragen.js', 'wissen.js', 'messung.js', 'zustand.js', 'ansicht-start.js', 'bild.js', 'bild-teilen.js', 'ansicht-tag.js', 'ansicht-pruefung.js', 'ansicht-almanach.js', 'ansicht-reiter.js'];
+const ORDER = ['logic.js', 'places.js', 'i18n-de.js', 'i18n-en.js', 'fragen.js', 'wissen.js', 'ziehen-daten.js', 'ziehen.js', 'messung.js', 'zustand.js', 'ansicht-start.js', 'bild.js', 'bild-teilen.js', 'ansicht-tag.js', 'ansicht-pruefung.js', 'ansicht-almanach.js', 'ansicht-reiter.js'];
 
 function load() {
   const store = {};
@@ -24,7 +24,7 @@ function load() {
   return ctx;
 }
 const ctx = load();
-const E = vm.runInContext('({ parseInvite, siteUrl, PERSON_YEAR, MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
+const E = vm.runInContext('({ parseInvite, siteUrl, PERSON_YEAR, DUEL_DATA, MAKERS, POOLS, CAT_OF, SHARED_POOL, FACTS, WIKI_TPL, S, I18N, RECENT_CLAIMS, newClaim, validClaim, claimText, ruleText, claimsFromSeed, familyOf, cityById })', ctx);
 
 test('Jeder Fragetyp liefert eine gültige Behauptung mit vollständigen Texten (de und en)', () => {
   Object.keys(E.MAKERS).forEach(function (tpl) {
@@ -87,7 +87,8 @@ test('Personenfragen: mindestens 10 Jahre Abstand, jede Person hat ein Jahr', ()
   }
   for (let i = 0; i < 3000; i++) {
     const c = E.MAKERS.fperson();
-    assert.ok(Math.abs(E.PERSON_YEAR[c.x] - E.PERSON_YEAR[c.y]) >= 10, c.x + ' / ' + c.y);
+    const jahr = (p) => E.DUEL_DATA.fperson.find((e) => e[0] === p)[1];
+    assert.ok(Math.abs(jahr(c.x) - jahr(c.y)) >= 10, c.x + ' / ' + c.y);
   }
 });
 
