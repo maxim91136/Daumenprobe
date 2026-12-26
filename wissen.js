@@ -118,13 +118,20 @@ function wdIds(titles) {
 function wdValue(id, f) {
   return fetchJson(WD_API + '&action=wbgetclaims&entity=' + id + '&property=' + f.prop).then(function (j) { return DP.factValue(j && j.claims && j.claims[f.prop], f.kind); });
 }
+/* Wo Wikidata etwas anderes führt als gefragt ist, zählt die belegte Angabe (geprüft 26.12.2026). Gründung der Firma, nicht des Produkts oder Vorgängers: Adidas Handelsregister 18.08.1949 (company.adidas.com), The Coca-Cola Company 1892 (coca-cola.com), Netflix 29.08.1997 (Wikipedia). Fläche der Niederlande mit Gewässern (41.545 km², en.wikipedia „Geography of the Netherlands“), wie bei den anderen Ländern. Die Ziehung bleibt gleich, alte Duell-Links zeigen dieselben Fragen. */
+const FACT_FIX = { ffirma: { Adidas: 1949, 'Coca-Cola': 1892, Netflix: 1997 }, fareal: { Niederlande: 41545 } };
+[['de', 'ffirma', 'Stimmt, wenn die Firma „{X}“ früher gegründet wurde als „{Y}“. Es zählt die Firma, nicht ein Produkt oder ein Vorgänger. Gleichstand zählt als nein.', 'Gründungsjahr der Firma: „{X}“ {a}, „{Y}“ {b}. Quelle: Wikidata, bei Adidas, Coca-Cola und Netflix die Firmengeschichte.'],
+  ['en', 'ffirma', 'True if the company “{X}” was founded earlier than “{Y}”. The company counts, not a product or a predecessor. A tie counts as false.', 'Company founded: “{X}” {a}, “{Y}” {b}. Source: Wikidata; company history for Adidas, Coca-Cola and Netflix.'],
+  ['de', 'fareal', 'Stimmt, wenn „{X}“ eine größere Fläche hat als „{Y}“, Gewässer mitgezählt. Gleichstand zählt als nein.', 'Fläche: „{X}“ {a} km², „{Y}“ {b} km². Quelle: Wikidata, für die Niederlande die englische Wikipedia.'],
+  ['en', 'fareal', 'True if “{X}” has a larger area than “{Y}”, water included. A tie counts as false.', 'Area: “{X}” {a} km², “{Y}” {b} km². Source: Wikidata; English Wikipedia for the Netherlands.']
+].forEach(function (z) { I18N[z[0]].rules[z[1]] = z[2]; I18N[z[0]].measure_msg[z[1]] = z[3]; });
 function factData(claim) {
-  const f = FACTS[claim.tpl];
+  const f = FACTS[claim.tpl], fix = FACT_FIX[claim.tpl] || {};
   const bad = function (t) { S.badFacts = S.badFacts || {}; S.badFacts[claim.tpl + ':' + t] = 1; save(S); throw new Error('Kein Wert in Wikidata: ' + t); };
   return wdIds([claim.x, claim.y]).then(function (ids) {
     if (!ids[claim.x]) bad(claim.x);
     if (!ids[claim.y]) bad(claim.y);
-    return Promise.all([wdValue(ids[claim.x], f), wdValue(ids[claim.y], f)]);
+    return Promise.all([claim.x, claim.y].map(function (t) { return fix[t] !== undefined ? Promise.resolve(fix[t] * f.div) : wdValue(ids[t], f); }));
   }).then(function (r) {
     if (r[0] === null) bad(claim.x);
     if (r[1] === null) bad(claim.y);

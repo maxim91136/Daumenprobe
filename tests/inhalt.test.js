@@ -83,3 +83,12 @@ test('Jede Datei der Seite ist geladen, gemerkt und unter 500 Zeilen', () => {
     if (!/^(i18n|places|neu)/.test(f)) assert.ok(lies(f).split('\n').length < 500, f);
   });
 });
+
+test('Firmengründung und Fläche: belegte Angabe statt Produkt oder Vorgänger', async () => {
+  const g = spiel({ stand: stand(3) });
+  const werte = (tpl, x, y) => g.lauf('factData(' + JSON.stringify({ tpl, x, y }) + ')');
+  assert.equal((await werte('ffirma', 'Netflix', 'Tesla,_Inc.')).a, 1997);
+  assert.equal((await werte('ffirma', 'Adidas', 'Coca-Cola')).a, 1949);
+  assert.equal((await werte('ffirma', 'Adidas', 'Coca-Cola')).b, 1892);
+  assert.equal((await werte('fareal', 'Niederlande', 'Schweiz')).a, 41545);
+});
