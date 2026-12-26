@@ -148,7 +148,7 @@ test('Duell: Stufe wählen, fünf Behauptungen, Ergebnis, Link; der Freund nimmt
   a.klick('share-duel');
   await a.ruhe();
   const link = /https:\S+/.exec(a.geteilt[0])[0];
-  assert.match(link, /#d=[a-z0-9]+&o=[hm]{5}&p=-?\d+&l=m$|#d=[a-z0-9]+&o=[hm]{5}&p=-?\d+&t=\d+&l=m$/);
+  assert.match(link, /#d2=2v[a-l][a-z0-9]{6}&o=[hm]{5}&p=-?\d+(&t=\d+)?&l=m$/);
   const punkte = a.S.tips.reduce((n, t) => n + (t.pts || 0), 0);
   for (let runde = 0; runde < 2; runde++) { /* gleiche Stufe noch zweimal am selben Tag */
     a.klick('duel-new'); a.klick('[data-act="duel-go"][data-v="m"]');

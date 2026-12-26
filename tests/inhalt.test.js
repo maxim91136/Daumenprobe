@@ -92,3 +92,51 @@ test('Firmengründung und Fläche: belegte Angabe statt Produkt oder Vorgänger'
   assert.equal((await werte('ffirma', 'Adidas', 'Coca-Cola')).b, 1892);
   assert.equal((await werte('fareal', 'Niederlande', 'Schweiz')).a, 41545);
 });
+
+test('Duelle nach Regelstand 2: für immer dieselben Fragen je Startwert und Stufe', () => {
+  const g = spiel({ stand: stand(3) });
+  const summe = (schub) => {
+    g.zeiten.schub = schub;
+    const alle = g.lauf("(function () { const o = []; for (let i = 0; i < 300; i++) ['s', 'm', 'l'].forEach(function (lv) { o.push(claimsV2('2va' + String(100000 + i), lv)); }); return JSON.stringify(o); })()");
+    return crypto.createHash('sha256').update(alle).digest('hex').slice(0, 20);
+  };
+  assert.equal(summe(0), 'af1310bb40e72a21a68e');
+  assert.equal(summe(200 * 864e5), 'af1310bb40e72a21a68e', 'auch in einem anderen Monat: der Monat steht im Startwert');
+});
+
+test('Duelle nach Regelstand 2: fünf Themen, eine Gründungsfrage, auf Schwer nah beieinander und ohne Rekordhalter', () => {
+  const g = spiel({ stand: stand(3) });
+  const fehler = g.lauf(`(function () {
+    const f = [], thema = {};
+    Object.keys(THEMES2).forEach(function (n) { THEMES2[n].forEach(function (l) { l.forEach(function (t) { thema[t] = n; }); }); });
+    for (let i = 0; i < 3000; i++) ['s', 'm', 'l'].forEach(function (lv) {
+      const q = claimsV2('2v' + 'abcdefghijkl'[i % 12] + String(100000 + i), lv);
+      if (new Set(q.map(function (c) { return thema[c.tpl]; })).size !== 5) f.push('thema');
+      if (q.filter(function (c) { return FOUNDING[c.tpl]; }).length > 1) f.push('gründung');
+      q.forEach(function (c) {
+        if (!validClaim(c)) f.push('ungültig ' + JSON.stringify(c));
+        if (!FACTS[c.tpl]) return;
+        const wert = function (t) { return DUEL_DATA[c.tpl].find(function (e) { return e[0] === t; })[1]; };
+        if (levelOf(c.tpl, wert(c.x), wert(c.y)) !== lv) f.push('stufe ' + JSON.stringify(c));
+        if (lv === 'l' && (REKORD.indexOf(c.x) >= 0 || REKORD.indexOf(c.y) >= 0)) f.push('rekord ' + c.x);
+      });
+    });
+    return f.slice(0, 5).join('; ');
+  })()`);
+  assert.equal(fehler, '');
+});
+
+test('Neues Duell: nichts, was auf dem Gerät schon dran war; alte Links bleiben beim alten Verfahren', () => {
+  const g = spiel({ stand: stand(3) });
+  const r = g.lauf(`(function () {
+    const tips = [], seen = {};
+    let doppelt = 0;
+    for (let d = 0; d < 30; d++) claimsV2(newDuelSeed('l', tips), 'l').forEach(function (c) { if (seen[claimKey(c)]) doppelt++; seen[claimKey(c)] = 1; tips.push({ claim: c, ts: tips.length }); });
+    return { doppelt: doppelt, alt: JSON.stringify(duelClaims('ab12cd')) === JSON.stringify(claimsFromSeed('duell:ab12cd', 5)),
+      neu: parseInvite('#d2=2vaabc123&l=m'), falsch: [parseInvite('#d=2vaabc123'), parseInvite('#d2=ab12cd')] };
+  })()`);
+  assert.equal(r.doppelt, 0);
+  assert.equal(r.alt, true);
+  assert.equal(r.neu.seed, '2vaabc123');
+  assert.equal(r.falsch.filter(Boolean).length, 0);
+});
