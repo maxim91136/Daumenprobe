@@ -150,3 +150,17 @@ test('Umgedrehter Städtevergleich ist dieselbe Frage, die Behauptung selbst ble
   assert.deepEqual(Array.from(r), [true, true, true, true]);
   assert.equal(g.lauf("claimKey({ tpl: 'warmer', city: 'a', city2: 'b' }) === claimKey({ tpl: 'windier', city: 'a', city2: 'b' })"), false);
 });
+
+test('Neues Duell: 80 Versuche, nur bei noch Bekanntem bis 320', () => {
+  const g = spiel({ stand: stand(3) });
+  const zaehle = (verlauf, angebot) => g.lauf(`(function () {
+    const echt = claimsV2; let n = 0;
+    claimsV2 = function () { n++; return [${angebot}]; };
+    try { newDuelSeed('l', ${verlauf}); } finally { claimsV2 = echt; }
+    return n;
+  })()`);
+  const alt = "[{ claim: { tpl: 'moon' }, ts: 1 }]";
+  assert.equal(zaehle('[]', "{ tpl: 'moon' }"), 1, 'ohne Verlauf genügt der erste');
+  assert.equal(zaehle(alt, "{ tpl: 'moon' }"), 320, 'Bekanntes: weitersuchen');
+  assert.equal(zaehle("[{ claim: { tpl: 'temp', city: 'rom' }, ts: 1 }]", "{ tpl: 'temp', city: 'berlin' }"), 80, 'nur gleiche Sorte: bei 80 Schluss');
+});

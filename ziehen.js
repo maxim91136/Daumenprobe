@@ -167,7 +167,8 @@ function newDuelSeed(level, tips) {
   past.slice(-5).forEach(function (t) { kinds[kindOf(t.claim.tpl)] = 1; });
   const month = String.fromCharCode(97 + new Date().getUTCMonth());
   let best = '', low = Infinity;
-  for (let i = 0; i < 80 && low > 0; i++) {
+  /* 80 Versuche wie bisher; nur wenn dann noch Bekanntes übrig ist, bis 320 weitersuchen */
+  for (let i = 0; i < 320 && low > 0 && (i < 80 || low >= 10); i++) {
     const seed = '2v' + month + (Math.random().toString(36) + '000000').slice(2, 8);
     const score = claimsV2(seed, level).reduce(function (n, c) {
       const k = claimKey(c);
