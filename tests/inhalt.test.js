@@ -140,3 +140,13 @@ test('Neues Duell: nichts, was auf dem Gerät schon dran war; alte Links bleiben
   assert.equal(r.neu.seed, '2vaabc123');
   assert.equal(r.falsch.filter(Boolean).length, 0);
 });
+
+test('Umgedrehter Städtevergleich ist dieselbe Frage, die Behauptung selbst bleibt unverändert', () => {
+  const g = spiel({ stand: stand(3) });
+  const r = g.lauf(`['warmer', 'windier', 'daylen', 'sunhigh'].map(function (tpl) {
+    const a = { tpl: tpl, city: 'kairo', city2: 'berlin' }, b = { tpl: tpl, city: 'berlin', city2: 'kairo' }, vorher = JSON.stringify([a, b]);
+    return claimKey(a) === claimKey(b) && JSON.stringify([a, b]) === vorher && claimKey(a) !== claimKey({ tpl: tpl, city: 'berlin', city2: 'rom' });
+  })`);
+  assert.deepEqual(Array.from(r), [true, true, true, true]);
+  assert.equal(g.lauf("claimKey({ tpl: 'warmer', city: 'a', city2: 'b' }) === claimKey({ tpl: 'windier', city: 'a', city2: 'b' })"), false);
+});

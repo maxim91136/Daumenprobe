@@ -154,7 +154,8 @@ function claimsV2(seed, level) {
 /* Dieselbe Frage trotz anderer Grenze oder Reihenfolge: Bei Vergleichen zählt das Paar, bei Messfragen Sorte und Ort */
 function claimKey(c) {
   if (c.x) return [c.x, c.y].sort().join('|');
-  return c.tpl.replace('quakemax', 'quake') + '|' + (c.city || '') + (c.city2 ? '|' + c.city2 : '');
+  if (c.city2) return c.tpl + '|' + [c.city, c.city2].sort().join('|');
+  return c.tpl.replace('quakemax', 'quake') + '|' + (c.city || '');
 }
 function kindOf(tpl) { return tpl === 'quakemax' ? 'quake' : FOUNDING[tpl] ? 'gruendung' : tpl; }
 /* Neuer Startwert, dessen Fragen auf diesem Gerät möglichst noch nicht vorkamen. Der Link bleibt für beide derselbe. */
