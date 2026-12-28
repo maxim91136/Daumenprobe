@@ -164,3 +164,16 @@ test('Neues Duell: 80 Versuche, nur bei noch Bekanntem bis 320', () => {
   assert.equal(zaehle(alt, "{ tpl: 'moon' }"), 320, 'Bekanntes: weitersuchen');
   assert.equal(zaehle("[{ claim: { tpl: 'temp', city: 'rom' }, ts: 1 }]", "{ tpl: 'temp', city: 'berlin' }"), 80, 'nur gleiche Sorte: bei 80 Schluss');
 });
+
+test('Neues Duell: ist alles bekannt, kommt das lange Zurückliegende vor dem Kürzlichen', () => {
+  const g = spiel({ stand: stand(3) });
+  const r = g.lauf(`(function () {
+    const tips = [];
+    for (let i = 0; i < 200; i++) tips.push({ claim: { tpl: 'temp', city: 'ort' + i, T: 1 }, ts: i });
+    const echt = claimsV2; let n = 0, wahl = '';
+    const angebote = { alt: { tpl: 'temp', city: 'ort1', T: 2 }, neu: { tpl: 'temp', city: 'ort150', T: 2 } };
+    claimsV2 = function (seed) { const w = n++ === 1 ? 'alt' : 'neu'; if (w === 'alt') wahl = seed; return [angebote[w]]; };
+    try { return newDuelSeed('l', tips) === wahl; } finally { claimsV2 = echt; }
+  })()`);
+  assert.equal(r, true);
+});
