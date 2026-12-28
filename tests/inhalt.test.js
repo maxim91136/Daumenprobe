@@ -140,3 +140,40 @@ test('Neues Duell: nichts, was auf dem Gerät schon dran war; alte Links bleiben
   assert.equal(r.neu.seed, '2vaabc123');
   assert.equal(r.falsch.filter(Boolean).length, 0);
 });
+
+test('Umgedrehter Städtevergleich ist dieselbe Frage, die Behauptung selbst bleibt unverändert', () => {
+  const g = spiel({ stand: stand(3) });
+  const r = g.lauf(`['warmer', 'windier', 'daylen', 'sunhigh'].map(function (tpl) {
+    const a = { tpl: tpl, city: 'kairo', city2: 'berlin' }, b = { tpl: tpl, city: 'berlin', city2: 'kairo' }, vorher = JSON.stringify([a, b]);
+    return claimKey(a) === claimKey(b) && JSON.stringify([a, b]) === vorher && claimKey(a) !== claimKey({ tpl: tpl, city: 'berlin', city2: 'rom' });
+  })`);
+  assert.deepEqual(Array.from(r), [true, true, true, true]);
+  assert.equal(g.lauf("claimKey({ tpl: 'warmer', city: 'a', city2: 'b' }) === claimKey({ tpl: 'windier', city: 'a', city2: 'b' })"), false);
+});
+
+test('Neues Duell: 80 Versuche, nur bei noch Bekanntem bis 320', () => {
+  const g = spiel({ stand: stand(3) });
+  const zaehle = (verlauf, angebot) => g.lauf(`(function () {
+    const echt = claimsV2; let n = 0;
+    claimsV2 = function () { n++; return [${angebot}]; };
+    try { newDuelSeed('l', ${verlauf}); } finally { claimsV2 = echt; }
+    return n;
+  })()`);
+  const alt = "[{ claim: { tpl: 'moon' }, ts: 1 }]";
+  assert.equal(zaehle('[]', "{ tpl: 'moon' }"), 1, 'ohne Verlauf genügt der erste');
+  assert.equal(zaehle(alt, "{ tpl: 'moon' }"), 320, 'Bekanntes: weitersuchen');
+  assert.equal(zaehle("[{ claim: { tpl: 'temp', city: 'rom' }, ts: 1 }]", "{ tpl: 'temp', city: 'berlin' }"), 80, 'nur gleiche Sorte: bei 80 Schluss');
+});
+
+test('Neues Duell: ist alles bekannt, kommt das lange Zurückliegende vor dem Kürzlichen', () => {
+  const g = spiel({ stand: stand(3) });
+  const r = g.lauf(`(function () {
+    const tips = [];
+    for (let i = 0; i < 200; i++) tips.push({ claim: { tpl: 'temp', city: 'ort' + i, T: 1 }, ts: i });
+    const echt = claimsV2; let n = 0, wahl = '';
+    const angebote = { alt: { tpl: 'temp', city: 'ort1', T: 2 }, neu: { tpl: 'temp', city: 'ort150', T: 2 } };
+    claimsV2 = function (seed) { const w = n++ === 1 ? 'alt' : 'neu'; if (w === 'alt') wahl = seed; return [angebote[w]]; };
+    try { return newDuelSeed('l', tips) === wahl; } finally { claimsV2 = echt; }
+  })()`);
+  assert.equal(r, true);
+});

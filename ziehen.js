@@ -154,24 +154,29 @@ function claimsV2(seed, level) {
 /* Dieselbe Frage trotz anderer Grenze oder Reihenfolge: Bei Vergleichen zählt das Paar, bei Messfragen Sorte und Ort */
 function claimKey(c) {
   if (c.x) return [c.x, c.y].sort().join('|');
-  return c.tpl.replace('quakemax', 'quake') + '|' + (c.city || '') + (c.city2 ? '|' + c.city2 : '');
+  if (c.city2) return c.tpl + '|' + [c.city, c.city2].sort().join('|');
+  return c.tpl.replace('quakemax', 'quake') + '|' + (c.city || '');
 }
 function kindOf(tpl) { return tpl === 'quakemax' ? 'quake' : FOUNDING[tpl] ? 'gruendung' : tpl; }
 /* Neuer Startwert, dessen Fragen auf diesem Gerät möglichst noch nicht vorkamen. Der Link bleibt für beide derselbe. */
 function newDuelSeed(level, tips) {
   const past = (tips || []).filter(function (t) { return t && t.claim; }).sort(function (a, b) { return a.ts - b.ts; });
-  const seen = {}, fresh = {}, kinds = {};
-  past.forEach(function (t) { seen[claimKey(t.claim)] = 1; });
+  const seen = {}, same = {}, fresh = {}, kinds = {};
+  past.forEach(function (t, i) { seen[claimKey(t.claim)] = (i + 1) / past.length; same[JSON.stringify(t.claim)] = 1; });
   past.slice(-30).forEach(function (t) { fresh[claimKey(t.claim)] = 1; });
   past.slice(-5).forEach(function (t) { kinds[kindOf(t.claim.tpl)] = 1; });
+  /* Ist der Vorrat aufgebraucht, soll das Älteste wiederkommen: eben erst Gefragtes 1000, sonst 10 (lange her) bis 100 (kürzlich), wortgleich 5 mehr */
+  const cost = function (c) {
+    const k = claimKey(c);
+    if (seen[k] === undefined) return 0;
+    return (fresh[k] ? 1000 : 10 + Math.round(90 * Math.pow(seen[k], 3))) + (same[JSON.stringify(c)] ? 5 : 0);
+  };
   const month = String.fromCharCode(97 + new Date().getUTCMonth());
   let best = '', low = Infinity;
-  for (let i = 0; i < 80 && low > 0; i++) {
+  /* 80 Versuche wie bisher; nur wenn dann noch Bekanntes übrig ist, bis 320 weitersuchen */
+  for (let i = 0; i < 320 && low > 0 && (i < 80 || low >= 10); i++) {
     const seed = '2v' + month + (Math.random().toString(36) + '000000').slice(2, 8);
-    const score = claimsV2(seed, level).reduce(function (n, c) {
-      const k = claimKey(c);
-      return n + (fresh[k] ? 100 : seen[k] ? 10 : 0) + (kinds[kindOf(c.tpl)] ? 1 : 0);
-    }, 0);
+    const score = claimsV2(seed, level).reduce(function (n, c) { return n + cost(c) + (kinds[kindOf(c.tpl)] ? 1 : 0); }, 0);
     if (score < low) { low = score; best = seed; }
   }
   return best;
